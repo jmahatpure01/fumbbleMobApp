@@ -21,9 +21,7 @@ export default class RoomList extends Component {
       <View style={defaultStyles.flexContainer}>
         <FlatList
           data={this.state.rooms}
-          renderItem={({item}) => (
-            <RoomCard title={item.title} id={item.title} />
-          )}
+          renderItem={({item}) => <RoomCard title={item.title} id={item.id} />}
           keyExtractor={item => item.id}
         />
       </View>

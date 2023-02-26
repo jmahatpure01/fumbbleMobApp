@@ -6,7 +6,6 @@ import {
   RTCView,
 } from '../openvidu-adapter/lib';
 import {
-  Button,
   Image,
   PermissionsAndroid,
   Platform,
@@ -18,6 +17,9 @@ import {
   Dimensions,
 } from 'react-native';
 import InCallManager from 'react-native-incall-manager';
+import FloatingButtonBar from '../components/FloatingButtonBar';
+import Button from '../components/Button';
+import RoomVideoBox from '../components/RoomVideoBox';
 const {width, height} = Dimensions.get('screen');
 
 const APPLICATION_SERVER_URL = 'https://fumbble.com/';
@@ -28,7 +30,7 @@ export default class Room extends Component {
     ovReact.initialize();
 
     this.state = {
-      mySessionId: 'react-native',
+      mySessionId: this.props.route.params.id,
       myUserName: 'Participant' + Math.floor(Math.random() * 100),
       session: undefined,
       mainStreamManager: undefined,
@@ -42,11 +44,16 @@ export default class Room extends Component {
       joinBtnEnabled: true,
       isReconnecting: false,
       connected: false,
+      isHost: true,
     };
   }
 
   componentDidMount() {
     this.joinSession('PUBLISHER');
+  }
+
+  componentWillUnmount() {
+    this.leaveSession();
   }
 
   joinSession(role) {
@@ -151,6 +158,7 @@ export default class Room extends Component {
               resolution: '640x480', // The resolution of your video
               frameRate: 30, // The frame rate of your video
               insertMode: 'APPEND', // How the video is inserted in the target element 'video-container'
+              isHost: this.state.isHost,
             });
 
             // --- 6) Publish your stream ---
@@ -232,6 +240,7 @@ export default class Room extends Component {
         connected: false,
       });
     });
+    this.props.navigation.goBack();
   }
 
   toggleCamera() {
@@ -371,32 +380,48 @@ export default class Room extends Component {
 
   render() {
     return (
-      <View class={{flex: 1, flexWrap: 'wrap', flexDirection: 'row'}}>
+      <View style={{height: '100%'}}>
         <View
-          style={[styles.container, {flexDirection: 'row', flexWrap: 'wrap'}]}>
+          style={[
+            styles.container,
+            {flexDirection: 'row', overflowX: 'auto', height: '33%'},
+          ]}>
           {this.state.subscribers.map((item, index) => {
             return (
               <View key={index}>
-                <Text>{this.getNicknameTag(item.stream)}</Text>
-                <RTCView
-                  zOrder={0}
-                  objectFit="cover"
-                  style={styles.remoteView}
-                  streamURL={item.stream.getMediaStream().toURL()}
-                />
+                <RoomVideoBox style={styles.remoteView} stream={item.stream} />
               </View>
             );
           })}
         </View>
-        <RTCView
-          zOrder={0}
-          objectFit="cover"
+        <RoomVideoBox
+          isHost={true}
           mirror={this.state.mirror}
-          streamURL={this.state.mainStreamManager?.stream
-            .getMediaStream()
-            .toURL()}
-          style={styles.selfView}
+          stream={this.state.mainStreamManager?.stream}
         />
+        <FloatingButtonBar>
+          <Button
+            text="Pause"
+            style={{width: '60%'}}
+            onPress={() => this.muteUnmuteCamera()}
+          />
+          <Button style={styles.micBtn} onPress={() => this.muteUnmuteMic()}>
+            <Image
+              style={styles.micImage}
+              source={
+                this.state.audio
+                  ? require('../assets/mic.png')
+                  : require('../assets/mic-off.png')
+              }
+            />
+          </Button>
+          <Button style={styles.redBtn} onPress={() => this.leaveSession()}>
+            <Image
+              style={styles.crossImage}
+              source={require('../assets/cross.png')}
+            />
+          </Button>
+        </FloatingButtonBar>
       </View>
     );
   }
@@ -424,5 +449,26 @@ const styles = StyleSheet.create({
     height: '60%',
     maxWidth: '90%',
     resizeMode: 'stretch',
+  },
+  redBtn: {
+    backgroundColor: '#C42E2E',
+    width: 27,
+    height: 27,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  crossImage: {
+    width: 12,
+    height: 12,
+  },
+  micImage: {
+    height: 15,
+    width: 12,
+  },
+  micBtn: {
+    width: 27,
+    height: 27,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

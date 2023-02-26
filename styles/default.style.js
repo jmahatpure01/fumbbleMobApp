@@ -13,6 +13,9 @@ const defaultStyles = StyleSheet.create({
     flexDirection: 'column',
     backgroundColor: '#9f9f9f',
     color: '#1e1e1e',
+    height: 200,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
 

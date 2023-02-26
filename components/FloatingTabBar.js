@@ -68,6 +68,8 @@ const styles = StyleSheet.create({
     height: 48,
     borderRadius: 50,
     bottom: 36,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
   },
 });
 
