@@ -20,6 +20,7 @@ import InCallManager from 'react-native-incall-manager';
 import FloatingButtonBar from '../components/FloatingButtonBar';
 import Button from '../components/Button';
 import RoomVideoBox from '../components/RoomVideoBox';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 const {width, height} = Dimensions.get('screen');
 
 const APPLICATION_SERVER_URL = 'https://fumbble.com/';
@@ -40,7 +41,7 @@ export default class Room extends Component {
       videoSource: undefined,
       video: true,
       audio: true,
-      speaker: false,
+      speaker: true,
       joinBtnEnabled: true,
       isReconnecting: false,
       connected: false,
@@ -48,8 +49,15 @@ export default class Room extends Component {
     };
   }
 
-  componentDidMount() {
+  async componentDidMount() {
     this.joinSession('PUBLISHER');
+    const userType = await AsyncStorage.getItem('userType');
+    this.setState({
+      isHost: userType === 'host',
+      role: userType === 'host' ? 'MODERATOR' : 'PUBLISHER',
+    });
+    InCallManager.setForceSpeakerphoneOn(true);
+    InCallManager.setKeepScreenOn(true);
   }
 
   componentWillUnmount() {
@@ -94,6 +102,7 @@ export default class Room extends Component {
               subscribers: subscribers,
             });
           } catch (err) {
+            console.log(err);
             console.log(err.stack);
           }
         });
@@ -139,7 +148,10 @@ export default class Room extends Component {
           const token = await this.getToken();
           // First param is the token got from the OpenVidu deployment. Second param can be retrieved by every user on event
           // 'streamCreated' (property Stream.connection.data), and will be appended to DOM as the user's nickname
-          await mySession.connect(token, {clientData: this.state.myUserName});
+          await mySession.connect(token, {
+            clientData: this.state.myUserName,
+            isHost: this.state.isHost,
+          });
 
           if (Platform.OS === 'android') {
             await this.checkAndroidPermissions();
@@ -158,7 +170,6 @@ export default class Room extends Component {
               resolution: '640x480', // The resolution of your video
               frameRate: 30, // The frame rate of your video
               insertMode: 'APPEND', // How the video is inserted in the target element 'video-container'
-              isHost: this.state.isHost,
             });
 
             // --- 6) Publish your stream ---
@@ -192,20 +203,6 @@ export default class Room extends Component {
     );
   }
 
-  getNicknameTag(stream) {
-    // Gets the nickName of the user
-    try {
-      if (
-        stream.connection &&
-        JSON.parse(stream.connection.data) &&
-        JSON.parse(stream.connection.data).clientData
-      ) {
-        return JSON.parse(stream.connection.data).clientData;
-      }
-    } catch (error) {}
-    return '';
-  }
-
   deleteSubscriber(stream) {
     var subscribers = Array.from(this.state.subscribers);
     const index = subscribers.indexOf(stream.streamManager, 0);
@@ -232,8 +229,6 @@ export default class Room extends Component {
       this.setState({
         session: undefined,
         subscribers: [],
-        mySessionId: 'testReact',
-        myUserName: 'Participant' + Math.floor(Math.random() * 100),
         mainStreamManager: undefined,
         publisher: undefined,
         joinBtnEnabled: true,
@@ -297,7 +292,7 @@ export default class Room extends Component {
   }
 
   muteUnmuteSpeaker() {
-    InCallManager.setSpeakerphoneOn(!this.state.speaker);
+    InCallManager.setForceSpeakerphoneOn(!this.state.speaker);
     this.setState({speaker: !this.state.speaker});
   }
 
@@ -378,33 +373,99 @@ export default class Room extends Component {
     }
   }
 
+  switchConnection() {
+    const mySession = this.state.session;
+
+    if (mySession) {
+      mySession.disconnect();
+    }
+
+    // Empty all properties...
+    setTimeout(() => {
+      this.OV = null;
+      this.setState(
+        {
+          session: undefined,
+          subscribers: [],
+          mainStreamManager: undefined,
+          publisher: undefined,
+          joinBtnEnabled: true,
+          connected: false,
+        },
+        () => {
+          this.joinSession(
+            this.state.role === 'PUBLISHER' ? 'SUBSCRIBER' : 'PUBLISHER',
+          );
+        },
+      );
+    });
+  }
+
   render() {
     return (
       <View style={{height: '100%'}}>
         <View
           style={[
             styles.container,
-            {flexDirection: 'row', overflowX: 'auto', height: '33%'},
+            {
+              flexDirection: 'row',
+              overflowX: 'auto',
+              height: 'auto',
+              justifyContent: 'center',
+              flexWrap: 'wrap',
+            },
           ]}>
           {this.state.subscribers.map((item, index) => {
             return (
-              <View key={index}>
+              <View key={'subscriber-' + index}>
                 <RoomVideoBox style={styles.remoteView} stream={item.stream} />
               </View>
             );
           })}
         </View>
-        <RoomVideoBox
-          isHost={true}
-          mirror={this.state.mirror}
-          stream={this.state.mainStreamManager?.stream}
-        />
+        {this.state.role !== 'SUBSCRIBER' ? (
+          <RoomVideoBox stream={this.state.mainStreamManager?.stream} />
+        ) : null}
         <FloatingButtonBar>
-          <Button
-            text="Pause"
-            style={{width: '60%'}}
-            onPress={() => this.muteUnmuteCamera()}
-          />
+          {this.state.isHost ? (
+            <Button
+              text="Pause"
+              style={{width: '60%'}}
+              onPress={() => this.muteUnmuteCamera()}
+            />
+          ) : (
+            <View style={{flexDirection: 'row', width: '60%'}}>
+              <Button
+                style={{
+                  backgroundColor:
+                    this.state.role === 'PUBLISHER' ? '#fff' : '#5855D6',
+                  width: '50%',
+                  zIndex: 2,
+                }}
+                textStyle={{
+                  color: this.state.role === 'PUBLISHER' ? '#000' : '#FFF',
+                }}
+                text="View"
+                onPress={() => this.switchConnection()}
+              />
+              <Button
+                style={{
+                  backgroundColor:
+                    this.state.role === 'SUBSCRIBER' ? '#fff' : '#5855D6',
+                  width: '50%',
+                  borderTopLeftRadius: 0,
+                  borderBottomLeftRadius: 0,
+                  marginLeft: -8,
+                  zIndex: 1,
+                }}
+                textStyle={{
+                  color: this.state.role === 'SUBSCRIBER' ? '#000' : '#FFF',
+                }}
+                text="Interact"
+                onPress={() => this.switchConnection()}
+              />
+            </View>
+          )}
           <Button style={styles.micBtn} onPress={() => this.muteUnmuteMic()}>
             <Image
               style={styles.micImage}
@@ -439,8 +500,8 @@ const styles = StyleSheet.create({
     height: '50%',
   },
   remoteView: {
-    width: 150,
-    height: 150,
+    width: width / 2,
+    height: 213,
   },
   button: {
     padding: 10,

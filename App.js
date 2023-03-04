@@ -1,5 +1,5 @@
 import * as React from 'react';
-import {Text, View} from 'react-native';
+import {Text, View, TextInput} from 'react-native';
 import {NavigationContainer} from '@react-navigation/native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
@@ -7,29 +7,38 @@ import Room from './screens/Room';
 import RoomList from './screens/RoomList';
 import FloatingTabBar from './components/FloatingTabBar';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
-
-function HomeScreen() {
-  return (
-    <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
-      <Text>Home!</Text>
-    </View>
-  );
-}
+import P2PRoom from './screens/P2PRoom';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 function SettingsScreen() {
   return (
-    <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
-      <Text>Settings!</Text>
+    <View
+      style={{
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        height: '100%',
+      }}>
+      <Text style={{color: 'black'}}>Settings!</Text>
+      <TextInput
+        style={{borderWidth: 1, height: 40, width: 200, color: 'black'}}
+        placeholder="user"
+        placeholderTextColor="#000"
+        defaultValue="host"
+        onChangeText={text => AsyncStorage.setItem('userType', text)}
+      />
     </View>
   );
 }
 function Home() {
   return (
-    // eslint-disable-next-line react/no-unstable-nested-components
-    <Tab.Navigator tabBar={props => <FloatingTabBar {...props} />}>
-      <Tab.Screen name="HomeScreen" component={HomeScreen} />
+    <Tab.Navigator
+      // eslint-disable-next-line react/no-unstable-nested-components
+      tabBar={props => <FloatingTabBar {...props} />}
+      screenOptions={{headerShown: false}}>
+      <Tab.Screen name="P2PRooms" component={P2PRoom} />
       <Tab.Screen name="Rooms" component={RoomList} />
-      <Tab.Screen name="Settings" component={SettingsScreen} />
+      <Tab.Screen name="Profile" component={SettingsScreen} />
     </Tab.Navigator>
   );
 }
@@ -41,7 +50,9 @@ export default function App() {
   return (
     <GestureHandlerRootView style={{flex: 1}}>
       <NavigationContainer>
-        <Stack.Navigator screenOptions={{headerShown: false}}>
+        <Stack.Navigator
+          screenOptions={{headerShown: false}}
+          options={{gestureEnabled: true}}>
           <Stack.Screen name="Home" component={Home} />
           <Stack.Screen name="Room" component={Room} />
         </Stack.Navigator>

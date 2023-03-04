@@ -1,5 +1,8 @@
 import React from 'react';
 import {StyleSheet, View, TouchableOpacity, Text} from 'react-native';
+import Unlimited from './Svgs/Unlimited';
+import Profile from './Svgs/Profile';
+import Logo from './Svgs/Logo';
 
 const FloatingTabBar = ({state, descriptors, navigation}) => {
   return (
@@ -13,7 +16,23 @@ const FloatingTabBar = ({state, descriptors, navigation}) => {
             ? options.title
             : route.name;
 
+        let Icon = Logo;
+        switch (route.name) {
+          case 'P2PRooms':
+            Icon = Unlimited;
+            break;
+          case 'Rooms':
+            Icon = Logo;
+            break;
+          case 'Profile':
+            Icon = Profile;
+            break;
+          default:
+            break;
+        }
         const isFocused = state.index === index;
+
+        const getIcon = () => <Icon color="white" />;
 
         const onPress = () => {
           const event = navigation.emit({
@@ -37,17 +56,15 @@ const FloatingTabBar = ({state, descriptors, navigation}) => {
 
         return (
           <TouchableOpacity
+            key={label}
             accessibilityRole="button"
             accessibilityState={isFocused ? {selected: true} : {}}
             accessibilityLabel={options.tabBarAccessibilityLabel}
             testID={options.tabBarTestID}
             onPress={onPress}
             onLongPress={onLongPress}
-            style={styles.tabBtn}>
-            <Text
-              style={isFocused ? styles.focusedText : styles.nonFocusedText}>
-              {label}
-            </Text>
+            style={[styles.tabBtn, isFocused ? styles.activeBtn : null]}>
+            {getIcon()}
           </TouchableOpacity>
         );
       })}
@@ -78,6 +95,15 @@ const styles = StyleSheet.create({
   },
   tabBtn: {
     flex: 1,
+    width: 80,
+    height: 27,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 19,
+    paddingVertical: 4,
+  },
+  activeBtn: {
+    backgroundColor: '#5855D6',
   },
 });
 

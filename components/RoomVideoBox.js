@@ -4,8 +4,20 @@ import {RTCView} from '../openvidu-adapter/lib';
 import Button from './Button';
 
 const RoomVideoBox = props => {
+  const isHost = stream => {
+    try {
+      if (
+        stream.connection &&
+        JSON.parse(stream.connection.data) &&
+        'isHost' in JSON.parse(stream.connection.data)
+      ) {
+        return JSON.parse(stream.connection.data).isHost;
+      }
+    } catch (error) {}
+    return false;
+  };
+
   const getNicknameTag = stream => {
-    // Gets the nickName of the user
     try {
       if (
         stream.connection &&
@@ -17,23 +29,28 @@ const RoomVideoBox = props => {
     } catch (error) {}
     return '';
   };
+
   return (
     <View style={styles.videoContainer}>
-      {props.isHost ? (
-        <>
+      {isHost(props.stream) ? (
+        <View style={styles.btnRow}>
           <Button style={styles.micBtn}>
             <Image
               style={styles.micImage}
-              source={require('../assets/mic.png')}
+              source={
+                props.stream?.hasAudio || props.stream?.activeAudio
+                  ? require('../assets/mic.png')
+                  : require('../assets/mic-off.png')
+              }
             />
           </Button>
-          <Button style={styles.micBtn}>
+          <Button style={styles.dotBtn}>
             <Image
-              style={styles.micImage}
+              style={styles.dotImage}
               source={require('../assets/3dots.png')}
             />
           </Button>
-        </>
+        </View>
       ) : (
         <></>
       )}
@@ -42,7 +59,7 @@ const RoomVideoBox = props => {
         objectFit="cover"
         mirror={props.mirror}
         streamURL={props.stream?.getMediaStream().toURL()}
-        style={styles.selfView}
+        style={props.style || styles.selfView}
       />
       <Text style={styles.name}>{getNicknameTag(props.stream)}</Text>
     </View>
@@ -52,9 +69,10 @@ const RoomVideoBox = props => {
 const styles = StyleSheet.create({
   videoContainer: {
     position: 'relative',
+    width: '50%',
   },
   selfView: {
-    width: '50%',
+    width: '100%',
     height: 213,
     zIndex: 0,
   },
@@ -62,10 +80,29 @@ const styles = StyleSheet.create({
     height: 15,
     width: 12,
   },
+  dotBtn: {
+    backgroundColor: 'transparent',
+  },
+  dotImage: {
+    height: 13,
+    width: 3,
+  },
   micBtn: {
+    width: 27,
+    height: 27,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 27,
+  },
+  btnRow: {
     position: 'absolute',
     top: 10,
     left: 10,
+    flex: 1,
+    flexDirection: 'row',
+    width: '85%',
+    justifyContent: 'space-between',
+    zIndex: 1,
   },
   name: {
     position: 'absolute',
@@ -74,6 +111,8 @@ const styles = StyleSheet.create({
     fontFamily: 'Urbanist',
     fontWeight: '500',
     fontSize: 12,
+    color: 'white',
+    backgroundColor: 'rgba(0,0,0,0.2)',
   },
 });
 
