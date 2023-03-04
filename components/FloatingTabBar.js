@@ -43,12 +43,9 @@ const FloatingTabBar = ({state, descriptors, navigation}) => {
             testID={options.tabBarTestID}
             onPress={onPress}
             onLongPress={onLongPress}
-            style={{flex: 1}}>
+            style={styles.tabBtn}>
             <Text
-              style={{
-                color: isFocused ? '#673ab7' : '#fff',
-                textAlign: 'center',
-              }}>
+              style={isFocused ? styles.focusedText : styles.nonFocusedText}>
               {label}
             </Text>
           </TouchableOpacity>
@@ -70,6 +67,17 @@ const styles = StyleSheet.create({
     bottom: 36,
     paddingHorizontal: 12,
     paddingVertical: 10,
+  },
+  focusedText: {
+    color: '#5855D6',
+    textAlign: 'center',
+  },
+  nonFocusedText: {
+    color: '#fff',
+    textAlign: 'center',
+  },
+  tabBtn: {
+    flex: 1,
   },
 });
 
