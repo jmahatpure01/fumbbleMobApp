@@ -24,7 +24,7 @@ function SettingsScreen() {
         style={{borderWidth: 1, height: 40, width: 200, color: 'black'}}
         placeholder="user"
         placeholderTextColor="#000"
-        defaultValue="host"
+        defaultValue="user"
         onChangeText={text => AsyncStorage.setItem('userType', text)}
       />
     </View>

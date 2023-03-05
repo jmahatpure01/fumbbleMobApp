@@ -50,14 +50,13 @@ export default class Room extends Component {
   }
 
   async componentDidMount() {
-    this.joinSession('PUBLISHER');
     const userType = await AsyncStorage.getItem('userType');
+    console.log(userType);
     this.setState({
       isHost: userType === 'host',
       role: userType === 'host' ? 'MODERATOR' : 'PUBLISHER',
     });
-    InCallManager.setForceSpeakerphoneOn(true);
-    InCallManager.setKeepScreenOn(true);
+    this.joinSession('PUBLISHER');
   }
 
   componentWillUnmount() {
@@ -186,6 +185,9 @@ export default class Room extends Component {
                 mySession.publish(publisher);
               },
             );
+            InCallManager.start({media: 'video'});
+          } else {
+            InCallManager.start({media: 'audio'});
           }
           this.setState({connected: true});
         } catch (error) {
@@ -221,6 +223,19 @@ export default class Room extends Component {
 
     if (mySession) {
       mySession.disconnect();
+    }
+    InCallManager.stop();
+
+    if (this.state.isHost) {
+      fetch(APPLICATION_SERVER_URL + '/api/close-session', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          sessionId: this.state.mySessionId,
+        }),
+      });
     }
 
     // Empty all properties...
@@ -327,7 +342,7 @@ export default class Room extends Component {
         PermissionsAndroid.PERMISSIONS.CAMERA,
         {
           title: 'Camera Permission',
-          message: 'OpenVidu needs access to your camera',
+          message: 'Fumbble needs access to your camera',
           buttonNeutral: 'Ask Me Later',
           buttonNegative: 'Cancel',
           buttonPositive: 'OK',
@@ -337,7 +352,7 @@ export default class Room extends Component {
         PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
         {
           title: 'Audio Permission',
-          message: 'OpenVidu needs access to your microphone',
+          message: 'Fumbble needs access to your microphone',
           buttonNeutral: 'Ask Me Later',
           buttonNegative: 'Cancel',
           buttonPositive: 'OK',
@@ -403,18 +418,8 @@ export default class Room extends Component {
 
   render() {
     return (
-      <View style={{height: '100%'}}>
-        <View
-          style={[
-            styles.container,
-            {
-              flexDirection: 'row',
-              overflowX: 'auto',
-              height: 'auto',
-              justifyContent: 'center',
-              flexWrap: 'wrap',
-            },
-          ]}>
+      <View style={styles.container}>
+        <View style={styles.subscribersContainer}>
           {this.state.subscribers.map((item, index) => {
             return (
               <View key={'subscriber-' + index}>
@@ -430,7 +435,7 @@ export default class Room extends Component {
           {this.state.isHost ? (
             <Button
               text="Pause"
-              style={{width: '60%'}}
+              style={styles.pauseBtn}
               onPress={() => this.muteUnmuteCamera()}
             />
           ) : (
@@ -438,12 +443,12 @@ export default class Room extends Component {
               <Button
                 style={{
                   backgroundColor:
-                    this.state.role === 'PUBLISHER' ? '#fff' : '#5855D6',
+                    this.state.role === 'SUBSCRIBER' ? '#5855D6' : '#fff',
                   width: '50%',
-                  zIndex: 2,
+                  zIndex: this.state.role === 'SUBSCRIBER' ? 2 : 1,
                 }}
                 textStyle={{
-                  color: this.state.role === 'PUBLISHER' ? '#000' : '#FFF',
+                  color: this.state.role === 'SUBSCRIBER' ? '#FFF' : '#000',
                 }}
                 text="View"
                 onPress={() => this.switchConnection()}
@@ -451,31 +456,52 @@ export default class Room extends Component {
               <Button
                 style={{
                   backgroundColor:
-                    this.state.role === 'SUBSCRIBER' ? '#fff' : '#5855D6',
+                    this.state.role === 'PUBLISHER' ? '#5855D6' : '#fff',
                   width: '50%',
-                  borderTopLeftRadius: 0,
-                  borderBottomLeftRadius: 0,
-                  marginLeft: -8,
-                  zIndex: 1,
+                  marginLeft: -25,
+                  zIndex: this.state.role === 'PUBLISHER' ? 2 : 1,
                 }}
                 textStyle={{
-                  color: this.state.role === 'SUBSCRIBER' ? '#000' : '#FFF',
+                  color: this.state.role === 'PUBLISHER' ? '#FFF' : '#000',
                 }}
                 text="Interact"
                 onPress={() => this.switchConnection()}
               />
             </View>
           )}
-          <Button style={styles.micBtn} onPress={() => this.muteUnmuteMic()}>
-            <Image
-              style={styles.micImage}
-              source={
-                this.state.audio
-                  ? require('../assets/mic.png')
-                  : require('../assets/mic-off.png')
-              }
-            />
-          </Button>
+          {this.state.role === 'PUBLISHER' || this.state.isHost ? (
+            <Button
+              style={[
+                styles.micBtn,
+                this.state.audio ? styles.disabledBtn : null,
+              ]}
+              onPress={() => this.muteUnmuteMic()}>
+              <Image
+                style={styles.micImage}
+                source={
+                  this.state.audio
+                    ? require('../assets/mic.png')
+                    : require('../assets/mic-off.png')
+                }
+              />
+            </Button>
+          ) : (
+            <Button
+              style={[
+                styles.micBtn,
+                this.state.speaker ? styles.disabledBtn : null,
+              ]}
+              onPress={() => this.muteUnmuteSpeaker()}>
+              <Image
+                style={styles.micImage}
+                source={
+                  this.state.speaker
+                    ? require('../assets/speaker.png')
+                    : require('../assets/speaker-off.png')
+                }
+              />
+            </Button>
+          )}
           <Button style={styles.redBtn} onPress={() => this.leaveSession()}>
             <Image
               style={styles.crossImage}
@@ -490,10 +516,17 @@ export default class Room extends Component {
 
 const styles = StyleSheet.create({
   container: {
+    height: '100%',
+  },
+  subscribersContainer: {
     justifyContent: 'center',
     alignItems: 'center',
     flex: 1,
     paddingTop: Platform.OS === 'ios' ? 20 : 0,
+    flexDirection: 'row',
+    overflowX: 'auto',
+    height: 'auto',
+    flexWrap: 'wrap',
   },
   selfView: {
     width: '50%',
@@ -531,5 +564,9 @@ const styles = StyleSheet.create({
     height: 27,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  pauseBtn: {width: '60%'},
+  disabledBtn: {
+    backgroundColor: '#333',
   },
 });
