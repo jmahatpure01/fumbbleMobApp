@@ -4,6 +4,7 @@ import {
   OpenViduReactNativeAdapter,
   OpenVidu,
   RTCView,
+  MediaStreamTrack,
 } from '../openvidu-adapter/lib';
 import {
   Image,
@@ -21,6 +22,12 @@ import FloatingButtonBar from '../components/FloatingButtonBar';
 import Button from '../components/Button';
 import RoomVideoBox from '../components/RoomVideoBox';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Mic from '../components/Svgs/Mic';
+import MicOff from '../components/Svgs/MicOff';
+import Speaker from '../components/Svgs/Speaker';
+import SpeakerOff from '../components/Svgs/SpeakerOff';
+import Cross from '../components/Svgs/Cross';
+import RNSoundLevel from 'react-native-sound-level';
 const {width, height} = Dimensions.get('screen');
 
 const APPLICATION_SERVER_URL = 'https://fumbble.com/';
@@ -46,8 +53,11 @@ export default class Room extends Component {
       isReconnecting: false,
       connected: false,
       isHost: true,
+      speakingUsers: [],
+      amISpeaking: false,
     };
   }
+  intervalId;
 
   async componentDidMount() {
     const userType = await AsyncStorage.getItem('userType');
@@ -96,9 +106,14 @@ export default class Room extends Component {
             var subscribers = Array.from(this.state.subscribers);
 
             subscribers.push(subscriber);
+
+            const speakingUsers = [...this.state.speakingUsers];
+            speakingUsers.push(false);
+
             // Update the state with the new subscribers
             this.setState({
               subscribers: subscribers,
+              speakingUsers,
             });
           } catch (err) {
             console.log(err);
@@ -185,10 +200,38 @@ export default class Room extends Component {
                 mySession.publish(publisher);
               },
             );
+            publisher.on('streamPropertyChanged', evt => {
+              console.log(evt);
+            });
+            RNSoundLevel.start();
+            RNSoundLevel.onNewFrame = data => {
+              // see "Returned data" section below
+              console.log('Sound level info', data);
+              if (data.value > -100) {
+                mySession.signal({
+                  data: 'isSpeaking', // Any string (optional)
+                  to: [], // Array of Connection objects (optional. Broadcast to everyone if empty)
+                  type: 'speaking', // The type of message (optional)
+                });
+              }
+            };
             InCallManager.start({media: 'video'});
           } else {
             InCallManager.start({media: 'audio'});
           }
+          mySession.on('signal:speaking', event => {
+            console.log(event.data); // Message
+            console.log(event.from); // Connection object of the sender
+            console.log(event.type); // The type of message ("my-chat")
+            const speakingUsers = [...this.state.speakingUsers];
+            const userIndex = this.state.subscribers.findIndex(
+              user =>
+                user.stream.connection.connectionId === event.from.connectionId,
+            );
+            if (userIndex > -1) {
+              speakingUsers[userIndex] = true;
+            }
+          });
           this.setState({connected: true});
         } catch (error) {
           console.log(error);
@@ -218,7 +261,7 @@ export default class Room extends Component {
 
   leaveSession() {
     // --- 7) Leave the session by calling 'disconnect' method over the Session object ---
-
+    RNSoundLevel.stop();
     const mySession = this.state.session;
 
     if (mySession) {
@@ -423,13 +466,20 @@ export default class Room extends Component {
           {this.state.subscribers.map((item, index) => {
             return (
               <View key={'subscriber-' + index}>
-                <RoomVideoBox style={styles.remoteView} stream={item.stream} />
+                <RoomVideoBox
+                  style={styles.remoteView}
+                  stream={item.stream}
+                  isSpeaking={this.state.speakingUsers[index]}
+                />
               </View>
             );
           })}
         </View>
         {this.state.role !== 'SUBSCRIBER' ? (
-          <RoomVideoBox stream={this.state.mainStreamManager?.stream} />
+          <RoomVideoBox
+            stream={this.state.mainStreamManager?.stream}
+            isSpeaking={this.state.amISpeaking}
+          />
         ) : null}
         <FloatingButtonBar>
           {this.state.isHost ? (
@@ -439,14 +489,20 @@ export default class Room extends Component {
               onPress={() => this.muteUnmuteCamera()}
             />
           ) : (
-            <View style={{flexDirection: 'row', width: '60%'}}>
+            <View style={styles.btnRow}>
               <Button
+                // eslint-disable-next-line react-native/no-inline-styles
                 style={{
                   backgroundColor:
                     this.state.role === 'SUBSCRIBER' ? '#5855D6' : '#fff',
-                  width: '50%',
+                  width: this.state.role === 'SUBSCRIBER' ? '45%' : '55%',
+                  borderTopRightRadius:
+                    this.state.role === 'SUBSCRIBER' ? 19 : 0,
+                  borderBottomRightRadius:
+                    this.state.role === 'SUBSCRIBER' ? 19 : 0,
                   zIndex: this.state.role === 'SUBSCRIBER' ? 2 : 1,
                 }}
+                // eslint-disable-next-line react-native/no-inline-styles
                 textStyle={{
                   color: this.state.role === 'SUBSCRIBER' ? '#FFF' : '#000',
                 }}
@@ -454,15 +510,21 @@ export default class Room extends Component {
                 onPress={() => this.switchConnection()}
               />
               <Button
+                // eslint-disable-next-line react-native/no-inline-styles
                 style={{
                   backgroundColor:
-                    this.state.role === 'PUBLISHER' ? '#5855D6' : '#fff',
-                  width: '50%',
-                  marginLeft: -25,
-                  zIndex: this.state.role === 'PUBLISHER' ? 2 : 1,
+                    this.state.role === 'SUBSCRIBER' ? '#fff' : '#5855D6',
+                  width: this.state.role === 'SUBSCRIBER' ? '55%' : '45%',
+                  marginLeft: -10,
+                  borderTopLeftRadius:
+                    this.state.role === 'SUBSCRIBER' ? 0 : 19,
+                  borderBottomLeftRadius:
+                    this.state.role === 'SUBSCRIBER' ? 0 : 19,
+                  zIndex: this.state.role === 'SUBSCRIBER' ? 1 : 2,
                 }}
+                // eslint-disable-next-line react-native/no-inline-styles
                 textStyle={{
-                  color: this.state.role === 'PUBLISHER' ? '#FFF' : '#000',
+                  color: this.state.role === 'SUBSCRIBER' ? '#000' : '#FFF',
                 }}
                 text="Interact"
                 onPress={() => this.switchConnection()}
@@ -473,40 +535,36 @@ export default class Room extends Component {
             <Button
               style={[
                 styles.micBtn,
-                this.state.audio ? styles.disabledBtn : null,
+                !this.state.audio ? styles.disabledBtn : null,
               ]}
               onPress={() => this.muteUnmuteMic()}>
-              <Image
-                style={styles.micImage}
-                source={
-                  this.state.audio
-                    ? require('../assets/mic.png')
-                    : require('../assets/mic-off.png')
-                }
-              />
+              {this.state.audio ? (
+                <Mic style={styles.micImage} color="white" />
+              ) : (
+                <MicOff style={styles.micImage} color="white" />
+              )}
             </Button>
           ) : (
             <Button
               style={[
                 styles.micBtn,
-                this.state.speaker ? styles.disabledBtn : null,
+                !this.state.speaker ? styles.disabledBtn : null,
               ]}
               onPress={() => this.muteUnmuteSpeaker()}>
-              <Image
-                style={styles.micImage}
-                source={
-                  this.state.speaker
-                    ? require('../assets/speaker.png')
-                    : require('../assets/speaker-off.png')
-                }
-              />
+              {this.state.speaker ? (
+                <Speaker style={styles.speakerImage} color="white" />
+              ) : (
+                <SpeakerOff style={styles.speakerImage} color="white" />
+              )}
             </Button>
           )}
-          <Button style={styles.redBtn} onPress={() => this.leaveSession()}>
-            <Image
-              style={styles.crossImage}
-              source={require('../assets/cross.png')}
-            />
+          <Button
+            style={[
+              styles.redBtn,
+              this.state.role === 'SUBSCRIBER' ? styles.disabledBtn : null,
+            ]}
+            onPress={() => this.leaveSession()}>
+            <Cross style={styles.crossImage} color="white" />
           </Button>
         </FloatingButtonBar>
       </View>
@@ -527,6 +585,7 @@ const styles = StyleSheet.create({
     overflowX: 'auto',
     height: 'auto',
     flexWrap: 'wrap',
+    width: '100%',
   },
   selfView: {
     width: '50%',
@@ -568,5 +627,13 @@ const styles = StyleSheet.create({
   pauseBtn: {width: '60%'},
   disabledBtn: {
     backgroundColor: '#333',
+  },
+  speakerImage: {
+    height: 13.8,
+    width: 15,
+  },
+  btnRow: {
+    flexDirection: 'row',
+    width: '60%',
   },
 });

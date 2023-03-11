@@ -15,6 +15,19 @@ export default class RoomList extends Component {
       ],
     };
   }
+  componentDidMount() {
+    // this.intervalId = setInterval(() => {
+    //   Loudness.start('test');
+    //   Loudness.getLoudness(loudness => {
+    //     console.log('loudness', loudness);
+    //   });
+    //   Loudness.stop();
+    // }, 100);
+  }
+
+  componentWillUnmount() {
+    // clearInterval(this.intervalId);
+  }
 
   render() {
     return (

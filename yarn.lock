@@ -6127,6 +6127,11 @@ react-native-screens@^3.20.0:
     react-freeze "^1.0.0"
     warn-once "^0.1.0"
 
+react-native-sound-level@^1.1.5:
+  version "1.1.5"
+  resolved "https://registry.yarnpkg.com/react-native-sound-level/-/react-native-sound-level-1.1.5.tgz#9b7e29ee1e0d16315fb8e9bc7a72015ac66c34a3"
+  integrity sha512-H4dVYbif/PfzMOp9IpNjJUtbODYXeHk8tI0d9mWcJcBEB/ITcP4jSvDtAOH8B/Vcu4h4Owrvsuz/Y+UfS0biuw==
+
 react-native-svg@^13.8.0:
   version "13.8.0"
   resolved "https://registry.yarnpkg.com/react-native-svg/-/react-native-svg-13.8.0.tgz#b6a22cf77f8098f910490a13aeb160a37e182f97"

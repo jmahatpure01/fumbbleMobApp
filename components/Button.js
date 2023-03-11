@@ -33,8 +33,8 @@ const styles = StyleSheet.create({
   btnContainer: {
     flexDirection: 'row',
     backgroundColor: '#5855D6',
-    paddingVertical: 6,
     borderRadius: 19,
+    alignItems: 'center',
   },
   btnText: {
     textAlign: 'center',

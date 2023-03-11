@@ -2,6 +2,8 @@ import React from 'react';
 import {Image, StyleSheet, Text, View} from 'react-native';
 import {RTCView} from '../openvidu-adapter/lib';
 import Button from './Button';
+import Mic from './Svgs/Mic';
+import MicOff from './Svgs/MicOff';
 
 const RoomVideoBox = props => {
   const isHost = stream => {
@@ -30,19 +32,27 @@ const RoomVideoBox = props => {
     return '';
   };
 
+  const mute = () => {};
+
   return (
-    <View style={styles.videoContainer}>
+    <View
+      style={[
+        styles.videoContainer,
+        props.isSpeaking ? styles.blueBorder : null,
+      ]}>
       {isHost(props.stream) ? (
         <View style={styles.btnRow}>
-          <Button style={styles.micBtn}>
-            <Image
-              style={styles.micImage}
-              source={
-                props.stream?.hasAudio || props.stream?.activeAudio
-                  ? require('../assets/mic.png')
-                  : require('../assets/mic-off.png')
-              }
-            />
+          <Button
+            style={[
+              styles.micBtn,
+              props.stream?.activeAudio ? null : styles.disabledBtn,
+            ]}
+            onPress={() => mute()}>
+            {props.stream?.activeAudio ? (
+              <Mic style={styles.micImage} color="white" />
+            ) : (
+              <MicOff style={styles.micImage} color="#333333" />
+            )}
           </Button>
           <Button style={styles.dotBtn}>
             <Image
@@ -113,6 +123,12 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: 'white',
     backgroundColor: 'rgba(0,0,0,0.2)',
+  },
+  disabledBtn: {
+    backgroundColor: '#eee',
+  },
+  blueBorder: {
+    border: '1px solid #5855D6',
   },
 });
 
