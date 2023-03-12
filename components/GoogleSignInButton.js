@@ -35,7 +35,7 @@ const GoogleSignInButton = props => {
           const json = await response.json();
           console.log(json);
           AsyncStorage.setItem('token', json.user.uuid);
-          navigation.navigate('Home');
+          navigation.replace('Home');
         }
       }
       this.setState({userInfo});

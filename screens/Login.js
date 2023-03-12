@@ -13,7 +13,7 @@ export default class Login extends Component {
   async componentDidMount() {
     const token = await AsyncStorage.getItem('token');
     if (token) {
-      this.props.navigation.navigate('Home');
+      this.props.navigation.replace('Home');
     }
   }
 

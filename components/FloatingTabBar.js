@@ -32,7 +32,7 @@ const FloatingTabBar = ({state, descriptors, navigation}) => {
         }
         const isFocused = state.index === index;
 
-        const getIcon = () => <Icon color="white" />;
+        const getIcon = () => <Icon color={isFocused ? 'white' : 'black'} />;
 
         const onPress = () => {
           const event = navigation.emit({
@@ -75,7 +75,7 @@ const FloatingTabBar = ({state, descriptors, navigation}) => {
 const styles = StyleSheet.create({
   tabBar: {
     flexDirection: 'row',
-    backgroundColor: '#000',
+    backgroundColor: '#fff',
     width: '80%',
     marginLeft: '10%',
     marginRight: '10%',

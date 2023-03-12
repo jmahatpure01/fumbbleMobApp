@@ -1,8 +1,9 @@
 import React from 'react';
-import {Image, StyleSheet, Text, View} from 'react-native';
+import {Image, StyleSheet, Text, View, Dimensions} from 'react-native';
 import {RTCView} from '../openvidu-adapter/lib';
 import Button from './Button';
 import Mic from './Svgs/Mic';
+const {height} = Dimensions.get('screen');
 import MicOff from './Svgs/MicOff';
 
 const RoomVideoBox = props => {
@@ -41,7 +42,7 @@ const RoomVideoBox = props => {
           styles.borderContainer,
           props.isSpeaking ? styles.blueBorder : null,
         ]}>
-        {isHost(props.stream) ? (
+        {props.role === 'MODERATOR' && isHost(props.stream) ? (
           <View style={styles.btnRow}>
             <Button
               style={[
@@ -80,15 +81,16 @@ const RoomVideoBox = props => {
 
 const styles = StyleSheet.create({
   videoContainer: {
-    minWidth: '50%',
-    minHeight: 213,
+    flex: 1,
   },
   borderContainer: {
     position: 'relative',
   },
   selfView: {
-    width: '100%',
-    height: '100%',
+    minWidth: '50%',
+    maxWidth: '100%',
+    minHeight: height / 3,
+    maxHeight: '100%',
     zIndex: 0,
   },
   micImage: {

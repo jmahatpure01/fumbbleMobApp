@@ -20,7 +20,6 @@ import {
 import InCallManager from 'react-native-incall-manager';
 import FloatingButtonBar from '../components/FloatingButtonBar';
 import Button from '../components/Button';
-import RoomVideoBox from '../components/RoomVideoBox';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Mic from '../components/Svgs/Mic';
 import MicOff from '../components/Svgs/MicOff';
@@ -28,6 +27,8 @@ import Speaker from '../components/Svgs/Speaker';
 import SpeakerOff from '../components/Svgs/SpeakerOff';
 import Cross from '../components/Svgs/Cross';
 import RNSoundLevel from 'react-native-sound-level';
+import HostView from '../components/HostView';
+import ParticipantView from '../components/ParticipantView';
 const {width, height} = Dimensions.get('screen');
 
 const APPLICATION_SERVER_URL = 'https://fumbble.com/';
@@ -57,7 +58,6 @@ export default class Room extends Component {
       amISpeaking: false,
     };
   }
-  intervalId;
 
   async componentDidMount() {
     const userType = await AsyncStorage.getItem('userType');
@@ -203,32 +203,30 @@ export default class Room extends Component {
             publisher.on('streamPropertyChanged', evt => {
               console.log(evt);
             });
-            RNSoundLevel.start();
-            RNSoundLevel.onNewFrame = data => {
-              // see "Returned data" section below
-              console.log('Sound level info', data);
-              if (data.value > -100) {
-                mySession.signal({
-                  data: 'isSpeaking', // Any string (optional)
-                  to: [], // Array of Connection objects (optional. Broadcast to everyone if empty)
-                  type: 'speaking', // The type of message (optional)
-                });
-              } else {
-                mySession.signal({
-                  data: 'isNotSpeaking', // Any string (optional)
-                  to: [], // Array of Connection objects (optional. Broadcast to everyone if empty)
-                  type: 'speaking', // The type of message (optional)
-                });
-              }
-            };
+            if (this.state.audio) {
+              RNSoundLevel.start();
+              RNSoundLevel.onNewFrame = data => {
+                // see "Returned data" section below
+                if (data.value > -100) {
+                  mySession.signal({
+                    data: 'isSpeaking', // Any string (optional)
+                    to: [], // Array of Connection objects (optional. Broadcast to everyone if empty)
+                    type: 'speaking', // The type of message (optional)
+                  });
+                } else {
+                  mySession.signal({
+                    data: 'isNotSpeaking', // Any string (optional)
+                    to: [], // Array of Connection objects (optional. Broadcast to everyone if empty)
+                    type: 'speaking', // The type of message (optional)
+                  });
+                }
+              };
+            }
             InCallManager.start({media: 'video'});
           } else {
             InCallManager.start({media: 'audio'});
           }
           mySession.on('signal:speaking', event => {
-            console.log(event.data); // Message
-            console.log(event.from); // Connection object of the sender
-            console.log(event.type); // The type of message ("my-chat")
             const speakingUsers = [];
             for (let idx = 0; idx < this.state.subscribers.length; idx++) {
               speakingUsers.push(false);
@@ -353,8 +351,13 @@ export default class Room extends Component {
   }
 
   muteUnmuteMic() {
+    if (this.state.audio) {
+      RNSoundLevel.stop();
+    } else {
+      RNSoundLevel.start();
+    }
     this.state.mainStreamManager?.publishAudio(!this.state.audio);
-    this.setState({audio: !this.state.audio});
+    this.setState({audio: !this.state.audio, amISpeaking: !this.state.audio});
   }
 
   muteUnmuteCamera() {
@@ -475,24 +478,23 @@ export default class Room extends Component {
   render() {
     return (
       <View style={styles.container}>
-        <View style={styles.subscribersContainer}>
-          {this.state.subscribers.map((item, index) => {
-            return (
-              <View key={'subscriber-' + index}>
-                <RoomVideoBox
-                  stream={item.stream}
-                  isSpeaking={this.state.speakingUsers[index]}
-                />
-              </View>
-            );
-          })}
-          {this.state.role !== 'SUBSCRIBER' ? (
-            <RoomVideoBox
-              stream={this.state.mainStreamManager?.stream}
-              isSpeaking={this.state.amISpeaking}
-            />
-          ) : null}
-        </View>
+        {this.state.isHost ? (
+          <HostView
+            subscribers={this.state.subscribers}
+            speakingUsers={this.state.speakingUsers}
+            amISpeaking={this.state.amISpeaking}
+            mainStreamManager={this.state.mainStreamManager}
+            role={this.state.role}
+          />
+        ) : (
+          <ParticipantView
+            subscribers={this.state.subscribers}
+            speakingUsers={this.state.speakingUsers}
+            amISpeaking={this.state.amISpeaking}
+            mainStreamManager={this.state.mainStreamManager}
+            role={this.state.role}
+          />
+        )}
         <FloatingButtonBar>
           {this.state.isHost ? (
             <Button
@@ -587,17 +589,6 @@ export default class Room extends Component {
 const styles = StyleSheet.create({
   container: {
     height: '100%',
-  },
-  subscribersContainer: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    flex: 1,
-    paddingTop: Platform.OS === 'ios' ? 20 : 0,
-    flexDirection: 'row',
-    overflowX: 'auto',
-    height: 'auto',
-    flexWrap: 'wrap',
-    width: '100%',
   },
   selfView: {
     width: '50%',
