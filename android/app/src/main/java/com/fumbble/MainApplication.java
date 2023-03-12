@@ -1,4 +1,4 @@
-package com.fumbblemobapp;
+package com.fumbble;
 
 import android.app.Application;
 import com.facebook.react.PackageList;

@@ -5,6 +5,7 @@ const defaultStyles = StyleSheet.create({
   flexContainer: {
     flex: 1,
     flexDirection: 'column',
+    backgroundColor: '#000',
   },
   roomCard: {
     width: '50%',
@@ -16,6 +17,23 @@ const defaultStyles = StyleSheet.create({
     height: 200,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  brandText: {
+    fontSize: 36,
+    color: '#5855D6',
+    fontFamily: 'Unbounded-Medium',
+    fontWeight: '500',
+  },
+  centerContainer: {
+    flex: 1,
+    flexDirection: 'column',
+    backgroundColor: '#000',
+    alignItems: 'center',
+  },
+  blueLine: {
+    width: 48,
+    height: 3,
+    backgroundColor: '#5855D6',
   },
 });
 

@@ -179,8 +179,8 @@ export default class Room extends Component {
             const publisher = await this.OV.initPublisherAsync(undefined, {
               audioSource: undefined, // The source of audio. If undefined default microphone
               videoSource: undefined, // The source of video. If undefined default webcam
-              publishAudio: true, // Whether you want to start publishing with your audio unmuted or not
-              publishVideo: true, // Whether you want to start publishing with your video enabled or not
+              publishAudio: this.state.audio, // Whether you want to start publishing with your audio unmuted or not
+              publishVideo: this.state.video, // Whether you want to start publishing with your video enabled or not
               resolution: '640x480', // The resolution of your video
               frameRate: 30, // The frame rate of your video
               insertMode: 'APPEND', // How the video is inserted in the target element 'video-container'
@@ -213,6 +213,12 @@ export default class Room extends Component {
                   to: [], // Array of Connection objects (optional. Broadcast to everyone if empty)
                   type: 'speaking', // The type of message (optional)
                 });
+              } else {
+                mySession.signal({
+                  data: 'isNotSpeaking', // Any string (optional)
+                  to: [], // Array of Connection objects (optional. Broadcast to everyone if empty)
+                  type: 'speaking', // The type of message (optional)
+                });
               }
             };
             InCallManager.start({media: 'video'});
@@ -223,13 +229,18 @@ export default class Room extends Component {
             console.log(event.data); // Message
             console.log(event.from); // Connection object of the sender
             console.log(event.type); // The type of message ("my-chat")
-            const speakingUsers = [...this.state.speakingUsers];
+            const speakingUsers = [];
+            for (let idx = 0; idx < this.state.subscribers.length; idx++) {
+              speakingUsers.push(false);
+            }
             const userIndex = this.state.subscribers.findIndex(
               user =>
                 user.stream.connection.connectionId === event.from.connectionId,
             );
             if (userIndex > -1) {
-              speakingUsers[userIndex] = true;
+              speakingUsers[userIndex] = event.data === 'isSpeaking';
+              console.log(speakingUsers);
+              this.setState({speakingUsers});
             }
           });
           this.setState({connected: true});
@@ -278,6 +289,8 @@ export default class Room extends Component {
         body: JSON.stringify({
           sessionId: this.state.mySessionId,
         }),
+      }).then(response => {
+        console.log(response);
       });
     }
 
@@ -340,12 +353,12 @@ export default class Room extends Component {
   }
 
   muteUnmuteMic() {
-    this.state.mainStreamManager.publishAudio(!this.state.audio);
+    this.state.mainStreamManager?.publishAudio(!this.state.audio);
     this.setState({audio: !this.state.audio});
   }
 
   muteUnmuteCamera() {
-    this.state.mainStreamManager.publishVideo(!this.state.video);
+    this.state.mainStreamManager?.publishVideo(!this.state.video);
     this.setState({video: !this.state.video});
   }
 
@@ -467,20 +480,19 @@ export default class Room extends Component {
             return (
               <View key={'subscriber-' + index}>
                 <RoomVideoBox
-                  style={styles.remoteView}
                   stream={item.stream}
                   isSpeaking={this.state.speakingUsers[index]}
                 />
               </View>
             );
           })}
+          {this.state.role !== 'SUBSCRIBER' ? (
+            <RoomVideoBox
+              stream={this.state.mainStreamManager?.stream}
+              isSpeaking={this.state.amISpeaking}
+            />
+          ) : null}
         </View>
-        {this.state.role !== 'SUBSCRIBER' ? (
-          <RoomVideoBox
-            stream={this.state.mainStreamManager?.stream}
-            isSpeaking={this.state.amISpeaking}
-          />
-        ) : null}
         <FloatingButtonBar>
           {this.state.isHost ? (
             <Button

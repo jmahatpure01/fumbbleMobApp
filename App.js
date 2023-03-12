@@ -9,6 +9,7 @@ import FloatingTabBar from './components/FloatingTabBar';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import P2PRoom from './screens/P2PRoom';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Login from './screens/Login';
 
 function SettingsScreen() {
   return (
@@ -53,6 +54,7 @@ export default function App() {
         <Stack.Navigator
           screenOptions={{headerShown: false}}
           options={{gestureEnabled: true}}>
+          <Stack.Screen name="Login" component={Login} />
           <Stack.Screen name="Home" component={Home} />
           <Stack.Screen name="Room" component={Room} />
         </Stack.Navigator>

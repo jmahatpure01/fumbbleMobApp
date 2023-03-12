@@ -35,55 +35,60 @@ const RoomVideoBox = props => {
   const mute = () => {};
 
   return (
-    <View
-      style={[
-        styles.videoContainer,
-        props.isSpeaking ? styles.blueBorder : null,
-      ]}>
-      {isHost(props.stream) ? (
-        <View style={styles.btnRow}>
-          <Button
-            style={[
-              styles.micBtn,
-              props.stream?.activeAudio ? null : styles.disabledBtn,
-            ]}
-            onPress={() => mute()}>
-            {props.stream?.activeAudio ? (
-              <Mic style={styles.micImage} color="white" />
-            ) : (
-              <MicOff style={styles.micImage} color="#333333" />
-            )}
-          </Button>
-          <Button style={styles.dotBtn}>
-            <Image
-              style={styles.dotImage}
-              source={require('../assets/3dots.png')}
-            />
-          </Button>
-        </View>
-      ) : (
-        <></>
-      )}
-      <RTCView
-        zOrder={0}
-        objectFit="cover"
-        mirror={props.mirror}
-        streamURL={props.stream?.getMediaStream().toURL()}
-        style={props.style || styles.selfView}
-      />
-      <Text style={styles.name}>{getNicknameTag(props.stream)}</Text>
+    <View style={styles.videoContainer}>
+      <View
+        style={[
+          styles.borderContainer,
+          props.isSpeaking ? styles.blueBorder : null,
+        ]}>
+        {isHost(props.stream) ? (
+          <View style={styles.btnRow}>
+            <Button
+              style={[
+                styles.micBtn,
+                props.stream?.activeAudio ? null : styles.disabledBtn,
+              ]}
+              onPress={() => mute()}>
+              {props.stream?.activeAudio ? (
+                <Mic style={styles.micImage} color="white" />
+              ) : (
+                <MicOff style={styles.micImage} color="#333333" />
+              )}
+            </Button>
+            <Button style={styles.dotBtn}>
+              <Image
+                style={styles.dotImage}
+                source={require('../assets/3dots.png')}
+              />
+            </Button>
+          </View>
+        ) : (
+          <></>
+        )}
+        <RTCView
+          zOrder={0}
+          objectFit="cover"
+          mirror={props.mirror}
+          streamURL={props.stream?.getMediaStream().toURL()}
+          style={props.style || styles.selfView}
+        />
+        <Text style={styles.name}>{getNicknameTag(props.stream)}</Text>
+      </View>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   videoContainer: {
+    minWidth: '50%',
+    minHeight: 213,
+  },
+  borderContainer: {
     position: 'relative',
-    width: '50%',
   },
   selfView: {
     width: '100%',
-    height: 213,
+    height: '100%',
     zIndex: 0,
   },
   micImage: {
@@ -128,7 +133,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#eee',
   },
   blueBorder: {
-    border: '1px solid #5855D6',
+    borderColor: '#5855D6',
+    borderWidth: 2,
   },
 });
 

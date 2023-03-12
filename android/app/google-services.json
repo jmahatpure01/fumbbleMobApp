@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "733033622321",
+    "project_id": "fumbble-15226",
+    "storage_bucket": "fumbble-15226.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:733033622321:android:84fe8a94bf9a72cece9e10",
+        "android_client_info": {
+          "package_name": "com.fumbble"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "733033622321-m5q8chahu32bvtcnif424b3h3k8dhd79.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.fumbble",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "733033622321-vefo0026pdoqctq7i4feb43cpo8220o3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.fumbble",
+            "certificate_hash": "62cbb890a392261924bae8b55177b4e72fa53cfa"
+          }
+        },
+        {
+          "client_id": "733033622321-mmce2gp97sph3eeh3u7b7e0j1ghud4pd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD9m2crLEhWsoUTuFiXH5MbAIdBaEIKhNY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "733033622321-mmce2gp97sph3eeh3u7b7e0j1ghud4pd.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
