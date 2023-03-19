@@ -6,7 +6,7 @@ import {
 } from '@react-native-google-signin/google-signin';
 import {useNavigation} from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-const APPLICATION_SERVER_URL = 'https://fumbble.com/';
+import CONFIG from '../config';
 
 const GoogleSignInButton = props => {
   const navigation = useNavigation();
@@ -21,7 +21,7 @@ const GoogleSignInButton = props => {
       const userInfo = await GoogleSignin.signIn();
       console.log(userInfo);
       if (userInfo?.user?.email) {
-        const response = await fetch(APPLICATION_SERVER_URL + 'user', {
+        const response = await fetch(CONFIG.SERVER_URL + 'user', {
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({

@@ -36,7 +36,9 @@ function Home() {
     <Tab.Navigator
       // eslint-disable-next-line react/no-unstable-nested-components
       tabBar={props => <FloatingTabBar {...props} />}
-      screenOptions={{headerShown: false}}>
+      screenOptions={{
+        headerShown: false,
+      }}>
       <Tab.Screen name="P2PRooms" component={P2PRoom} />
       <Tab.Screen name="Rooms" component={RoomList} />
       <Tab.Screen name="Profile" component={SettingsScreen} />
@@ -47,10 +49,22 @@ function Home() {
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 
+const myTheme = {
+  dark: true,
+  colors: {
+    primary: '#5855D6',
+    background: '#000',
+    card: '#fff',
+    text: '#fff',
+    border: '#FFF',
+    notification: '#fff',
+  },
+};
+
 export default function App() {
   return (
     <GestureHandlerRootView style={{flex: 1}}>
-      <NavigationContainer>
+      <NavigationContainer theme={myTheme}>
         <Stack.Navigator
           screenOptions={{headerShown: false}}
           options={{gestureEnabled: true}}>

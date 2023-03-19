@@ -1,19 +1,10 @@
 import React, {Component} from 'react';
 import 'react-native-get-random-values';
+import {OpenViduReactNativeAdapter, OpenVidu} from '../openvidu-adapter/lib';
 import {
-  OpenViduReactNativeAdapter,
-  OpenVidu,
-  RTCView,
-  MediaStreamTrack,
-} from '../openvidu-adapter/lib';
-import {
-  Image,
   PermissionsAndroid,
   Platform,
-  ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
   View,
   Dimensions,
 } from 'react-native';
@@ -29,9 +20,10 @@ import Cross from '../components/Svgs/Cross';
 import RNSoundLevel from 'react-native-sound-level';
 import HostView from '../components/HostView';
 import ParticipantView from '../components/ParticipantView';
-const {width, height} = Dimensions.get('screen');
+import CONFIG from '../config';
+const {width} = Dimensions.get('screen');
+import {debounce} from 'lodash';
 
-const APPLICATION_SERVER_URL = 'https://fumbble.com/';
 export default class Room extends Component {
   constructor(props) {
     super(props);
@@ -48,7 +40,7 @@ export default class Room extends Component {
       mirror: true,
       videoSource: undefined,
       video: true,
-      audio: true,
+      audio: false,
       speaker: true,
       joinBtnEnabled: true,
       isReconnecting: false,
@@ -56,17 +48,23 @@ export default class Room extends Component {
       isHost: true,
       speakingUsers: [],
       amISpeaking: false,
+      mutedUsers: [],
     };
   }
 
   async componentDidMount() {
-    const userType = await AsyncStorage.getItem('userType');
-    console.log(userType);
-    this.setState({
-      isHost: userType === 'host',
-      role: userType === 'host' ? 'MODERATOR' : 'PUBLISHER',
-    });
-    this.joinSession('PUBLISHER');
+    const token = await AsyncStorage.getItem('token');
+    console.log(token);
+    if (token) {
+      const isHost = token === this.props.route.params.details.host_id;
+      const username = await AsyncStorage.getItem('username');
+      this.setState({
+        isHost,
+        role: isHost ? 'MODERATOR' : 'PUBLISHER',
+        myUserName: username,
+      });
+      this.joinSession(isHost ? 'MODERATOR' : 'PUBLISHER');
+    }
   }
 
   componentWillUnmount() {
@@ -109,11 +107,14 @@ export default class Room extends Component {
 
             const speakingUsers = [...this.state.speakingUsers];
             speakingUsers.push(false);
+            const mutedUsers = [...this.state.mutedUsers];
+            mutedUsers.push(false);
 
             // Update the state with the new subscribers
             this.setState({
               subscribers: subscribers,
               speakingUsers,
+              mutedUsers,
             });
           } catch (err) {
             console.log(err);
@@ -201,25 +202,33 @@ export default class Room extends Component {
               },
             );
             publisher.on('streamPropertyChanged', evt => {
-              console.log(evt);
+              if (evt.changedProperty === 'audioActive') {
+                mySession.signal({
+                  data: `${evt.newValue}`,
+                  to: [],
+                  type: 'micState',
+                });
+              }
             });
             if (this.state.audio) {
               RNSoundLevel.start();
               RNSoundLevel.onNewFrame = data => {
                 // see "Returned data" section below
-                if (data.value > -100) {
-                  mySession.signal({
-                    data: 'isSpeaking', // Any string (optional)
-                    to: [], // Array of Connection objects (optional. Broadcast to everyone if empty)
-                    type: 'speaking', // The type of message (optional)
-                  });
-                } else {
-                  mySession.signal({
-                    data: 'isNotSpeaking', // Any string (optional)
-                    to: [], // Array of Connection objects (optional. Broadcast to everyone if empty)
-                    type: 'speaking', // The type of message (optional)
-                  });
-                }
+                debounce(function () {
+                  if (data.value > -100) {
+                    mySession.signal({
+                      data: 'isSpeaking', // Any string (optional)
+                      to: [], // Array of Connection objects (optional. Broadcast to everyone if empty)
+                      type: 'speaking', // The type of message (optional)
+                    });
+                  } else {
+                    mySession.signal({
+                      data: 'isNotSpeaking', // Any string (optional)
+                      to: [], // Array of Connection objects (optional. Broadcast to everyone if empty)
+                      type: 'speaking', // The type of message (optional)
+                    });
+                  }
+                }, 500)();
               };
             }
             InCallManager.start({media: 'video'});
@@ -227,9 +236,15 @@ export default class Room extends Component {
             InCallManager.start({media: 'audio'});
           }
           mySession.on('signal:speaking', event => {
-            const speakingUsers = [];
-            for (let idx = 0; idx < this.state.subscribers.length; idx++) {
-              speakingUsers.push(false);
+            let speakingUsers = [];
+            if (
+              this.state.speakingUsers?.length !== this.state.subscribers.length
+            ) {
+              for (let idx = 0; idx < this.state.subscribers.length; idx++) {
+                speakingUsers.push(false);
+              }
+            } else {
+              speakingUsers = [...this.state.speakingUsers];
             }
             const userIndex = this.state.subscribers.findIndex(
               user =>
@@ -237,9 +252,31 @@ export default class Room extends Component {
             );
             if (userIndex > -1) {
               speakingUsers[userIndex] = event.data === 'isSpeaking';
-              console.log(speakingUsers);
               this.setState({speakingUsers});
             }
+          });
+          mySession.on('signal:micState', event => {
+            let mutedUsers = [];
+            if (
+              this.state.mutedUsers?.length !== this.state.subscribers.length
+            ) {
+              for (let idx = 0; idx < this.state.subscribers.length; idx++) {
+                mutedUsers.push();
+              }
+            } else {
+              mutedUsers = [...this.state.mutedUsers];
+            }
+            const userIndex = this.state.subscribers.findIndex(
+              user =>
+                user.stream.connection.connectionId === event.from.connectionId,
+            );
+            if (userIndex > -1) {
+              mutedUsers[userIndex] = event.data === 'false';
+              this.setState({mutedUsers});
+            }
+          });
+          mySession.on('signal:changeMicState', event => {
+            this.muteUnmuteMic();
           });
           this.setState({connected: true});
         } catch (error) {
@@ -270,7 +307,11 @@ export default class Room extends Component {
 
   leaveSession() {
     // --- 7) Leave the session by calling 'disconnect' method over the Session object ---
-    RNSoundLevel.stop();
+    try {
+      RNSoundLevel.stop();
+    } catch (err) {
+      console.log(err);
+    }
     const mySession = this.state.session;
 
     if (mySession) {
@@ -279,7 +320,7 @@ export default class Room extends Component {
     InCallManager.stop();
 
     if (this.state.isHost) {
-      fetch(APPLICATION_SERVER_URL + '/api/close-session', {
+      fetch(CONFIG.SERVER_URL + 'api/close-session', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -288,7 +329,7 @@ export default class Room extends Component {
           sessionId: this.state.mySessionId,
         }),
       }).then(response => {
-        console.log(response);
+        console.log('close-session', response);
       });
     }
 
@@ -356,8 +397,18 @@ export default class Room extends Component {
     } else {
       RNSoundLevel.start();
     }
-    this.state.mainStreamManager?.publishAudio(!this.state.audio);
     this.setState({audio: !this.state.audio, amISpeaking: !this.state.audio});
+    this.state.mainStreamManager?.publishAudio(!this.state.audio);
+  }
+
+  muteUnmuteSubscriberMic(connectionId) {
+    if (this.state.role === 'MODERATOR' && connectionId) {
+      this.state.session.signal({
+        data: '',
+        to: [connectionId],
+        type: 'changeMicState',
+      });
+    }
   }
 
   muteUnmuteCamera() {
@@ -376,7 +427,7 @@ export default class Room extends Component {
   }
 
   async createSession(sessionId) {
-    const response = await fetch(APPLICATION_SERVER_URL + 'api/sessions', {
+    const response = await fetch(CONFIG.SERVER_URL + 'api/sessions', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({customSessionId: sessionId}),
@@ -386,7 +437,7 @@ export default class Room extends Component {
 
   async createToken(sessionId) {
     const response = await fetch(
-      APPLICATION_SERVER_URL + 'api/sessions/' + sessionId + '/connections',
+      CONFIG.SERVER_URL + 'api/sessions/' + sessionId + '/connections',
       {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
@@ -482,17 +533,21 @@ export default class Room extends Component {
           <HostView
             subscribers={this.state.subscribers}
             speakingUsers={this.state.speakingUsers}
+            mutedUsers={this.state.mutedUsers}
             amISpeaking={this.state.amISpeaking}
             mainStreamManager={this.state.mainStreamManager}
             role={this.state.role}
+            muteUnmuteSubscriberMic={this.muteUnmuteSubscriberMic}
           />
         ) : (
           <ParticipantView
             subscribers={this.state.subscribers}
             speakingUsers={this.state.speakingUsers}
+            mutedUsers={this.state.mutedUsers}
             amISpeaking={this.state.amISpeaking}
             mainStreamManager={this.state.mainStreamManager}
             role={this.state.role}
+            muteUnmuteSubscriberMic={this.muteUnmuteSubscriberMic}
           />
         )}
         <FloatingButtonBar>

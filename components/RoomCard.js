@@ -8,7 +8,9 @@ const RoomCard = props => {
   return (
     <TouchableOpacity
       style={defaultStyles.roomCard}
-      onPress={() => navigation.navigate('Room', {id: props.id})}>
+      onPress={() =>
+        navigation.navigate('Room', {id: props.id, details: props.details})
+      }>
       <Text>{props.title}</Text>
     </TouchableOpacity>
   );

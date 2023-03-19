@@ -8,13 +8,13 @@ const defaultStyles = StyleSheet.create({
     backgroundColor: '#000',
   },
   roomCard: {
-    width: '50%',
+    width: 124,
     borderRadius: 12,
     flex: 1,
     flexDirection: 'column',
     backgroundColor: '#9f9f9f',
     color: '#1e1e1e',
-    height: 200,
+    height: 178,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -34,6 +34,10 @@ const defaultStyles = StyleSheet.create({
     width: 48,
     height: 3,
     backgroundColor: '#5855D6',
+  },
+  listSeperator: {
+    height: 0,
+    width: 10,
   },
 });
 

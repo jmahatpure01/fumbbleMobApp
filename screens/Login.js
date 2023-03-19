@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, {Component} from 'react';
 import {Text, View, StyleSheet, Dimensions} from 'react-native';
 import GoogleSignInButton from '../components/GoogleSignInButton';
+import CONFIG from '../config';
 import defaultStyles from '../styles/default.style';
 const {height} = Dimensions.get('screen');
 
@@ -13,6 +14,11 @@ export default class Login extends Component {
   async componentDidMount() {
     const token = await AsyncStorage.getItem('token');
     if (token) {
+      const response = await fetch(CONFIG.SERVER_URL + 'getUser/' + token);
+      if (response.ok) {
+        const json = await response.json();
+        AsyncStorage.setItem('username', json.user?.email?.split('@')[0]);
+      }
       this.props.navigation.replace('Home');
     }
   }
