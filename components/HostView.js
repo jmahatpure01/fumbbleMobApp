@@ -43,7 +43,7 @@ const HostView = props => {
     }
 
     if (
-      props.focusedParticipantIndex &&
+      props.focusedParticipantIndex > -1 &&
       tempParticipants[props.focusedParticipantIndex]
     ) {
       tempHosts.splice(

@@ -48,7 +48,7 @@ export default class Room extends Component {
       speakingUsers: [],
       amISpeaking: false,
       mutedUsers: [],
-      focusedParticipantIndex: null,
+      focusedParticipantIndex: -1,
     };
   }
 
@@ -295,6 +295,7 @@ export default class Room extends Component {
   };
 
   setFocusedParticipantIndex = index => {
+    console.log(index);
     this.setState({focusedParticipantIndex: index});
   };
 
@@ -611,7 +612,7 @@ export default class Room extends Component {
               />
             </View>
           )}
-          {this.state.role === 'PUBLISHER' || this.state.isHost ? (
+          {this.state.role === 'MODERATOR' || this.state.isHost ? (
             <Button
               style={[
                 styles.micBtn,

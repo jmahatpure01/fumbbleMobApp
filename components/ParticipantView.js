@@ -58,7 +58,10 @@ const ParticipantView = props => {
             isSpeaking={speakingHosts[index]}
             isMuted={mutedHosts[index]}
             role={props.role}
-            style={{minHeight: hosts?.length === 2 ? height / 2 : height / 3}}
+            style={{
+              minHeight: hosts?.length <= 2 ? height / 2 : height / 3,
+              height: hosts?.length <= 2 ? height / 2 : height / 3,
+            }}
           />
         )}
       />
