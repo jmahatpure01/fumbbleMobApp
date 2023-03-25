@@ -10,39 +10,14 @@ import {
 import {RTCView} from '../openvidu-adapter/lib';
 import Button from './Button';
 import Mic from './Svgs/Mic';
-const {height} = Dimensions.get('screen');
+const {height} = Dimensions.get('window');
 import MicOff from './Svgs/MicOff';
+import {getNicknameTag} from '../utility';
 
 const RoomVideoBox = props => {
-  const isHost = stream => {
-    try {
-      if (
-        stream.connection &&
-        JSON.parse(stream.connection.data) &&
-        'isHost' in JSON.parse(stream.connection.data)
-      ) {
-        return JSON.parse(stream.connection.data).isHost;
-      }
-    } catch (error) {}
-    return false;
-  };
-
-  const getNicknameTag = stream => {
-    try {
-      if (
-        stream.connection &&
-        JSON.parse(stream.connection.data) &&
-        JSON.parse(stream.connection.data).clientData
-      ) {
-        return JSON.parse(stream.connection.data).clientData;
-      }
-    } catch (error) {}
-    return '';
-  };
-
-  const mute = connectionId => {
-    if (props.muteUnmuteSubscriberMic && connectionId) {
-      props.muteUnmuteSubscriberMic(connectionId);
+  const mute = connection => {
+    if (props.muteUnmuteSubscriberMic && connection) {
+      props.muteUnmuteSubscriberMic(connection);
     }
   };
 
@@ -61,7 +36,7 @@ const RoomVideoBox = props => {
           styles.borderContainer,
           props.isSpeaking && !props.isMuted ? styles.blueBorder : null,
         ]}>
-        {props.role === 'MODERATOR' && isHost(props.stream) ? (
+        {props.role === 'MODERATOR' && props.isHost ? (
           <View style={styles.btnRow}>
             <Button
               style={[
@@ -70,7 +45,7 @@ const RoomVideoBox = props => {
                   ? null
                   : styles.disabledBtn,
               ]}
-              onPress={() => mute(props.stream?.connection?.connectionId)}>
+              onPress={() => mute(props.stream?.connection)}>
               {props.stream?.audioActive && !props.isMuted ? (
                 <Mic style={styles.micImage} color="white" />
               ) : (
@@ -130,7 +105,7 @@ const styles = StyleSheet.create({
   selfView: {
     minWidth: '50%',
     maxWidth: '100%',
-    minHeight: height / 3 - 17,
+    minHeight: height / 3,
     maxHeight: '100%',
     zIndex: 0,
   },

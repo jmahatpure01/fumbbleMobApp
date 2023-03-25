@@ -4,7 +4,7 @@ import {Text, View, StyleSheet, Dimensions} from 'react-native';
 import GoogleSignInButton from '../components/GoogleSignInButton';
 import CONFIG from '../config';
 import defaultStyles from '../styles/default.style';
-const {height} = Dimensions.get('screen');
+const {height} = Dimensions.get('window');
 
 export default class Login extends Component {
   constructor(props) {

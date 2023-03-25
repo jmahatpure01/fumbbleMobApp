@@ -1,21 +1,10 @@
 import React from 'react';
 import {View, StyleSheet, FlatList, Dimensions} from 'react-native';
 import RoomVideoBox from '../components/RoomVideoBox';
-const {height} = Dimensions.get('screen');
+const {height} = Dimensions.get('window');
+import {isHost} from '../utility';
 
 const ParticipantView = props => {
-  const isHost = stream => {
-    try {
-      if (
-        stream.connection &&
-        JSON.parse(stream.connection.data) &&
-        'isHost' in JSON.parse(stream.connection.data)
-      ) {
-        return JSON.parse(stream.connection.data).isHost;
-      }
-    } catch (error) {}
-    return false;
-  };
   const [participants, setParticipants] = React.useState([]);
   const [speakingParticipants, setSpeakingParticipants] = React.useState([]);
   const [hosts, setHosts] = React.useState([]);

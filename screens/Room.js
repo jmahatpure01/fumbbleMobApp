@@ -21,7 +21,7 @@ import RNSoundLevel from 'react-native-sound-level';
 import HostView from '../components/HostView';
 import ParticipantView from '../components/ParticipantView';
 import CONFIG from '../config';
-const {width} = Dimensions.get('screen');
+const {width} = Dimensions.get('window');
 import {debounce} from 'lodash';
 
 export default class Room extends Component {
@@ -42,13 +42,13 @@ export default class Room extends Component {
       video: true,
       audio: false,
       speaker: true,
-      joinBtnEnabled: true,
       isReconnecting: false,
       connected: false,
       isHost: true,
       speakingUsers: [],
       amISpeaking: false,
       mutedUsers: [],
+      focusedParticipantIndex: null,
     };
   }
 
@@ -81,7 +81,6 @@ export default class Room extends Component {
 
     this.setState(
       {
-        joinBtnEnabled: false,
         session: this.OV.initSession(),
         role,
       },
@@ -212,24 +211,7 @@ export default class Room extends Component {
             });
             if (this.state.audio) {
               RNSoundLevel.start();
-              RNSoundLevel.onNewFrame = data => {
-                // see "Returned data" section below
-                debounce(function () {
-                  if (data.value > -100) {
-                    mySession.signal({
-                      data: 'isSpeaking', // Any string (optional)
-                      to: [], // Array of Connection objects (optional. Broadcast to everyone if empty)
-                      type: 'speaking', // The type of message (optional)
-                    });
-                  } else {
-                    mySession.signal({
-                      data: 'isNotSpeaking', // Any string (optional)
-                      to: [], // Array of Connection objects (optional. Broadcast to everyone if empty)
-                      type: 'speaking', // The type of message (optional)
-                    });
-                  }
-                }, 500)();
-              };
+              RNSoundLevel.onNewFrame = this.soundLevelListener;
             }
             InCallManager.start({media: 'video'});
           } else {
@@ -286,13 +268,35 @@ export default class Room extends Component {
             error.code,
             error.message,
           );
-          this.setState({
-            joinBtnEnabled: true,
-          });
         }
       },
     );
   }
+
+  soundLevelListener = data => {
+    // see "Returned data" section below
+    debounce(() => {
+      if (data.value > -120) {
+        this.state.session.signal({
+          data: 'isSpeaking', // Any string (optional)
+          to: [], // Array of Connection objects (optional. Broadcast to everyone if empty)
+          type: 'speaking', // The type of message (optional)
+        });
+        this.setState({amISpeaking: true});
+      } else {
+        this.state.session.signal({
+          data: 'isNotSpeaking', // Any string (optional)
+          to: [], // Array of Connection objects (optional. Broadcast to everyone if empty)
+          type: 'speaking', // The type of message (optional)
+        });
+        this.setState({amISpeaking: false});
+      }
+    }, 500)();
+  };
+
+  setFocusedParticipantIndex = index => {
+    this.setState({focusedParticipantIndex: index});
+  };
 
   deleteSubscriber(stream) {
     var subscribers = Array.from(this.state.subscribers);
@@ -341,7 +345,6 @@ export default class Room extends Component {
         subscribers: [],
         mainStreamManager: undefined,
         publisher: undefined,
-        joinBtnEnabled: true,
         connected: false,
       });
     });
@@ -394,22 +397,29 @@ export default class Room extends Component {
   muteUnmuteMic() {
     if (this.state.audio) {
       RNSoundLevel.stop();
+      this.state.session.signal({
+        data: 'isNotSpeaking', // Any string (optional)
+        to: [], // Array of Connection objects (optional. Broadcast to everyone if empty)
+        type: 'speaking', // The type of message (optional)
+      });
     } else {
       RNSoundLevel.start();
+      RNSoundLevel.onNewFrame = this.soundLevelListener;
     }
-    this.setState({audio: !this.state.audio, amISpeaking: !this.state.audio});
     this.state.mainStreamManager?.publishAudio(!this.state.audio);
+    this.setState({audio: !this.state.audio, amISpeaking: !this.state.audio});
+    console.log('muteUnmuteMic', this.state.mainStreamManager);
   }
 
-  muteUnmuteSubscriberMic(connectionId) {
-    if (this.state.role === 'MODERATOR' && connectionId) {
+  muteUnmuteSubscriberMic = connection => {
+    if (this.state.role === 'MODERATOR' && connection) {
       this.state.session.signal({
         data: '',
-        to: [connectionId],
+        to: [connection],
         type: 'changeMicState',
       });
     }
-  }
+  };
 
   muteUnmuteCamera() {
     this.state.mainStreamManager?.publishVideo(!this.state.video);
@@ -514,7 +524,6 @@ export default class Room extends Component {
           subscribers: [],
           mainStreamManager: undefined,
           publisher: undefined,
-          joinBtnEnabled: true,
           connected: false,
         },
         () => {
@@ -538,6 +547,8 @@ export default class Room extends Component {
             mainStreamManager={this.state.mainStreamManager}
             role={this.state.role}
             muteUnmuteSubscriberMic={this.muteUnmuteSubscriberMic}
+            focusedParticipantIndex={this.state.focusedParticipantIndex}
+            setFocusedParticipantIndex={this.setFocusedParticipantIndex}
           />
         ) : (
           <ParticipantView

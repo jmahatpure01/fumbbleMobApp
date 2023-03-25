@@ -5,24 +5,13 @@ import {
   FlatList,
   ActivityIndicator,
   Text,
+  TouchableOpacity,
 } from 'react-native';
 import RoomVideoBox from '../components/RoomVideoBox';
+import {isHost} from '../utility';
 // import {AutoScrollFlatList} from 'react-native-autoscroll-flatlist';
 
 const HostView = props => {
-  const isHost = stream => {
-    try {
-      if (
-        stream.connection &&
-        JSON.parse(stream.connection.data) &&
-        'isHost' in JSON.parse(stream.connection.data)
-      ) {
-        return JSON.parse(stream.connection.data).isHost;
-      }
-    } catch (error) {}
-    return false;
-  };
-
   const [participants, setParticipants] = React.useState([]);
   const [mutedParticipants, setMutedParticipants] = React.useState([]);
   const [speakingParticipants, setSpeakingParticipants] = React.useState([]);
@@ -52,6 +41,34 @@ const HostView = props => {
       tempHosts.push(props.mainStreamManager);
       tempSpeakingHosts.push(props.amISpeaking);
     }
+
+    if (
+      props.focusedParticipantIndex &&
+      tempParticipants[props.focusedParticipantIndex]
+    ) {
+      tempHosts.splice(
+        0,
+        0,
+        tempParticipants.splice(props.focusedParticipantIndex, 1)[0],
+      );
+      tempSpeakingHosts.splice(
+        0,
+        0,
+        tempSpeakingParticipants.splice(props.focusedParticipantIndex, 1)[0],
+      );
+      tempMutedHosts.splice(
+        0,
+        0,
+        tempMutedParticipants.splice(props.focusedParticipantIndex, 1)[0],
+      );
+
+      if (!isHost(tempHosts[1].stream)) {
+        tempParticipants.push(tempHosts.splice(1, 1)[0]);
+        tempSpeakingParticipants.push(tempSpeakingHosts.splice(1, 1)[0]);
+        tempMutedParticipants.push(tempMutedHosts.splice(1, 1)[0]);
+      }
+    }
+
     setHosts(tempHosts);
     setParticipants(tempParticipants);
     setSpeakingParticipants(tempSpeakingParticipants);
@@ -59,6 +76,7 @@ const HostView = props => {
     setMutedHosts(tempMutedHosts);
     setMutedParticipants(tempMutedParticipants);
   }, [
+    props.focusedParticipantIndex,
     props.amISpeaking,
     props.mainStreamManager,
     props.mutedUsers,
@@ -69,6 +87,37 @@ const HostView = props => {
 
   const participantList = React.createRef();
 
+  const moveToHostList = index => {
+    // const tempHosts = [...hosts];
+    // const tempSpeakingHosts = [...speakingHosts];
+    // const tempMutedHosts = [...mutedHosts];
+    // const tempParticipants = [...participants];
+    // const tempSpeakingParticipants = [...speakingParticipants];
+    // const tempMutedParticipants = [...mutedParticipants];
+    if (participants[index]) {
+      props.setFocusedParticipantIndex(index);
+      // tempHosts.splice(0, 0, tempParticipants.splice(index, 1)[0]);
+      // tempSpeakingHosts.splice(
+      //   0,
+      //   0,
+      //   tempSpeakingParticipants.splice(index, 1)[0],
+      // );
+      // tempMutedHosts.splice(0, 0, tempMutedParticipants.splice(index, 1)[0]);
+
+      // if (!isHost(tempHosts[1].stream)) {
+      //   tempParticipants.push(tempHosts.splice(1, 1)[0]);
+      //   tempSpeakingParticipants.push(tempSpeakingHosts.splice(1, 1)[0]);
+      //   tempMutedParticipants.push(tempMutedHosts.splice(1, 1)[0]);
+      // }
+      // setHosts(tempHosts);
+      // setSpeakingHosts(tempSpeakingHosts);
+      // setMutedHosts(tempMutedHosts);
+      // setParticipants(tempParticipants);
+      // setSpeakingParticipants(tempSpeakingParticipants);
+      // setMutedParticipants(tempMutedParticipants);
+    }
+  };
+
   return (
     <View style={{flex: 1, flexDirection: 'column'}}>
       {participants.length > 0 ? (
@@ -78,7 +127,9 @@ const HostView = props => {
           style={styles.subscribersList}
           data={participants}
           renderItem={({item, index}) => (
-            <View key={'participants-' + index}>
+            <TouchableOpacity
+              key={'participants-' + index}
+              onPress={() => moveToHostList(index)}>
               <RoomVideoBox
                 stream={item?.stream}
                 isSpeaking={speakingParticipants[index]}
@@ -86,7 +137,7 @@ const HostView = props => {
                 role={props.role}
                 style={{width: 180}}
               />
-            </View>
+            </TouchableOpacity>
           )}
           keyExtractor={item => item?.stream?.connection?.connectionId}
         />
@@ -99,6 +150,7 @@ const HostView = props => {
       <FlatList
         style={{flex: 1}}
         data={hosts}
+        key={`${hosts?.length}`}
         numColumns={hosts?.length > 2 ? 2 : 1}
         keyExtractor={item => item?.stream?.connectionId}
         renderItem={({item, index}) => (
@@ -109,6 +161,7 @@ const HostView = props => {
             isMuted={mutedHosts[index]}
             muteUnmuteSubscriberMic={props.muteUnmuteSubscriberMic}
             role={props.role}
+            isHost={true}
           />
         )}
       />
