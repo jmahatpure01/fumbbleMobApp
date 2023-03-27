@@ -99,7 +99,7 @@ const RoomVideoBox = props => {
           ]}
         />
         <Text style={styles.name}>
-          {authUser !== getNicknameTag(props.stream)
+          {authUser === getNicknameTag(props.stream)
             ? 'You'
             : getNicknameTag(props.stream)}
         </Text>
