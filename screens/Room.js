@@ -268,7 +268,7 @@ export default class Room extends Component {
       insertMode: 'APPEND', // How the video is inserted in the target element 'video-container'
     });
 
-    if (publish) {
+    if (this.state.isHost || this.state.isCoHost || publish) {
       // Set the main video in the page to display our webcam and store our Publisher
       this.setState(
         {
