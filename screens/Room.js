@@ -7,6 +7,8 @@ import {
   StyleSheet,
   View,
   Dimensions,
+  Text,
+  ActivityIndicator,
 } from 'react-native';
 import InCallManager from 'react-native-incall-manager';
 import FloatingButtonBar from '../components/FloatingButtonBar';
@@ -49,6 +51,9 @@ export default class Room extends Component {
       amISpeaking: false,
       mutedUsers: [],
       focusedParticipantIndex: -1,
+      isCoHost: false,
+      token: null,
+      isLive: false,
     };
   }
 
@@ -57,11 +62,22 @@ export default class Room extends Component {
     console.log(token);
     if (token) {
       const isHost = token === this.props.route.params.details.host_id;
+      let isCoHost = false;
+      if (!isHost) {
+        const cohosts = this.props.route.params.details?.cohosts;
+        for (let idx = 0; idx < cohosts?.length || 0; idx++) {
+          if (cohosts[idx].user_id === token) {
+            isCoHost = true;
+          }
+        }
+      }
       const username = await AsyncStorage.getItem('username');
       this.setState({
         isHost,
         role: isHost ? 'MODERATOR' : 'PUBLISHER',
         myUserName: username,
+        isCoHost,
+        token,
       });
       this.joinSession(isHost ? 'MODERATOR' : 'PUBLISHER');
     }
@@ -160,11 +176,15 @@ export default class Room extends Component {
           // --- 4) Connect to the session with a valid user token ---
           // Get a token from the OpenVidu deployment
           const token = await this.getToken();
+          if (!token) {
+            return;
+          }
           // First param is the token got from the OpenVidu deployment. Second param can be retrieved by every user on event
           // 'streamCreated' (property Stream.connection.data), and will be appended to DOM as the user's nickname
-          await mySession.connect(token, {
+          await mySession.connect(token.token, {
             clientData: this.state.myUserName,
-            isHost: this.state.isHost,
+            isHost: this.state.isHost || this.state.isCoHost,
+            uuid: this.state.token,
           });
 
           if (Platform.OS === 'android') {
@@ -175,48 +195,9 @@ export default class Room extends Component {
           if (this.state.role !== 'SUBSCRIBER') {
             // Init a publisher passing undefined as targetElement (we don't want OpenVidu to insert a video
             // element: we will manage it on our own) and with the desired properties
-
-            const publisher = await this.OV.initPublisherAsync(undefined, {
-              audioSource: undefined, // The source of audio. If undefined default microphone
-              videoSource: undefined, // The source of video. If undefined default webcam
-              publishAudio: this.state.audio, // Whether you want to start publishing with your audio unmuted or not
-              publishVideo: this.state.video, // Whether you want to start publishing with your video enabled or not
-              resolution: '640x480', // The resolution of your video
-              frameRate: 30, // The frame rate of your video
-              insertMode: 'APPEND', // How the video is inserted in the target element 'video-container'
-            });
-
-            // --- 6) Publish your stream ---
-
-            // Set the main video in the page to display our webcam and store our Publisher
-            this.setState(
-              {
-                mainStreamManager: publisher,
-                videoSource: !publisher.properties.videoSource
-                  ? '1'
-                  : publisher.properties.videoSource, // 0: back camera | 1: user camera |
-              },
-              () => {
-                mySession.publish(publisher);
-              },
-            );
-            publisher.on('streamPropertyChanged', evt => {
-              if (evt.changedProperty === 'audioActive') {
-                mySession.signal({
-                  data: `${evt.newValue}`,
-                  to: [],
-                  type: 'micState',
-                });
-              }
-            });
-            if (this.state.audio) {
-              RNSoundLevel.start();
-              RNSoundLevel.onNewFrame = this.soundLevelListener;
-            }
-            InCallManager.start({media: 'video'});
-          } else {
-            InCallManager.start({media: 'audio'});
+            await this.publishVideo(mySession, token.isLive);
           }
+          InCallManager.start({media: 'video'});
           mySession.on('signal:speaking', event => {
             let speakingUsers = [];
             if (
@@ -260,6 +241,9 @@ export default class Room extends Component {
           mySession.on('signal:changeMicState', event => {
             this.muteUnmuteMic();
           });
+          mySession.on('signal:videoPublish', event => {
+            this.publishVideo(mySession, event.data === 'true');
+          });
           this.setState({connected: true});
         } catch (error) {
           console.log(error);
@@ -272,6 +256,95 @@ export default class Room extends Component {
       },
     );
   }
+
+  async publishVideo(mySession, publish) {
+    const publisher = await this.OV.initPublisherAsync(undefined, {
+      audioSource: undefined, // The source of audio. If undefined default microphone
+      videoSource: undefined, // The source of video. If undefined default webcam
+      publishAudio: this.state.audio, // Whether you want to start publishing with your audio unmuted or not
+      publishVideo: this.state.video, // Whether you want to start publishing with your video enabled or not
+      resolution: '640x480', // The resolution of your video
+      frameRate: 30, // The frame rate of your video
+      insertMode: 'APPEND', // How the video is inserted in the target element 'video-container'
+    });
+
+    if (publish) {
+      // Set the main video in the page to display our webcam and store our Publisher
+      this.setState(
+        {
+          mainStreamManager: publisher,
+          videoSource: !publisher.properties.videoSource
+            ? '1'
+            : publisher.properties.videoSource, // 0: back camera | 1: user camera |
+          isLive: true,
+        },
+        () => {
+          mySession.publish(publisher);
+        },
+      );
+    } else if (this.state.isLive) {
+      this.setState(
+        {
+          mainStreamManager: undefined,
+          videoSource: undefined, // 0: back camera | 1: user camera |
+          isLive: false,
+        },
+        () => {
+          mySession.unpublish(publisher);
+        },
+      );
+    } else {
+      this.setState({
+        mainStreamManager: publisher,
+        videoSource: !publisher.properties.videoSource
+          ? '1'
+          : publisher.properties.videoSource, // 0: back camera | 1: user camera |
+        isLive: false,
+      });
+    }
+
+    publisher.on('streamPropertyChanged', evt => {
+      if (evt.changedProperty === 'audioActive') {
+        mySession.signal({
+          data: `${evt.newValue}`,
+          to: [],
+          type: 'micState',
+        });
+      }
+    });
+    if (this.state.audio) {
+      RNSoundLevel.start();
+      RNSoundLevel.onNewFrame = this.soundLevelListener;
+    }
+  }
+
+  getNextParticipantSet = async oldParticipants => {
+    oldParticipants?.forEach(item => {
+      this.state.session.signal({
+        data: 'false',
+        to: [item.stream.connection],
+        type: 'videoPublish',
+      });
+    });
+    const response = await fetch(
+      CONFIG.SERVER_URL +
+        'api/get-random-connections/' +
+        this.state.mySessionId,
+      {
+        method: 'GET',
+      },
+    );
+    if (response.ok) {
+      const json = await response.json();
+      json.connections?.forEach(conn => {
+        this.state.session.signal({
+          data: 'true',
+          to: [conn],
+          type: 'videoPublish',
+        });
+      });
+    }
+  };
 
   soundLevelListener = data => {
     // see "Returned data" section below
@@ -295,7 +368,6 @@ export default class Room extends Component {
   };
 
   setFocusedParticipantIndex = index => {
-    console.log(index);
     this.setState({focusedParticipantIndex: index});
   };
 
@@ -313,7 +385,9 @@ export default class Room extends Component {
   leaveSession() {
     // --- 7) Leave the session by calling 'disconnect' method over the Session object ---
     try {
-      RNSoundLevel.stop();
+      if (RNSoundLevel?.onNewFrame === this.soundLevelListener) {
+        RNSoundLevel.stop();
+      }
     } catch (err) {
       console.log(err);
     }
@@ -433,8 +507,11 @@ export default class Room extends Component {
   }
 
   async getToken() {
-    const sessionId = await this.createSession(this.state.mySessionId);
-    return await this.createToken(sessionId);
+    let sessionId = this.state.mySessionId;
+    if (this.state.role === 'MODERATOR') {
+      sessionId = await this.createSession(this.state.mySessionId);
+    }
+    return this.createToken(sessionId);
   }
 
   async createSession(sessionId) {
@@ -452,9 +529,18 @@ export default class Room extends Component {
       {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          uuid: this.state.token,
+          role: this.state.role,
+          is_host: this.state.isHost || this.state.isCoHost,
+        }),
       },
     );
-    return await response.text(); // The token
+    if (!response.ok) {
+      setTimeout(() => this.joinSession(this.state.role), 1500);
+      return;
+    }
+    return response.json(); // The token
   }
 
   async checkAndroidPermissions() {
@@ -537,7 +623,7 @@ export default class Room extends Component {
   }
 
   render() {
-    return (
+    return this.state.connected ? (
       <View style={styles.container}>
         {this.state.isHost ? (
           <HostView
@@ -550,6 +636,7 @@ export default class Room extends Component {
             muteUnmuteSubscriberMic={this.muteUnmuteSubscriberMic}
             focusedParticipantIndex={this.state.focusedParticipantIndex}
             setFocusedParticipantIndex={this.setFocusedParticipantIndex}
+            getNextParticipantSet={this.getNextParticipantSet}
           />
         ) : (
           <ParticipantView
@@ -563,7 +650,7 @@ export default class Room extends Component {
           />
         )}
         <FloatingButtonBar>
-          {this.state.isHost ? (
+          {this.state.isHost || this.state.isCoHost ? (
             <Button
               text="Pause"
               style={styles.pauseBtn}
@@ -612,7 +699,7 @@ export default class Room extends Component {
               />
             </View>
           )}
-          {this.state.role === 'MODERATOR' || this.state.isHost ? (
+          {this.state.isHost || this.state.isCoHost || this.state.isLive ? (
             <Button
               style={[
                 styles.micBtn,
@@ -624,6 +711,10 @@ export default class Room extends Component {
               ) : (
                 <MicOff style={styles.micImage} color="white" />
               )}
+            </Button>
+          ) : !this.state.isLive && this.state.role !== 'SUBSCRIBER' ? (
+            <Button style={styles.micBtn}>
+              <ActivityIndicator color={'white'} />
             </Button>
           ) : (
             <Button
@@ -648,6 +739,11 @@ export default class Room extends Component {
             <Cross style={styles.crossImage} color="white" />
           </Button>
         </FloatingButtonBar>
+      </View>
+    ) : (
+      <View style={styles.loaderContainer}>
+        <ActivityIndicator color={'white'} />
+        <Text style={styles.loaderText}>Connecting...</Text>
       </View>
     );
   }
@@ -705,5 +801,16 @@ const styles = StyleSheet.create({
   btnRow: {
     flexDirection: 'row',
     width: '60%',
+  },
+  loaderContainer: {
+    height: '100%',
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#000',
+  },
+  loaderText: {
+    marginTop: 17,
+    color: '#fff',
   },
 });

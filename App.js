@@ -1,5 +1,5 @@
 import * as React from 'react';
-import {Text, View, TextInput} from 'react-native';
+import {Text, View, TextInput, Alert} from 'react-native';
 import {NavigationContainer} from '@react-navigation/native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
@@ -10,8 +10,15 @@ import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import P2PRoom from './screens/P2PRoom';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Login from './screens/Login';
+import ErrorBoundary from 'react-native-error-boundary';
 
 function SettingsScreen() {
+  const [username, setUsername] = React.useState('');
+  React.useEffect(() => {
+    AsyncStorage.getItem('username').then(value => {
+      setUsername(value);
+    });
+  }, []);
   return (
     <View
       style={{
@@ -20,14 +27,8 @@ function SettingsScreen() {
         alignItems: 'center',
         height: '100%',
       }}>
-      <Text style={{color: 'black'}}>Settings!</Text>
-      <TextInput
-        style={{borderWidth: 1, height: 40, width: 200, color: 'black'}}
-        placeholder="user"
-        placeholderTextColor="#000"
-        defaultValue="user"
-        onChangeText={text => AsyncStorage.setItem('userType', text)}
-      />
+      <Text style={{color: 'white'}}>Settings!</Text>
+      <Text style={{color: 'white'}}>{username}</Text>
     </View>
   );
 }
@@ -62,17 +63,22 @@ const myTheme = {
 };
 
 export default function App() {
+  const errorHandler = (error, stackTrace) => {
+    Alert.alert(error.message, JSON.stringify(stackTrace));
+  };
   return (
-    <GestureHandlerRootView style={{flex: 1}}>
-      <NavigationContainer theme={myTheme}>
-        <Stack.Navigator
-          screenOptions={{headerShown: false}}
-          options={{gestureEnabled: true}}>
-          <Stack.Screen name="Login" component={Login} />
-          <Stack.Screen name="Home" component={Home} />
-          <Stack.Screen name="Room" component={Room} />
-        </Stack.Navigator>
-      </NavigationContainer>
-    </GestureHandlerRootView>
+    <ErrorBoundary onError={errorHandler}>
+      <GestureHandlerRootView style={{flex: 1}}>
+        <NavigationContainer theme={myTheme}>
+          <Stack.Navigator
+            screenOptions={{headerShown: false}}
+            options={{gestureEnabled: true}}>
+            <Stack.Screen name="Login" component={Login} />
+            <Stack.Screen name="Home" component={Home} />
+            <Stack.Screen name="Room" component={Room} />
+          </Stack.Navigator>
+        </NavigationContainer>
+      </GestureHandlerRootView>
+    </ErrorBoundary>
   );
 }

@@ -117,7 +117,7 @@ const HostView = props => {
       // setMutedParticipants(tempMutedParticipants);
     }
   };
-
+  // Todo: Render a last element in participant list to refresh the list
   return (
     <View style={{flex: 1, flexDirection: 'column'}}>
       {participants.length > 0 ? (
@@ -152,7 +152,7 @@ const HostView = props => {
         data={hosts}
         key={`${hosts?.length}`}
         numColumns={hosts?.length > 2 ? 2 : 1}
-        keyExtractor={item => item?.stream?.connectionId}
+        keyExtractor={item => item?.stream?.connection?.connectionId}
         renderItem={({item, index}) => (
           <RoomVideoBox
             key={'host-' + index}

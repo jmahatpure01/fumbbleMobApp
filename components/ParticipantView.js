@@ -49,6 +49,7 @@ const ParticipantView = props => {
     <View style={{flex: 1}}>
       <FlatList
         data={hosts}
+        key={`${hosts?.length}`}
         numColumns={hosts?.length > 2 ? 2 : 1}
         keyExtractor={item => item?.stream?.connectionId}
         renderItem={({item, index}) => (

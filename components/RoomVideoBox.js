@@ -13,8 +13,15 @@ import Mic from './Svgs/Mic';
 const {height} = Dimensions.get('window');
 import MicOff from './Svgs/MicOff';
 import {getNicknameTag} from '../utility';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const RoomVideoBox = props => {
+  const [authUser, setAuthUser] = React.useState('');
+  React.useEffect(() => {
+    AsyncStorage.getItem('username').then(value => {
+      setAuthUser(value);
+    });
+  }, []);
   const mute = connection => {
     if (props.muteUnmuteSubscriberMic && connection) {
       props.muteUnmuteSubscriberMic(connection);
@@ -36,7 +43,9 @@ const RoomVideoBox = props => {
           styles.borderContainer,
           props.isSpeaking && !props.isMuted ? styles.blueBorder : null,
         ]}>
-        {props.role === 'MODERATOR' && props.isHost ? (
+        {props.role === 'MODERATOR' &&
+        props.isHost &&
+        authUser !== getNicknameTag(props.stream) ? (
           <View style={styles.btnRow}>
             <Button
               style={[
@@ -89,7 +98,11 @@ const RoomVideoBox = props => {
             },
           ]}
         />
-        <Text style={styles.name}>{getNicknameTag(props.stream)}</Text>
+        <Text style={styles.name}>
+          {authUser !== getNicknameTag(props.stream)
+            ? 'You'
+            : getNicknameTag(props.stream)}
+        </Text>
       </View>
     </View>
   );
