@@ -85,7 +85,7 @@ const RoomVideoBox = props => {
         <RTCView
           zOrder={0}
           objectFit="cover"
-          mirror={props.mirror}
+          mirror={true}
           streamURL={props.stream?.getMediaStream()?.toURL()}
           style={[
             styles.selfView,
