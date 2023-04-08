@@ -99,6 +99,7 @@ export default class Room extends Component {
       {
         session: this.OV.initSession(),
         role,
+        isLive: false,
       },
       async () => {
         // --- 3) Specify the actions when events take place in the session ---
@@ -123,7 +124,7 @@ export default class Room extends Component {
             const speakingUsers = [...this.state.speakingUsers];
             speakingUsers.push(false);
             const mutedUsers = [...this.state.mutedUsers];
-            mutedUsers.push(false);
+            mutedUsers.push(true);
 
             // Update the state with the new subscribers
             this.setState({

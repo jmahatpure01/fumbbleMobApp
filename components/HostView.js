@@ -18,6 +18,7 @@ const HostView = props => {
   const [hosts, setHosts] = React.useState([]);
   const [speakingHosts, setSpeakingHosts] = React.useState([]);
   const [mutedHosts, setMutedHosts] = React.useState([]);
+  let timeOut = React.useRef(null);
 
   React.useEffect(() => {
     const tempParticipants = [];
@@ -28,9 +29,11 @@ const HostView = props => {
     const tempMutedHosts = [];
     props.subscribers.forEach((item, index) => {
       if (isHost(item.stream)) {
-        tempHosts.push(item);
-        tempSpeakingHosts.push(props.speakingUsers[index]);
-        tempMutedHosts.push(props.mutedUsers[index]);
+        if (tempHosts.length < 3) {
+          tempHosts.push(item);
+          tempSpeakingHosts.push(props.speakingUsers[index]);
+          tempMutedHosts.push(props.mutedUsers[index]);
+        }
       } else {
         tempParticipants.push(item);
         tempSpeakingParticipants.push(props.speakingUsers[index]);
@@ -66,6 +69,24 @@ const HostView = props => {
         tempParticipants.push(tempHosts.splice(1, 1)[0]);
         tempSpeakingParticipants.push(tempSpeakingHosts.splice(1, 1)[0]);
         tempMutedParticipants.push(tempMutedHosts.splice(1, 1)[0]);
+      } else if (tempHosts.length > 4) {
+        tempHosts.splice(1, 1);
+        tempSpeakingHosts.splice(1, 1);
+        tempMutedHosts.splice(1, 1);
+      }
+      if (timeOut.current) {
+        clearTimeout(timeOut.current);
+        timeOut.current = null;
+      }
+      console.log(
+        tempSpeakingHosts[0],
+        tempMutedHosts[0],
+        props.focusedParticipantIndex,
+      );
+      if (!tempSpeakingHosts[0] && tempMutedHosts[0]) {
+        timeOut.current = setTimeout(() => {
+          props.setFocusedParticipantIndex(-1);
+        }, 30000);
       }
     }
 
@@ -83,6 +104,7 @@ const HostView = props => {
     props.role,
     props.speakingUsers,
     props.subscribers,
+    props,
   ]);
 
   const participantList = React.createRef();
