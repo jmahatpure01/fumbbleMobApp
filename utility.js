@@ -23,3 +23,16 @@ export function getNicknameTag(stream) {
   } catch (error) {}
   return '';
 }
+
+export function getUuidFromStream(stream) {
+  try {
+    if (
+      stream.connection &&
+      JSON.parse(stream.connection.data) &&
+      JSON.parse(stream.connection.data).uuid
+    ) {
+      return JSON.parse(stream.connection.data).uuid;
+    }
+  } catch (error) {}
+  return '';
+}
