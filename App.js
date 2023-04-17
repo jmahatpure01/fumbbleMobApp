@@ -11,6 +11,13 @@ import P2PRoom from './screens/P2PRoom';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Login from './screens/Login';
 import ErrorBoundary from 'react-native-error-boundary';
+import OnboardingScreens from './components/OnboardingScreens';
+import UserProfile from './components/ProfileSection/UserProfile';
+import RoomInvitees from './components/RoomDetails/RoomInvitees';
+import MyRoom from './components/RoomDetails/MyRoom';
+import RoomInfo from './components/RoomDetails/RoomInfo';
+import BottomTab from './components/BottomTab';
+import Trending from './components/Trending';
 
 function SettingsScreen() {
   const [username, setUsername] = React.useState('');
@@ -28,6 +35,7 @@ function SettingsScreen() {
         height: '100%',
       }}>
       <Text style={{color: 'white'}}>Settings!</Text>
+      <BottomTab />
       <Text style={{color: 'white'}}>{username}</Text>
     </View>
   );
@@ -73,9 +81,19 @@ export default function App() {
           <Stack.Navigator
             screenOptions={{headerShown: false}}
             options={{gestureEnabled: true}}>
+            {/* <Stack.Screen name="Trending" component={Trending} /> */}
+            {/* <Stack.Screen name="User_Profile" component={UserProfile} /> */}
+            {/* <Stack.Screen name="My_Room" component={MyRoom} /> */}
+            {/* <Stack.Screen name="Room_Info" component={RoomInfo} /> */}
+            {/* <Stack.Screen name="Room_Invites" component={RoomInvitees} /> */}
+            <Stack.Screen name="Onboarding" component={OnboardingScreens} />
             <Stack.Screen name="Login" component={Login} />
             <Stack.Screen name="Home" component={Home} />
             <Stack.Screen name="Room" component={Room} />
+            <Stack.Screen
+              name="Onboarding_Screen"
+              component={OnboardingScreens}
+            />
           </Stack.Navigator>
         </NavigationContainer>
       </GestureHandlerRootView>

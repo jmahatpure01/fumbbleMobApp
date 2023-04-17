@@ -25,44 +25,99 @@ export default class Login extends Component {
 
   render() {
     return (
-      <View style={[defaultStyles.centerContainer, styles.loginContainer]}>
-        <Text style={defaultStyles.brandText}>Fumbble</Text>
-        <View style={styles.loginTextContainer}>
-          <Text style={styles.loginText}>Login / Sign up</Text>
-          <View style={defaultStyles.blueLine} />
+      <View style={styles.background}>
+        <View style={styles.logo}>
+          <Text style={defaultStyles.brandText}>Fumbble</Text>
         </View>
-        <Text style={styles.agreementText}>
-          By signing up you are agreeing to our Terms of use and Privacy Policy
-        </Text>
-        <GoogleSignInButton />
+        <View style={styles.content}>
+          <Text style={styles.contentText}>Live. Live</Text>
+        </View>
+        <View style={styles.footer}>
+          <View style={{alignItems: 'center'}}>
+            <Text style={styles.registeration}>Login / SignUp</Text>
+            <View style={styles.loginUnderline}></View>
+          </View>
+          <View style={styles.termNconditionContainer}>
+            <Text style={styles.termsNcondition}>
+              By signing up you are agreeing to our{' '}
+              <Text style={{textDecorationLine: 'underline'}}>
+                Terms of use
+              </Text>{' '}
+              and{' '}
+              <Text style={{textDecorationLine: 'underline'}}>
+                Privacy Policy
+              </Text>
+            </Text>
+          </View>
+          <View style={styles.btnContainer}>
+            <GoogleSignInButton />
+          </View>
+        </View>
       </View>
     );
   }
 }
 
 const styles = StyleSheet.create({
-  loginContainer: {
+  background: {
+    backgroundColor: '#000000',
+    flex: 1,
     height: height,
-    borderWidth: 1,
-    justifyContent: 'space-evenly',
-    paddingBottom: '10%',
-    paddingTop: '15%',
+    justifyContent: 'space-around',
+    alignItems: 'center',
   },
-  loginText: {
+  logo: {
+    marginTop: '25%',
+  },
+  logoText: {
+    fontFamily: 'Unbounded-Regular',
+    fontSize: 46,
+    fontWeight: '600',
+    color: '#5855D6',
+  },
+  content: {
+    borderColor: 'green',
+    marginBottom: '40%',
+    marginTop: '20%',
+  },
+  contentText: {
+    fontSize: 30,
+    color: '#EEEEEE',
+    fontFamily: 'Urbanist-Regular',
+  },
+  footer: {
+    borderColor: 'blue',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  registeration: {
     fontFamily: 'Unbounded-Regular',
     color: '#5855D6',
     fontSize: 18,
     marginBottom: 12,
   },
-  loginTextContainer: {
-    justifyContent: 'center',
-    alignItems: 'center',
+  loginUnderline: {
+    height: 3,
+    width: 45,
+    backgroundColor: '#5855D6',
+    marginBottom: 30,
   },
-  agreementText: {
+  termNconditionContainer: {
+    width: '70%',
+  },
+  termsNcondition: {
+    textAlign: 'center',
+    marginBottom: 20,
     fontSize: 11,
     fontFamily: 'Urbanist-SemiBold',
     maxWidth: 226,
     textAlign: 'center',
     color: '#EEEEEE',
+  },
+  btnContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: 400,
+    height: 50,
   },
 });
