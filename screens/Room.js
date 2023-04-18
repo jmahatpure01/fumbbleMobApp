@@ -9,6 +9,7 @@ import {
   Dimensions,
   Text,
   ActivityIndicator,
+  Image,
 } from 'react-native';
 import InCallManager from 'react-native-incall-manager';
 import FloatingButtonBar from '../components/FloatingButtonBar';
@@ -25,6 +26,9 @@ import ParticipantView from '../components/ParticipantView';
 import CONFIG from '../config';
 const {width} = Dimensions.get('window');
 import {debounce} from 'lodash';
+import ConfirmationPopup from '../components/ConfirmationPopup';
+import {getUuidFromStream} from '../utility';
+import defaultStyles from '../styles/default.style';
 
 export default class Room extends Component {
   constructor(props) {
@@ -54,6 +58,13 @@ export default class Room extends Component {
       isCoHost: false,
       token: null,
       isLive: false,
+      showConfirmationMsg: false,
+      yesBtnText: 'Yes',
+      noBtnText: 'No',
+      confirmationMsg: 'Do you want to end your live session now?',
+      yesBtnMethod: () => {},
+      noBtnMethod: () => this.setState({showConfirmationMsg: false}),
+      capturedImage: '',
     };
   }
 
@@ -383,7 +394,7 @@ export default class Room extends Component {
     }
   }
 
-  leaveSession() {
+  leaveSession = () => {
     // --- 7) Leave the session by calling 'disconnect' method over the Session object ---
     try {
       if (RNSoundLevel?.onNewFrame === this.soundLevelListener) {
@@ -425,7 +436,7 @@ export default class Room extends Component {
       });
     });
     this.props.navigation.goBack();
-  }
+  };
 
   toggleCamera() {
     /**
@@ -623,6 +634,33 @@ export default class Room extends Component {
     });
   }
 
+  reportUser = (user, imgUri) => {
+    const uuid = getUuidFromStream(user);
+    const data = new FormData();
+    data.append('participantId', uuid);
+    data.append('image', {
+      name: uuid,
+      type: 'image/png',
+      uri: imgUri,
+    });
+    fetch(CONFIG.SERVER_URL + 'report', {
+      method: 'POST',
+      headers: {
+        authorization: this.state.token,
+      },
+      body: data,
+    });
+  };
+
+  displayConfirmationForReport = (user, imgUri) => {
+    this.setState({
+      showConfirmationMsg: true,
+      confirmationMsg: 'Do you really want to report the user?',
+      yesBtnMethod: () => this.reportUser(user, imgUri),
+      capturedImage: imgUri,
+    });
+  };
+
   render() {
     return this.state.connected ? (
       <View style={styles.container}>
@@ -638,6 +676,7 @@ export default class Room extends Component {
             focusedParticipantIndex={this.state.focusedParticipantIndex}
             setFocusedParticipantIndex={this.setFocusedParticipantIndex}
             getNextParticipantSet={this.getNextParticipantSet}
+            displayConfirmationForReport={this.displayConfirmationForReport}
           />
         ) : (
           <ParticipantView
@@ -736,15 +775,33 @@ export default class Room extends Component {
               styles.redBtn,
               this.state.role === 'SUBSCRIBER' ? styles.disabledBtn : null,
             ]}
-            onPress={() => this.leaveSession()}>
+            onPress={() =>
+              this.setState({
+                showConfirmationMsg: true,
+                confirmationMsg: 'Do you want to end your live session now?',
+                yesBtnMethod: this.leaveSession,
+              })
+            }>
             <Cross style={styles.crossImage} color="white" />
           </Button>
         </FloatingButtonBar>
+        {this.state.showConfirmationMsg ? (
+          <ConfirmationPopup
+            yesBtn={this.state.yesBtnText}
+            noBtn={this.state.noBtnText}
+            msg={this.state.confirmationMsg}
+            yesBtnMethod={this.state.yesBtnMethod}
+            noBtnMethod={this.state.noBtnMethod}
+            image={this.state.capturedImage}
+          />
+        ) : (
+          <></>
+        )}
       </View>
     ) : (
-      <View style={styles.loaderContainer}>
+      <View style={defaultStyles.loaderContainer}>
         <ActivityIndicator color={'white'} />
-        <Text style={styles.loaderText}>Connecting...</Text>
+        <Text style={defaultStyles.loaderText}>Connecting...</Text>
       </View>
     );
   }
@@ -802,16 +859,5 @@ const styles = StyleSheet.create({
   btnRow: {
     flexDirection: 'row',
     width: '60%',
-  },
-  loaderContainer: {
-    height: '100%',
-    width: '100%',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#000',
-  },
-  loaderText: {
-    marginTop: 17,
-    color: '#fff',
   },
 });

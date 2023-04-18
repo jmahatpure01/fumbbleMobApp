@@ -39,6 +39,17 @@ const defaultStyles = StyleSheet.create({
     height: 0,
     width: 10,
   },
+  loaderContainer: {
+    height: '100%',
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#000',
+  },
+  loaderText: {
+    marginTop: 17,
+    color: '#fff',
+  },
 });
 
 export default defaultStyles;

@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
   btnText: {
     textAlign: 'center',
     color: '#FFFFFF',
-    fontFamily: 'Urbanist',
+    fontFamily: 'Urbanist-Medium',
     fontWeight: '500',
     fontSize: 12,
     width: '100%',

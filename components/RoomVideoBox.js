@@ -14,6 +14,7 @@ const {height} = Dimensions.get('window');
 import MicOff from './Svgs/MicOff';
 import {getNicknameTag} from '../utility';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import ViewShot from 'react-native-view-shot';
 
 const RoomVideoBox = props => {
   const [authUser, setAuthUser] = React.useState('');
@@ -30,11 +31,20 @@ const RoomVideoBox = props => {
 
   const [showOverflow, setShowOverflow] = React.useState(false);
   const toggleOverflowList = () => {
-    console.log('in toggle');
     setShowOverflow(!showOverflow);
   };
 
-  const reportUser = () => {};
+  const viewShot = React.createRef();
+
+  const reportUser = () => {
+    toggleOverflowList();
+    if (viewShot.current) {
+      viewShot.current.capture().then(uri => {
+        console.log('uri', uri);
+        props.displayConfirmationForReport(props.stream, uri);
+      });
+    }
+  };
 
   return (
     <View style={styles.videoContainer}>
@@ -71,7 +81,7 @@ const RoomVideoBox = props => {
               <View style={styles.overflowListContainer}>
                 <TouchableOpacity
                   style={styles.overflowList}
-                  onPress={() => reportUser()}>
+                  onPress={reportUser}>
                   <Text style={styles.overflowListText}>Report</Text>
                 </TouchableOpacity>
               </View>
@@ -82,22 +92,24 @@ const RoomVideoBox = props => {
         ) : (
           <></>
         )}
-        <RTCView
-          zOrder={0}
-          objectFit="cover"
-          mirror={true}
-          streamURL={props.stream?.getMediaStream()?.toURL()}
-          style={[
-            styles.selfView,
-            props.style,
-            {
-              minHeight:
-                props.isSpeaking && !props.isMuted
-                  ? height / 3 - 17
-                  : height / 3 - 13,
-            },
-          ]}
-        />
+        <ViewShot ref={viewShot} options={{result: 'tmpfile'}}>
+          <RTCView
+            zOrder={0}
+            objectFit="cover"
+            mirror={true}
+            streamURL={props.stream?.getMediaStream()?.toURL()}
+            style={[
+              styles.selfView,
+              props.style,
+              {
+                minHeight:
+                  props.isSpeaking && !props.isMuted
+                    ? height / 3 - 17
+                    : height / 3 - 13,
+              },
+            ]}
+          />
+        </ViewShot>
         <Text style={styles.name}>
           {authUser === getNicknameTag(props.stream)
             ? 'You'

@@ -184,6 +184,7 @@ const HostView = props => {
             muteUnmuteSubscriberMic={props.muteUnmuteSubscriberMic}
             role={props.role}
             isHost={true}
+            displayConfirmationForReport={props.displayConfirmationForReport}
           />
         )}
       />
