@@ -1,5 +1,6 @@
 import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import React from 'react';
+import ArrowLeft from '../../Svgs/ArrowLeft';
 
 const OnboardingScreenButton = ({
   btnText,
@@ -9,6 +10,7 @@ const OnboardingScreenButton = ({
   onBtnPress,
   btnCompId,
   dataSize,
+  pressHandler,
 }) => {
   const profilePageStyle = {
     btnContainer: {
@@ -22,13 +24,13 @@ const OnboardingScreenButton = ({
     },
   };
 
-  const pressHandler = () => {
-    if (btnCompId === dataSize - 1) {
-      btnCompId = -1;
-    }
-    onBtnPress(btnCompId + 1);
-    // navigation.navigate(nextRoute)
-  };
+  // const pressHandler = () => {
+  //   if (btnCompId === dataSize - 1) {
+  //     btnCompId = -1;
+  //   }
+  //   onBtnPress(btnCompId + 1);
+  //   // navigation.navigate(nextRoute)
+  // };
 
   return (
     <TouchableOpacity
@@ -45,6 +47,7 @@ const OnboardingScreenButton = ({
         ]}>
         {btnText}
       </Text>
+      <ArrowLeft style={styles.arrowLeftImage} color="#000000" />
       {/* <Image source={require('../../../assets/logos/google_logo.png')} style={styles.btnImg} /> */}
       {/* <Icon name="arrow-forward-outline" style={styles.btnImg} size={18} /> */}
     </TouchableOpacity>
@@ -71,8 +74,8 @@ const styles = StyleSheet.create({
     width: '60%',
     textAlign: 'right',
   },
-  // btnImg:{
-  //     width:15,
-  //     height:15,
-  // }
+  arrowLeftImage: {
+    width: 15,
+    height: 15,
+  },
 });

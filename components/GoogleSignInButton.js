@@ -19,7 +19,7 @@ const GoogleSignInButton = props => {
     try {
       await GoogleSignin.hasPlayServices();
       const userInfo = await GoogleSignin.signIn();
-      console.log(userInfo);
+      console.log('user info', userInfo);
       if (userInfo?.user?.email) {
         const response = await fetch(CONFIG.SERVER_URL + 'user', {
           method: 'POST',
@@ -30,12 +30,12 @@ const GoogleSignInButton = props => {
             age: 25,
           }),
         });
-        console.log(response);
+        console.log('response', response);
         if (response.ok) {
           const json = await response.json();
-          console.log(json);
+          console.log('json response', json);
           AsyncStorage.setItem('token', json.user.uuid);
-          navigation.replace('Home');
+          navigation.replace('Onboarding');
         }
       }
       this.setState({userInfo});

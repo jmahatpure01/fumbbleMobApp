@@ -15,6 +15,7 @@ const TextInputField = ({
   size,
   handleInputChange,
   value,
+  maxLength,
 }) => {
   // const [value, setValue] = useState('');
 
@@ -78,6 +79,7 @@ const TextInputField = ({
             customStyle === 'profilePage' && profilepageStyle.inputField,
           ]}
           keyboardType={inputType}
+          maxLength={maxLength}
         />
       </TouchableOpacity>
       {/* </View> */}
@@ -103,6 +105,7 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 16,
     // fontSize: 12,
+    fontFamily: 'Urbanist-Medium',
     fontWeight: '500',
     width: '100%',
     height: '100%',

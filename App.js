@@ -82,13 +82,13 @@ export default function App() {
           <Stack.Navigator
             screenOptions={{headerShown: false}}
             options={{gestureEnabled: true}}>
+            <Stack.Screen name="Login" component={Login} />
             {/* <Stack.Screen name="Trending" component={Trending} /> */}
             {/* <Stack.Screen name="User_Profile" component={UserProfile} /> */}
             {/* <Stack.Screen name="My_Room" component={MyRoom} /> */}
             {/* <Stack.Screen name="Room_Info" component={RoomInfo} /> */}
             {/* <Stack.Screen name="Room_Invites" component={RoomInvitees} /> */}
             <Stack.Screen name="Onboarding" component={OnboardingScreens} />
-            <Stack.Screen name="Login" component={Login} />
             <Stack.Screen name="Home" component={Home} />
             <Stack.Screen name="Room" component={Room} />
             <Stack.Screen

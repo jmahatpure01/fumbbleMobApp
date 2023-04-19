@@ -1,10 +1,16 @@
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import React from 'react';
 
-const DropdownList = ({listItem, onListPress, closeDropdownOnPress}) => {
+const DropdownList = ({
+  listItem,
+  onListPress,
+  closeDropdownOnPress,
+  getValue,
+}) => {
   // console.log(listItem);
   const handlePress = () => {
     onListPress(listItem);
+    getValue(listItem);
     closeDropdownOnPress(false);
   };
   return (

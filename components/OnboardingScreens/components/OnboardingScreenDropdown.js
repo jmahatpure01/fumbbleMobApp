@@ -3,24 +3,29 @@ import React, {useEffect, useState} from 'react';
 import DropdownList from './DropdownList';
 import {MotiView} from 'moti';
 
-const OnboardingScreenDropdown = ({dropdownTitle, customStyle}) => {
+const OnboardingScreenDropdown = ({
+  dropdownTitle,
+  customStyle,
+  getValue,
+  data,
+}) => {
   const [showDropdown, setShowDropdown] = useState(false);
   const [dropdownValue, setdropdownValue] = useState('select');
 
-  const data = [
-    {
-      id: 1,
-      city: 'Pune',
-    },
-    {
-      id: 2,
-      city: 'Bhopal',
-    },
-    {
-      id: 3,
-      city: 'Mumbai',
-    },
-  ];
+  // const data = [
+  //   {
+  //     id: 1,
+  //     city: 'Pune',
+  //   },
+  //   {
+  //     id: 2,
+  //     city: 'Bhopal',
+  //   },
+  //   {
+  //     id: 3,
+  //     city: 'Mumbai',
+  //   },
+  // ];
 
   const profilePageStyle = {
     dropdownContainer: {
@@ -81,6 +86,7 @@ const OnboardingScreenDropdown = ({dropdownTitle, customStyle}) => {
                 closeDropdownOnPress={showDropdown =>
                   setShowDropdown(showDropdown)
                 }
+                getValue={getValue}
               />
             )}
           />
