@@ -64,6 +64,7 @@ const FloatingTabBar = ({state, descriptors, navigation}) => {
               // The `merge: true` option makes sure that the params inside the tab screen are preserved
               navigation.navigate({name: route.name, merge: true});
             }
+            dispatch({type: 'change'});
           };
 
           const onLongPress = () => {
