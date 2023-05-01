@@ -85,12 +85,12 @@ export default class Room extends Component {
       const username = await AsyncStorage.getItem('username');
       this.setState({
         isHost,
-        role: isHost ? 'MODERATOR' : 'PUBLISHER',
+        role: isHost ? 'MODERATOR' : this.props.route.params.role,
         myUserName: username,
         isCoHost,
         token,
       });
-      this.joinSession(isHost ? 'MODERATOR' : 'PUBLISHER');
+      this.joinSession(isHost ? 'MODERATOR' : this.props.route.params.role);
     }
   }
 

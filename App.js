@@ -18,6 +18,7 @@ import MyRoom from './components/RoomDetails/MyRoom';
 import RoomInfo from './components/RoomDetails/RoomInfo';
 import BottomTab from './components/BottomTab';
 import Trending from './components/Trending';
+import {StateContext, DispatchContext} from './context';
 
 function SettingsScreen() {
   const [username, setUsername] = React.useState('');
@@ -41,18 +42,40 @@ function SettingsScreen() {
   );
 }
 function Home() {
+  const initialValue = false;
+  function visibilityReducer(visibility, action) {
+    switch (action.type) {
+      case 'change': {
+        return !visibility;
+      }
+      default: {
+        throw Error('Unknown action: ' + action.type);
+      }
+    }
+  }
+  const [tabBarVisibility, dispatch] = React.useReducer(
+    visibilityReducer,
+    initialValue,
+  );
+
   return (
-    <Tab.Navigator
-      // eslint-disable-next-line react/no-unstable-nested-components
-      tabBar={props => <FloatingTabBar {...props} />}
-      screenOptions={{
-        headerShown: false,
-      }}
-      initialRouteName="Rooms">
-      <Tab.Screen name="P2PRooms" component={P2PRoom} />
-      <Tab.Screen name="Rooms" component={RoomList} />
-      <Tab.Screen name="Profile" component={SettingsScreen} />
-    </Tab.Navigator>
+    <StateContext.Provider value={tabBarVisibility}>
+      <DispatchContext.Provider value={dispatch}>
+        <Tab.Navigator
+          // eslint-disable-next-line react/no-unstable-nested-components
+          tabBar={props =>
+            tabBarVisibility ? <FloatingTabBar {...props} /> : <></>
+          }
+          screenOptions={{
+            headerShown: false,
+          }}
+          initialRouteName="Rooms">
+          <Tab.Screen name="P2PRooms" component={P2PRoom} />
+          <Tab.Screen name="Rooms" component={RoomList} />
+          <Tab.Screen name="Profile" component={SettingsScreen} />
+        </Tab.Navigator>
+      </DispatchContext.Provider>
+    </StateContext.Provider>
   );
 }
 
@@ -82,6 +105,7 @@ export default function App() {
           <Stack.Navigator
             screenOptions={{headerShown: false}}
             options={{gestureEnabled: true}}>
+            <Stack.Screen name="Home" component={Home} />
             <Stack.Screen name="Login" component={Login} />
             {/* <Stack.Screen name="Trending" component={Trending} /> */}
             {/* <Stack.Screen name="User_Profile" component={UserProfile} /> */}
@@ -89,7 +113,6 @@ export default function App() {
             {/* <Stack.Screen name="Room_Info" component={RoomInfo} /> */}
             {/* <Stack.Screen name="Room_Invites" component={RoomInvitees} /> */}
             <Stack.Screen name="Onboarding" component={OnboardingScreens} />
-            <Stack.Screen name="Home" component={Home} />
             <Stack.Screen name="Room" component={Room} />
             <Stack.Screen
               name="Onboarding_Screen"

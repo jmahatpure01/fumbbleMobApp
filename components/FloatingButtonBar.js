@@ -1,19 +1,44 @@
 import React from 'react';
-import {View, StyleSheet} from 'react-native';
+import {View, StyleSheet, Text, Dimensions} from 'react-native';
 import Swipeable from 'react-native-gesture-handler/Swipeable';
+import {DispatchContext, StateContext} from '../context';
+import Animated, {FadeInRight, FadeOutRight} from 'react-native-reanimated';
 
 const FloatingButtonBar = props => {
-  return (
-    // <Swipeable>
-    <View style={styles.floatingContainer}>{props.children}</View>
-    // </Swipeable>
+  const dispatch = React.useContext(DispatchContext);
+  const state = React.useContext(StateContext);
+  const {width} = Dimensions.get('window');
+  const swipeLeft = () => {
+    dispatch({type: 'change'});
+  };
+
+  return !state ? (
+    <Animated.View
+      style={[styles.floatingContainer]}
+      entering={FadeInRight}
+      exiting={FadeOutRight}>
+      <Swipeable
+        childrenContainerStyle={{
+          display: 'flex',
+          flexDirection: 'row',
+          height: '100%',
+        }}
+        renderLeftActions={() => (
+          <View style={{backgroundColor: 'transparent', width: 100}}></View>
+        )}
+        onSwipeableWillOpen={dir => (dir === 'left' ? swipeLeft() : null)}>
+        {props.children}
+      </Swipeable>
+    </Animated.View>
+  ) : (
+    <></>
   );
 };
 
 const styles = StyleSheet.create({
   floatingContainer: {
     position: 'absolute',
-    backgroundColor: '#000',
+    backgroundColor: '#fff',
     width: '80%',
     marginLeft: '10%',
     marginRight: '10%',
@@ -24,6 +49,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 10,
     justifyContent: 'space-between',
+    zIndex: 10,
   },
 });
 
