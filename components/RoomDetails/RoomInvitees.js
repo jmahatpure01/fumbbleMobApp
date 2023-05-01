@@ -1,4 +1,11 @@
-import {Dimensions, StyleSheet, Text, View, ScrollView} from 'react-native';
+import {
+  Dimensions,
+  StyleSheet,
+  Text,
+  View,
+  ScrollView,
+  FlatList,
+} from 'react-native';
 import React from 'react';
 import InvitesList from './InvitesList';
 const {screenHeight, screenWidth} = Dimensions.get('screen');
@@ -23,12 +30,21 @@ const RoomInvitees = () => {
   ];
 
   return (
-    <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
+    <View style={styles.container}>
       <Text style={styles.roomTitle}>Room invites</Text>
-      {invitationData.map(items => {
-        return <InvitesList inviteeData={items} />;
-      })}
-    </ScrollView>
+      <FlatList
+        data={invitationData}
+        renderItem={({item}) => (
+          <View
+            style={[
+              item.id === 1 && {marginTop: 30},
+              item.id === invitationData.length && {marginBottom: 40},
+            ]}>
+            <InvitesList inviteeData={item} />
+          </View>
+        )}
+      />
+    </View>
   );
 };
 
@@ -37,7 +53,7 @@ export default RoomInvitees;
 const styles = StyleSheet.create({
   container: {
     width: screenWidth,
-    minHeight: screenHeight,
+    // minHeight: screenHeight,
     paddingHorizontal: 25,
     paddingTop: 20,
   },
@@ -45,6 +61,6 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 25,
     marginTop: 60,
-    marginBottom: 30,
+    // marginBottom: 30,
   },
 });

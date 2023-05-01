@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
   },
   profile: {
     width: '100%',
-    height: '45%',
+    height: '40%',
     // borderBottomColor: "red",
     // borderWidth: 1,
     justifyContent: 'center',
@@ -60,6 +60,7 @@ const styles = StyleSheet.create({
     fontWeight: 300,
   },
   tabs: {
-    height: '55%',
+    height: '60%',
+    paddingBottom: 20,
   },
 });

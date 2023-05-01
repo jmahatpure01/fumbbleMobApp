@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#EEEEEE',
     width: '80%',
     height: 50,
-    paddingHorizontal: 15,
+    paddingHorizontal: 30,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -70,8 +70,8 @@ const styles = StyleSheet.create({
   btnText: {
     color: '#000000',
     fontSize: 18,
-    // fontWeight:300,
-    width: '60%',
+    fontFamily: 'Urbanist-Medium',
+    width: '62%',
     textAlign: 'right',
   },
   arrowLeftImage: {

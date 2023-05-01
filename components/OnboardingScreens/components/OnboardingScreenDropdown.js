@@ -106,7 +106,8 @@ const styles = StyleSheet.create({
   },
   dropdownHeader: {
     color: '#EEEEEE',
-    fontSize: 25,
+    fontSize: 27,
+    fontFamily: 'Urbanist-Regular',
     textAlign: 'center',
     marginBottom: 20,
   },

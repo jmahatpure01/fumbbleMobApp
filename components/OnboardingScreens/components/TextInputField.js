@@ -69,7 +69,26 @@ const TextInputField = ({
         style={[
           styles.inputFieldContainer,
           customStyle === 'profilePage' && profilepageStyle.inputFieldContainer,
+          // inputFieldTitle === 'Mobile Number' && {
+          //   flexDirection: 'row',
+          //   borderWidth: 1,
+          //   borderColor: 'red',
+          //   // justifyContent: 'center',
+          //   alignItems: 'center',
+          // },
         ]}>
+        {inputFieldTitle === 'Mobile Number' && (
+          <Text
+            style={{
+              color: '#FFFFFF',
+              fontFamily: 'Urbanist-Medium',
+              fontSize: 16,
+              position: 'absolute',
+              left: 86,
+            }}>
+            +91
+          </Text>
+        )}
         <TextInput
           value={value}
           // onChangeText={val => setValue(val)}
@@ -97,7 +116,8 @@ const styles = StyleSheet.create({
   inputHeader: {
     width: '100%',
     color: '#EEEEEE',
-    fontSize: 25,
+    fontSize: 27,
+    fontFamily: 'Urbanist-Regular',
     textAlign: 'center',
     marginBottom: 20,
   },

@@ -2,8 +2,9 @@ import {StyleSheet, Text, View} from 'react-native';
 import React from 'react';
 import {FlatList} from 'react-native-gesture-handler';
 import FlippingCard from '../Cards/FlippingCard';
+import FlipCard from '../Cards/FlipCard';
 
-const ListCarousel = () => {
+const ListCarousel = ({data}) => {
   const listCarouselData = [
     {
       id: 1,
@@ -58,8 +59,9 @@ const ListCarousel = () => {
   ];
   return (
     <FlatList
-      data={listCarouselData}
-      renderItem={({item}) => <FlippingCard data={item} />}
+      data={data}
+      // renderItem={({item}) => <FlippingCard data={item} />}
+      renderItem={({item}) => <FlipCard data={item} />}
       keyExtractor={item => item.id}
       horizontal
       showsHorizontalScrollIndicator={false}

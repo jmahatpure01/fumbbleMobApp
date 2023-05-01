@@ -7,18 +7,61 @@ import {
 } from 'react-native';
 import React, {useState} from 'react';
 import RoomTabComp from './RoomTabComp';
+import RoomsList from './RoomsList';
 const screenWidth = Dimensions.get('screen').width;
 
 const RoomInfoTab = () => {
   const tabComponentData1 = [
-    {id: 1, source: require('../../assets/images/profileImg2.png')},
-    {id: 2, source: require('../../assets/images/profileImg2.png')},
-    {id: 3, source: require('../../assets/images/profileImg2.png')},
-    {id: 4, source: require('../../assets/images/profileImg2.png')},
-    {id: 5, source: require('../../assets/images/profileImg2.png')},
-    {id: 6, source: require('../../assets/images/profileImg2.png')},
-    // { id: 7, source: require("../../assets/images/profileImg2.png") },
-    // { id: 8, source: require("../../assets/images/profileImg2.png") },
+    {
+      id: 1,
+      imgSrc: require('../../assets/images/eventImg2.png'),
+      description: {
+        userName: '@userName',
+        topic: 'Topic of the Live',
+        date: '20 April 2023 11:00am',
+        viewers: '203k',
+      },
+    },
+    {
+      id: 2,
+      imgSrc: require('../../assets/images/eventImg2.png'),
+      description: {
+        userName: '@userName',
+        topic: 'Topic of the Live',
+        date: '20 April 2023 11:00am',
+        viewers: '204k',
+      },
+    },
+    {
+      id: 3,
+      imgSrc: require('../../assets/images/eventImg2.png'),
+      description: {
+        userName: '@userName',
+        topic: 'Topic of the Live',
+        date: '20 April 2023 11:00am',
+        viewers: '205k',
+      },
+    },
+    {
+      id: 4,
+      imgSrc: require('../../assets/images/eventImg2.png'),
+      description: {
+        userName: '@userName',
+        topic: 'Topic of the Live',
+        date: '20 April 2023 11:00am',
+        viewers: '206k',
+      },
+    },
+    {
+      id: 5,
+      imgSrc: require('../../assets/images/eventImg2.png'),
+      description: {
+        userName: '@userName',
+        topic: 'Topic of the Live',
+        date: '20 April 2023 11:00am',
+        viewers: '203k',
+      },
+    },
   ];
   const tabComponentData2 = [
     {id: 1, source: require('../../assets/images/eventImg2.png')},
@@ -27,23 +70,23 @@ const RoomInfoTab = () => {
     {id: 4, source: require('../../assets/images/eventImg2.png')},
     {id: 5, source: require('../../assets/images/eventImg2.png')},
     {id: 6, source: require('../../assets/images/eventImg2.png')},
-    // {id: 7, source: require('../../assets/images/eventImg2.png')},
-    // {id: 8, source: require('../../assets/images/eventImg2.png')},
-    // {id: 9, source: require('../../assets/images/eventImg2.png')},
-    // {id: 10, source: require('../../assets/images/eventImg2.png')},
-    // {id: 11, source: require('../../assets/images/eventImg2.png')},
-    // {id: 12, source: require('../../assets/images/eventImg2.png')},
-    // {id: 13, source: require('../../assets/images/eventImg2.png')},
-    // {id: 14, source: require('../../assets/images/eventImg2.png')},
-    // {id: 15, source: require('../../assets/images/eventImg2.png')},
-    // {id: 16, source: require('../../assets/images/eventImg2.png')},
+    {id: 7, source: require('../../assets/images/eventImg2.png')},
+    {id: 8, source: require('../../assets/images/eventImg2.png')},
+    {id: 9, source: require('../../assets/images/eventImg2.png')},
+    {id: 10, source: require('../../assets/images/eventImg2.png')},
+    {id: 11, source: require('../../assets/images/eventImg2.png')},
+    {id: 12, source: require('../../assets/images/eventImg2.png')},
+    {id: 13, source: require('../../assets/images/eventImg2.png')},
+    {id: 14, source: require('../../assets/images/eventImg2.png')},
+    {id: 15, source: require('../../assets/images/eventImg2.png')},
+    {id: 16, source: require('../../assets/images/eventImg2.png')},
   ];
 
   const tabData = [
     {
       id: 1,
       tabTitle: 'Rooms',
-      component: <RoomTabComp tabCompData={tabComponentData1} />,
+      component: <RoomsList tabCompData={tabComponentData1} />,
     },
     {
       id: 2,
@@ -87,7 +130,9 @@ const RoomInfoTab = () => {
                   },
                   items.id === tabId ? styles.activeTab : styles.inactiveTab,
                 ]}>
-                <Text style={{color: '#FFFFFF'}}>{items?.tabTitle}</Text>
+                <Text style={{color: '#FFFFFF', fontFamily: 'Urbanist-Medium'}}>
+                  {items?.tabTitle}
+                </Text>
               </View>
             </TouchableOpacity>
           );
@@ -102,7 +147,7 @@ const RoomInfoTab = () => {
                 width: screenWidth,
                 backgroundColor: '#333333',
                 height: '100%',
-                paddingTop: 20,
+                // paddingTop: 20,
               }}>
               {items.component}
             </View>

@@ -40,7 +40,17 @@ const RoomTabComp = ({tabCompData}) => {
         data={tabCompData}
         showsVerticalScrollIndicator={false}
         horizontal={false}
-        renderItem={({item}) => <TabItems itemData={item} />}
+        renderItem={({item}) => (
+          <View
+            style={[
+              (item.id === 1 || item.id === 2 || item.id === 3) && {
+                marginTop: 27,
+              },
+              item.id === tabCompData.length && {marginBottom: 30},
+            ]}>
+            <TabItems itemData={item} />
+          </View>
+        )}
         numColumns={3}
       />
     </View>
@@ -54,6 +64,7 @@ const styles = StyleSheet.create({
     width: screenWidth,
     // height: "100%",
     alignItems: 'center',
+    // marginBottom: 40,
     // flexWrap: "wrap",
     // justifyContent: "space-evenly",
   },

@@ -1,18 +1,49 @@
 import {StyleSheet, Text, ScrollView, View} from 'react-native';
-import React from 'react';
+import React, {useState, useEffect} from 'react';
 import BigCarousel from './carousels/BigCarousel';
 import ListCarousel from './carousels/ListCarousel';
+import Carousel from './carousels/Carousel';
+import CONFIG from '../config';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Trending = () => {
+  const [carouselData, setCarouselData] = useState([]);
+
+  useEffect(() => {
+    async function fetchData() {
+      const token = await AsyncStorage.getItem('token');
+      const response = await fetch(CONFIG.SERVER_URL + 'room-list', {
+        method: 'GET',
+        headers: {
+          Authorization: token,
+        },
+      });
+      console.log(response);
+      // .then(res => res.json())
+      // .then(data => setCarouselData(data))
+      // .catch(err => console.log(err));
+      if (response.ok) {
+        const json = await response.json();
+        setCarouselData(json);
+        console.log(json);
+      } else {
+        console.log(response);
+      }
+    }
+    fetchData();
+    console.log(carouselData);
+  }, []);
+
   return (
     <ScrollView>
       <View style={styles.trending}>
         <Text style={[styles.headerText, {marginBottom: 40}]}>Trending</Text>
-        <BigCarousel />
+        {/* <BigCarousel /> */}
+        <Carousel data={carouselData?.trending} />
       </View>
       <View style={styles.caroueslList}>
         <Text style={styles.headerText}>Your roomies are live</Text>
-        <ListCarousel />
+        <ListCarousel data={carouselData?.upcoming} />
       </View>
       <View style={styles.caroueslList}>
         <Text style={styles.headerText}>Upcoming live</Text>
