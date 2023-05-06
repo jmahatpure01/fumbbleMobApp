@@ -13,6 +13,9 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
+import Cross from '../Svgs/Cross';
+import CONFIG from '../../config';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const FrontFace = ({data, rotate}) => {
   return (
@@ -45,6 +48,51 @@ const FrontFace = ({data, rotate}) => {
 };
 
 const BackFace = ({data, rotate}) => {
+  const [subscribe, setSubscribe] = useState(false);
+  const [token, setToken] = useState('');
+
+  useEffect(() => {
+    AsyncStorage.getItem('token').then(token => setToken(token));
+  }, []);
+
+  const subscribeRoom = () => {
+    fetch(CONFIG.SERVER_URL + 'room-waitlist', {
+      method: 'POST',
+      headers: {
+        Authorization: token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        operation: 'subscribe',
+        conf_slug: data?.slug,
+        is_viewer_only: false,
+      }),
+    }).then(response => {
+      console.log('resp', response);
+      setSubscribe(true);
+    });
+    console.log('subs', subscribe);
+  };
+
+  const unsubscribeRoom = () => {
+    fetch(CONFIG.SERVER_URL + 'room-waitlist', {
+      method: 'POST',
+      headers: {
+        Authorization: token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        operation: 'unsubscribe',
+        conf_slug: data?.slug,
+        is_viewer_only: false,
+      }),
+    }).then(response => {
+      console.log('resp', response);
+      setSubscribe(false);
+    });
+    console.log('subs', subscribe);
+  };
+
   let getSchedule = new Date(data?.scheduled_at);
   return (
     <TouchableOpacity
@@ -89,12 +137,18 @@ const BackFace = ({data, rotate}) => {
         </Text>
       </View>
       <TouchableOpacity
-        style={styles.backBtn}
-        onPress={() => (spin.value = spin.value ? 0 : 1)}>
-        <Image
-          source={require('../../assets/cross_black.png')}
-          style={styles.backBtnImg}
-        />
+        onPress={() => (subscribe ? unsubscribeRoom() : subscribeRoom())}
+        style={[
+          styles.backBtn,
+          subscribe
+            ? {backgroundColor: '#EEEEEE'}
+            : {backgroundColor: '#5855D6'},
+        ]}>
+        {subscribe ? (
+          <Cross color="black" style={styles.backBtnImg} />
+        ) : (
+          <Text style={{color: '#000000', fontSize: 16}}>+</Text>
+        )}
       </TouchableOpacity>
     </TouchableOpacity>
   );
@@ -180,7 +234,6 @@ const styles = StyleSheet.create({
     width: 80,
     height: 22,
     borderRadius: 20,
-    backgroundColor: '#EEEEEE',
     justifyContent: 'center',
     alignItems: 'center',
   },

@@ -19,6 +19,8 @@ import RoomInfo from './components/RoomDetails/RoomInfo';
 import BottomTab from './components/BottomTab';
 import Trending from './components/Trending';
 import {StateContext, DispatchContext} from './context';
+import SearchRoom from './components/SearchScreens/SearchRoom';
+import SearchUser from './components/SearchScreens/SearchUser';
 
 function SettingsScreen() {
   const [username, setUsername] = React.useState('');
@@ -72,7 +74,7 @@ function Home() {
           initialRouteName="Rooms">
           <Tab.Screen name="P2PRooms" component={P2PRoom} />
           <Tab.Screen name="Rooms" component={RoomList} />
-          <Tab.Screen name="Profile" component={SettingsScreen} />
+          <Tab.Screen name="Profile" component={RoomInfo} />
         </Tab.Navigator>
       </DispatchContext.Provider>
     </StateContext.Provider>
@@ -105,12 +107,14 @@ export default function App() {
           <Stack.Navigator
             screenOptions={{headerShown: false}}
             options={{gestureEnabled: true}}>
+            {/* <Stack.Screen name="RoomInfo" component={RoomInfo} /> */}
             <Stack.Screen name="Home" component={Home} />
+            <Stack.Screen name="MyRoom" component={MyRoom} />
             <Stack.Screen name="Login" component={Login} />
+            <Stack.Screen name="SearchRoom" component={SearchRoom} />
+            <Stack.Screen name="SearchUser" component={SearchUser} />
             {/* <Stack.Screen name="Trending" component={Trending} /> */}
             {/* <Stack.Screen name="User_Profile" component={UserProfile} /> */}
-            {/* <Stack.Screen name="My_Room" component={MyRoom} /> */}
-            {/* <Stack.Screen name="Room_Info" component={RoomInfo} /> */}
             {/* <Stack.Screen name="Room_Invites" component={RoomInvitees} /> */}
             <Stack.Screen name="Onboarding" component={OnboardingScreens} />
             <Stack.Screen name="Room" component={Room} />

@@ -6,6 +6,8 @@ import CONFIG from '../config';
 import defaultStyles from '../styles/default.style';
 import FloatingButtonBar from '../components/FloatingButtonBar';
 import Button from '../components/Button';
+import Trending from '../components/Trending';
+import RoundButton from '../components/BottomTab/components/RoundButton';
 
 export default class RoomList extends Component {
   constructor(props) {
@@ -47,7 +49,7 @@ export default class RoomList extends Component {
   render() {
     return (
       <View style={[defaultStyles.flexContainer, {zIndex: 1}]}>
-        <Text>Trending</Text>
+        {/* <Text>Trending</Text>
         <FlatList
           data={this.state.rooms}
           horizontal={true}
@@ -61,48 +63,60 @@ export default class RoomList extends Component {
           )}
           keyExtractor={item => item.slug}
           ItemSeparatorComponent={<View style={defaultStyles.listSeperator} />}
-        />
+        /> */}
+        <Trending data={this.state.rooms} />
         <FloatingButtonBar>
-          <View style={styles.btnRow}>
-            <Button
-              // eslint-disable-next-line react-native/no-inline-styles
-              style={{
-                backgroundColor:
-                  this.state.role === 'SUBSCRIBER' ? '#5855D6' : '#fff',
-                width: this.state.role === 'SUBSCRIBER' ? '45%' : '55%',
-                borderTopRightRadius: this.state.role === 'SUBSCRIBER' ? 19 : 0,
-                borderBottomRightRadius:
-                  this.state.role === 'SUBSCRIBER' ? 19 : 0,
-                zIndex: this.state.role === 'SUBSCRIBER' ? 2 : 1,
-              }}
-              // eslint-disable-next-line react-native/no-inline-styles
-              textStyle={{
-                color: this.state.role === 'SUBSCRIBER' ? '#FFF' : '#000',
-              }}
-              text="View"
-              onPress={() => this.switchConnection()}
-            />
-            <Button
-              // eslint-disable-next-line react-native/no-inline-styles
-              style={{
-                backgroundColor:
-                  this.state.role === 'SUBSCRIBER' ? '#fff' : '#5855D6',
-                width: this.state.role === 'SUBSCRIBER' ? '55%' : '45%',
-                marginLeft: -10,
-                borderTopLeftRadius: this.state.role === 'SUBSCRIBER' ? 0 : 19,
-                borderBottomLeftRadius:
-                  this.state.role === 'SUBSCRIBER' ? 0 : 19,
-                zIndex: this.state.role === 'SUBSCRIBER' ? 1 : 2,
-              }}
-              // eslint-disable-next-line react-native/no-inline-styles
-              textStyle={{
-                color: this.state.role === 'SUBSCRIBER' ? '#000' : '#FFF',
-              }}
-              text="Interact"
-              onPress={() => this.switchConnection()}
-            />
+          <View style={styles.container}>
+            <View style={styles.btnRow}>
+              <Button
+                // eslint-disable-next-line react-native/no-inline-styles
+                style={{
+                  backgroundColor:
+                    this.state.role === 'SUBSCRIBER' ? '#5855D6' : '#000000',
+                  width: this.state.role === 'SUBSCRIBER' ? '45%' : '55%',
+                  borderTopRightRadius:
+                    this.state.role === 'SUBSCRIBER' ? 19 : 0,
+                  borderBottomRightRadius:
+                    this.state.role === 'SUBSCRIBER' ? 19 : 0,
+                  zIndex: this.state.role === 'SUBSCRIBER' ? 2 : 1,
+                }}
+                // eslint-disable-next-line react-native/no-inline-styles
+                textStyle={{
+                  // color: this.state.role === 'SUBSCRIBER' ? '#FFF' : '#000',
+                  color: '#FFFFFF',
+                }}
+                text="View"
+                onPress={() => this.switchConnection()}
+              />
+              <Button
+                // eslint-disable-next-line react-native/no-inline-styles
+                style={{
+                  backgroundColor:
+                    this.state.role === 'SUBSCRIBER' ? '#000000' : '#5855D6',
+                  width: this.state.role === 'SUBSCRIBER' ? '55%' : '45%',
+                  marginLeft: -10,
+                  borderTopLeftRadius:
+                    this.state.role === 'SUBSCRIBER' ? 0 : 19,
+                  borderBottomLeftRadius:
+                    this.state.role === 'SUBSCRIBER' ? 0 : 19,
+                  zIndex: this.state.role === 'SUBSCRIBER' ? 1 : 2,
+                }}
+                // eslint-disable-next-line react-native/no-inline-styles
+                textStyle={{
+                  // color: this.state.role === 'SUBSCRIBER' ? '#000' : '#FFF',
+                  color: '#FFFFFF',
+                }}
+                text="Interact"
+                onPress={() => this.switchConnection()}
+              />
+            </View>
+            <RoundButton
+              btnBackground="dark"
+              handlePress={() =>
+                this.props.navigation.navigate('SearchRoom')
+              }></RoundButton>
           </View>
-          <Button></Button>
+          {/* <Button></Button> */}
         </FloatingButtonBar>
       </View>
     );
@@ -110,8 +124,15 @@ export default class RoomList extends Component {
 }
 
 const styles = StyleSheet.create({
+  container: {
+    width: '100%',
+    height: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
   btnRow: {
     flexDirection: 'row',
-    width: '60%',
+    width: '85%',
+    height: '100%',
   },
 });

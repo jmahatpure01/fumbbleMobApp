@@ -5,12 +5,12 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import RoomTabComp from './RoomTabComp';
 import RoomsList from './RoomsList';
 const screenWidth = Dimensions.get('screen').width;
 
-const RoomInfoTab = () => {
+const RoomInfoTab = ({data}) => {
   const tabComponentData1 = [
     {
       id: 1,
@@ -86,12 +86,12 @@ const RoomInfoTab = () => {
     {
       id: 1,
       tabTitle: 'Rooms',
-      component: <RoomsList tabCompData={tabComponentData1} />,
+      component: <RoomsList tabCompData={data.rooms} />,
     },
     {
       id: 2,
       tabTitle: 'Roomies',
-      component: <RoomTabComp tabCompData={tabComponentData2} />,
+      component: <RoomTabComp tabCompData={data.roomies} />,
     },
   ];
 

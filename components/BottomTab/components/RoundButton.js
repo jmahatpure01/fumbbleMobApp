@@ -1,7 +1,8 @@
 import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import React from 'react';
+import Mic from '../../Svgs/Mic';
 
-const RoundButton = ({iconSrc, btnBackground}) => {
+const RoundButton = ({children, btnBackground, handlePress}) => {
   let customBackgroundVar;
   function getBackgroundColor(btnBackground) {
     let customBackground = {
@@ -19,12 +20,14 @@ const RoundButton = ({iconSrc, btnBackground}) => {
 
   return (
     <TouchableOpacity
+      onPress={handlePress}
       style={[
         styles.default,
         btnBackground && {backgroundColor: getBackgroundColor(btnBackground)},
       ]}>
       {/* <Image source={require('../../../assets/mic.png')} style={styles.icon} /> */}
-      <Image source={iconSrc} style={styles.icon} />
+      {/* <Image source={iconSrc} style={styles.icon} /> */}
+      {children}
     </TouchableOpacity>
   );
 };

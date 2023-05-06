@@ -1,22 +1,27 @@
 import {Dimensions, FlatList, StyleSheet, Text, View} from 'react-native';
-import React from 'react';
+import React, {useEffect} from 'react';
 import FlippingCard from '../Cards/FlippingCard';
+import FlipCard from '../Cards/FlipCard';
 const {screenWidth, screenHeight} = Dimensions.get('screen');
 
 const RoomsList = ({tabCompData}) => {
   return (
-    <View style={styles.container}>
+    <View
+      style={[
+        styles.container,
+        tabCompData?.length === 1 && {alignItems: 'flex-start'},
+      ]}>
       <FlatList
         data={tabCompData}
         numColumns={2}
         renderItem={({item}) => (
           <View
             style={[
-              (item.id === 1 || item.id === 2) && {marginTop: 40},
-              {marginHorizontal: 20},
-              item.id === tabCompData.length && {marginBottom: 50},
+              // (item.id === 1 || item.id === 2) && {marginTop: 40},
+              {marginHorizontal: 30, marginTop: 20},
+              // item.id === tabCompData.length && {marginBottom: 50},
             ]}>
-            <FlippingCard data={item} />
+            <FlipCard data={item} />
           </View>
         )}
         showsVerticalScrollIndicator={false}

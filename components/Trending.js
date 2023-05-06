@@ -19,9 +19,6 @@ const Trending = () => {
         },
       });
       console.log(response);
-      // .then(res => res.json())
-      // .then(data => setCarouselData(data))
-      // .catch(err => console.log(err));
       if (response.ok) {
         const json = await response.json();
         setCarouselData(json);
@@ -43,15 +40,11 @@ const Trending = () => {
       </View>
       <View style={styles.caroueslList}>
         <Text style={styles.headerText}>Your roomies are live</Text>
-        <ListCarousel data={carouselData?.upcoming} />
+        <ListCarousel data={carouselData?.following} />
       </View>
       <View style={styles.caroueslList}>
         <Text style={styles.headerText}>Upcoming live</Text>
-        <ListCarousel />
-      </View>
-      <View style={styles.caroueslList}>
-        <Text style={styles.headerText}>Something Else</Text>
-        <ListCarousel />
+        <ListCarousel data={carouselData?.upcoming} />
       </View>
     </ScrollView>
   );

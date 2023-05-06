@@ -1,38 +1,75 @@
 import {Dimensions, StyleSheet, Text, View, Image} from 'react-native';
-import React from 'react';
+import React, {useState, useEffect} from 'react';
 import SearchBar from '../SearchBar';
 import {FlatList} from 'react-native-gesture-handler';
+import FloatingButtonBar from '../FloatingButtonBar';
+import Button from '../Button';
+import Profile from '../Svgs/Profile';
+import Mic from '../Svgs/Mic';
+import ArrowLeft from '../Svgs/ArrowLeft';
+import Cross from '../Svgs/Cross';
+import Logo from '../Svgs/Logo';
+import RoundButton from '../BottomTab/components/RoundButton';
+import {useNavigation, useRoute} from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import CONFIG from '../../config';
+import {debounce} from 'lodash';
+import SpeechToText from '../SpeechToText';
+import Voice from '@react-native-voice/voice';
 const screenWidth = Dimensions.get('screen').width;
 
 const SearchList = ({data}) => {
   return (
     <View style={styles.listContainer}>
-      <Image source={data.imageSource} style={styles.searchImg} />
-      <Text style={styles.searchItem}>{data.userName}</Text>
+      <Image
+        source={{uri: `https://fumbble.com/static/${data?.pic_url}`}}
+        style={styles.searchImg}
+      />
+      <Text style={styles.searchItem}>{data?.name}</Text>
     </View>
   );
 };
 const SearchUser = () => {
-  const searchData = [
-    {
-      id: 1,
-      imageSource: require('../../assets/images/profileImg2.png'),
-      userName: 'username',
-    },
-    {
-      id: 2,
-      imageSource: require('../../assets/images/profileImg2.png'),
-      userName: 'username 1',
-    },
-    {
-      id: 3,
-      imageSource: require('../../assets/images/profileImg2.png'),
-      userName: 'username 2',
-    },
-  ];
+  const navigation = useNavigation();
+  const [showRoom, setShowRoom] = useState(false);
+  const [searchData, setSearchData] = useState([]);
+  const [token, setToken] = useState('');
+  const router = useRoute();
+
+  useEffect(() => {
+    AsyncStorage.getItem('token').then(token => setToken(token));
+  }, []);
+
+  const fetchSearchData = async searchItem => {
+    if (searchItem.length >= 3) {
+      const response = await fetch(
+        CONFIG.SERVER_URL + `search/users/0?q=${searchItem}`,
+        {
+          method: 'GET',
+          headers: {
+            Authorization: token,
+          },
+        },
+      );
+      console.log('user', response);
+      if (response.ok) {
+        const json = await response.json();
+        console.log('user json', json);
+        setSearchData(json.results);
+      }
+    }
+  };
+
+  const delayFetchData = debounce(value => fetchSearchData(value), 500);
+
+  const handleToggleBtn = nextRoute => {
+    setShowRoom(!showRoom);
+    navigation.replace(nextRoute);
+  };
+
   return (
     <View style={styles.container}>
-      <SearchBar />
+      <SearchBar handleChange={delayFetchData} />
       <View style={{marginTop: 28}}>
         <FlatList
           data={searchData}
@@ -40,6 +77,60 @@ const SearchUser = () => {
           showsVerticalScrollIndicator={false}
         />
       </View>
+      {/* <SpeechToText /> */}
+      <FloatingButtonBar>
+        <View style={styles.tabbarContainer}>
+          <View style={styles.btnRow}>
+            <Button
+              // eslint-disable-next-line react-native/no-inline-styles
+              style={{
+                backgroundColor:
+                  router.name !== 'SearchUser' ? '#5855D6' : '#000000',
+                width: router.name !== 'SearchUser' ? '45%' : '55%',
+                padding: 4,
+                borderTopRightRadius: router.name !== 'SearchUser' ? 19 : 0,
+                borderBottomRightRadius: router.name !== 'SearchUser' ? 19 : 0,
+                zIndex: router.name !== 'SearchUser' ? 2 : 1,
+              }}
+              // eslint-disable-next-line react-native/no-inline-styles
+              onPress={() => handleToggleBtn('SearchRoom')}>
+              <Logo color="white" />
+            </Button>
+            <Button
+              // eslint-disable-next-line react-native/no-inline-styles
+              style={{
+                backgroundColor:
+                  router.name !== 'SearchUser' ? '#000000' : '#5855D6',
+                width: router.name !== 'SearchUser' ? '55%' : '45%',
+                padding: 4,
+                marginLeft: -10,
+                borderTopLeftRadius: router.name !== 'SearchUser' ? 0 : 19,
+                borderBottomLeftRadius: router.name !== 'SearchUser' ? 0 : 19,
+                zIndex: router.name !== 'SearchUser' ? 1 : 2,
+              }}
+              // eslint-disable-next-line react-native/no-inline-styles
+              onPress={() => handleToggleBtn('SearchUser')}>
+              <Profile color="#FFFFFF" />
+            </Button>
+          </View>
+          <RoundButton
+            btnBackground="dark"
+            // handlePress={isRecording ? onStopRecording : onStartRecording}
+          >
+            {/* {isRecording ? ( */}
+            <Mic color="white" style={styles.icon} />
+            {/* ) : (
+              <Mic color="red" style={styles.icon} />
+            )} */}
+          </RoundButton>
+          <RoundButton>
+            <ArrowLeft color="white" style={styles.icon} />
+          </RoundButton>
+          <RoundButton handlePress={() => navigation.navigate('Home')}>
+            <Cross color="white" style={styles.icon} />
+          </RoundButton>
+        </View>
+      </FloatingButtonBar>
     </View>
   );
 };
@@ -51,6 +142,7 @@ const styles = StyleSheet.create({
     width: screenWidth,
     marginTop: 70,
     alignItems: 'center',
+    flex: 1,
   },
   listContainer: {
     flexDirection: 'row',
@@ -69,5 +161,20 @@ const styles = StyleSheet.create({
     fontFamily: 'Urbanist-Medium',
     fontSize: 12,
     marginLeft: 12,
+  },
+  tabbarContainer: {
+    width: '100%',
+    height: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  btnRow: {
+    flexDirection: 'row',
+    width: '55%',
+    height: '100%',
+  },
+  icon: {
+    width: 14,
+    height: 14,
   },
 });

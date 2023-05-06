@@ -17,6 +17,7 @@ const SearchBar = ({value, handleChange, placeHolderText}) => {
         placeholderTextColor="#FFFFFF"
         onChangeText={handleChange}
         style={styles.inputContainer}
+        autoFocus={true}
       />
     </TouchableOpacity>
   );
