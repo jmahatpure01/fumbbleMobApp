@@ -14,6 +14,7 @@ import Mic from '../Svgs/Mic';
 import ArrowLeft from '../Svgs/ArrowLeft';
 import Cross from '../Svgs/Cross';
 import {debounce} from 'lodash';
+import SpeechToText from '../SpeechToText';
 const screenWidth = Dimensions.get('screen').width;
 
 const SearchList = ({data}) => {
@@ -29,6 +30,7 @@ const SearchRoom = () => {
   const [searchItem, setSearchItem] = useState('');
   const [searchData, setSearchData] = useState([]);
   const [token, setToken] = useState('');
+  const [voiceSearch, setVoiceSearch] = useState('');
 
   useEffect(() => {
     AsyncStorage.getItem('token').then(token => setToken(token));
@@ -116,9 +118,9 @@ const SearchRoom = () => {
               <Profile color="#FFFFFF" />
             </Button>
           </View>
-          <RoundButton btnBackground="dark">
-            <Mic color="white" style={styles.icon} />
-          </RoundButton>
+          <SpeechToText
+            handleSpeech={result => setVoiceSearch(result.value[0])}
+          />
           <RoundButton>
             <ArrowLeft color="white" style={styles.icon} />
           </RoundButton>

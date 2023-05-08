@@ -1,0 +1,19 @@
+import * as React from 'react';
+import {SvgXml} from 'react-native-svg';
+
+const xml = color => `
+<?xml version="1.0" encoding="utf-8"?>
+<svg width="800px" height="800px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 20L15.8033 15.8033C15.8033 15.8033 14 18 10.5 18C6.35786 18 3 14.6421 3 10.5C3 6.35786 6.35786 3 10.5 3C14.6421 3 18 6.35786 18 10.5C18 11.0137 17.9484 11.5153 17.85 12" stroke="${
+  color ? color : 'white'
+}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+`;
+
+export default props => (
+  <SvgXml
+    xml={xml(props.color)}
+    width={props.style.width || '100%'}
+    height={props.style.height || '100%'}
+  />
+);

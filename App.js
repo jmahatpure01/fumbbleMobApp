@@ -44,40 +44,22 @@ function SettingsScreen() {
   );
 }
 function Home() {
-  const initialValue = false;
-  function visibilityReducer(visibility, action) {
-    switch (action.type) {
-      case 'change': {
-        return !visibility;
-      }
-      default: {
-        throw Error('Unknown action: ' + action.type);
-      }
-    }
-  }
-  const [tabBarVisibility, dispatch] = React.useReducer(
-    visibilityReducer,
-    initialValue,
-  );
+  const tabBarVisibility = React.useContext(StateContext);
 
   return (
-    <StateContext.Provider value={tabBarVisibility}>
-      <DispatchContext.Provider value={dispatch}>
-        <Tab.Navigator
-          // eslint-disable-next-line react/no-unstable-nested-components
-          tabBar={props =>
-            tabBarVisibility ? <FloatingTabBar {...props} /> : <></>
-          }
-          screenOptions={{
-            headerShown: false,
-          }}
-          initialRouteName="Rooms">
-          <Tab.Screen name="P2PRooms" component={P2PRoom} />
-          <Tab.Screen name="Rooms" component={RoomList} />
-          <Tab.Screen name="Profile" component={RoomInfo} />
-        </Tab.Navigator>
-      </DispatchContext.Provider>
-    </StateContext.Provider>
+    <Tab.Navigator
+      // eslint-disable-next-line react/no-unstable-nested-components
+      tabBar={props =>
+        tabBarVisibility ? <FloatingTabBar {...props} /> : <></>
+      }
+      screenOptions={{
+        headerShown: false,
+      }}
+      initialRouteName="Rooms">
+      <Tab.Screen name="P2PRooms" component={P2PRoom} />
+      <Tab.Screen name="Rooms" component={RoomList} />
+      <Tab.Screen name="Profile" component={RoomInfo} />
+    </Tab.Navigator>
   );
 }
 
@@ -100,30 +82,50 @@ export default function App() {
   const errorHandler = (error, stackTrace) => {
     Alert.alert(error.message, JSON.stringify(stackTrace));
   };
+
+  const initialValue = false;
+  function visibilityReducer(visibility, action) {
+    switch (action.type) {
+      case 'change': {
+        return !visibility;
+      }
+      default: {
+        throw Error('Unknown action: ' + action.type);
+      }
+    }
+  }
+  const [tabBarVisibility, dispatch] = React.useReducer(
+    visibilityReducer,
+    initialValue,
+  );
   return (
     <ErrorBoundary onError={errorHandler}>
       <GestureHandlerRootView style={{flex: 1}}>
-        <NavigationContainer theme={myTheme}>
-          <Stack.Navigator
-            screenOptions={{headerShown: false}}
-            options={{gestureEnabled: true}}>
-            {/* <Stack.Screen name="RoomInfo" component={RoomInfo} /> */}
-            <Stack.Screen name="Home" component={Home} />
-            <Stack.Screen name="MyRoom" component={MyRoom} />
-            <Stack.Screen name="Login" component={Login} />
-            <Stack.Screen name="SearchRoom" component={SearchRoom} />
-            <Stack.Screen name="SearchUser" component={SearchUser} />
-            {/* <Stack.Screen name="Trending" component={Trending} /> */}
-            {/* <Stack.Screen name="User_Profile" component={UserProfile} /> */}
-            {/* <Stack.Screen name="Room_Invites" component={RoomInvitees} /> */}
-            <Stack.Screen name="Onboarding" component={OnboardingScreens} />
-            <Stack.Screen name="Room" component={Room} />
-            <Stack.Screen
-              name="Onboarding_Screen"
-              component={OnboardingScreens}
-            />
-          </Stack.Navigator>
-        </NavigationContainer>
+        <StateContext.Provider value={tabBarVisibility}>
+          <DispatchContext.Provider value={dispatch}>
+            <NavigationContainer theme={myTheme}>
+              <Stack.Navigator
+                screenOptions={{headerShown: false}}
+                options={{gestureEnabled: true}}>
+                {/* <Stack.Screen name="RoomInfo" component={RoomInfo} /> */}
+                <Stack.Screen name="Home" component={Home} />
+                <Stack.Screen name="MyRoom" component={MyRoom} />
+                <Stack.Screen name="Login" component={Login} />
+                <Stack.Screen name="SearchRoom" component={SearchRoom} />
+                <Stack.Screen name="SearchUser" component={SearchUser} />
+                {/* <Stack.Screen name="Trending" component={Trending} /> */}
+                {/* <Stack.Screen name="User_Profile" component={UserProfile} /> */}
+                {/* <Stack.Screen name="Room_Invites" component={RoomInvitees} /> */}
+                <Stack.Screen name="Onboarding" component={OnboardingScreens} />
+                <Stack.Screen name="Room" component={Room} />
+                <Stack.Screen
+                  name="Onboarding_Screen"
+                  component={OnboardingScreens}
+                />
+              </Stack.Navigator>
+            </NavigationContainer>
+          </DispatchContext.Provider>
+        </StateContext.Provider>
       </GestureHandlerRootView>
     </ErrorBoundary>
   );

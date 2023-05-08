@@ -34,6 +34,7 @@ const SearchUser = () => {
   const [showRoom, setShowRoom] = useState(false);
   const [searchData, setSearchData] = useState([]);
   const [token, setToken] = useState('');
+  const [voiceSearch, setVoiceSearch] = useState('');
   const router = useRoute();
 
   useEffect(() => {
@@ -41,6 +42,7 @@ const SearchUser = () => {
   }, []);
 
   const fetchSearchData = async searchItem => {
+    // console.log('sr it', searchItem);
     if (searchItem.length >= 3) {
       const response = await fetch(
         CONFIG.SERVER_URL + `search/users/0?q=${searchItem}`,
@@ -69,7 +71,7 @@ const SearchUser = () => {
 
   return (
     <View style={styles.container}>
-      <SearchBar handleChange={delayFetchData} />
+      <SearchBar value={voiceSearch} handleChange={delayFetchData} />
       <View style={{marginTop: 28}}>
         <FlatList
           data={searchData}
@@ -77,7 +79,6 @@ const SearchUser = () => {
           showsVerticalScrollIndicator={false}
         />
       </View>
-      {/* <SpeechToText /> */}
       <FloatingButtonBar>
         <View style={styles.tabbarContainer}>
           <View style={styles.btnRow}>
@@ -113,16 +114,9 @@ const SearchUser = () => {
               <Profile color="#FFFFFF" />
             </Button>
           </View>
-          <RoundButton
-            btnBackground="dark"
-            // handlePress={isRecording ? onStopRecording : onStartRecording}
-          >
-            {/* {isRecording ? ( */}
-            <Mic color="white" style={styles.icon} />
-            {/* ) : (
-              <Mic color="red" style={styles.icon} />
-            )} */}
-          </RoundButton>
+          <SpeechToText
+            handleSpeech={result => setVoiceSearch(result.value[0])}
+          />
           <RoundButton>
             <ArrowLeft color="white" style={styles.icon} />
           </RoundButton>

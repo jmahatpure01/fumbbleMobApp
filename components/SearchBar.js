@@ -13,6 +13,7 @@ const SearchBar = ({value, handleChange, placeHolderText}) => {
     <TouchableOpacity style={styles.container}>
       <TextInput
         // value={value}
+        defaultValue={value}
         placeholder={placeHolderText}
         placeholderTextColor="#FFFFFF"
         onChangeText={handleChange}

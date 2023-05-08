@@ -8,6 +8,7 @@ import FloatingButtonBar from '../components/FloatingButtonBar';
 import Button from '../components/Button';
 import Trending from '../components/Trending';
 import RoundButton from '../components/BottomTab/components/RoundButton';
+import Search from '../components/Svgs/Search';
 
 export default class RoomList extends Component {
   constructor(props) {
@@ -112,9 +113,9 @@ export default class RoomList extends Component {
             </View>
             <RoundButton
               btnBackground="dark"
-              handlePress={() =>
-                this.props.navigation.navigate('SearchRoom')
-              }></RoundButton>
+              handlePress={() => this.props.navigation.navigate('SearchRoom')}>
+              <Search style={styles.icon} />
+            </RoundButton>
           </View>
           {/* <Button></Button> */}
         </FloatingButtonBar>
@@ -134,5 +135,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     width: '85%',
     height: '100%',
+  },
+  icon: {
+    width: 14,
+    height: 14,
   },
 });
