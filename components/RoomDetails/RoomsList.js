@@ -1,10 +1,17 @@
-import {Dimensions, FlatList, StyleSheet, Text, View} from 'react-native';
-import React, {useEffect} from 'react';
+import {
+  Dimensions,
+  FlatList,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import React, {useState} from 'react';
 import FlippingCard from '../Cards/FlippingCard';
 import FlipCard from '../Cards/FlipCard';
 const {screenWidth, screenHeight} = Dimensions.get('screen');
 
-const RoomsList = ({tabCompData}) => {
+const RoomsList = ({tabCompData,loadNextPage}) => {
   return (
     <View
       style={[
@@ -26,6 +33,17 @@ const RoomsList = ({tabCompData}) => {
         )}
         showsVerticalScrollIndicator={false}
         ItemSeparatorComponent={() => <View style={{height: 20}} />}
+        ListFooterComponent={
+          tabCompData?.length > 10 && (
+            <View style={{width: '100%', alignItems: 'center', marginTop: 20}}>
+              <TouchableOpacity onPress={loadNextPage}>
+                <Text style={{color: 'white', fontFamily: 'Urbanist-Medium'}}>
+                  Load More
+                </Text>
+              </TouchableOpacity>
+            </View>
+          )
+        }
       />
     </View>
   );

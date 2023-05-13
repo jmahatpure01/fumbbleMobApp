@@ -1,11 +1,13 @@
+import {useNavigation} from '@react-navigation/native';
 import React, {Component} from 'react';
 import {
   ScrollView,
   Animated,
-  SafeAreaView,
+  View,
   ImageBackground,
   Dimensions,
   Image,
+  TouchableOpacity,
 } from 'react-native';
 
 const OFFSET = 45;
@@ -41,6 +43,7 @@ const ITEM_HEIGHT = 334;
 // ];
 
 export default function Carousel({data}) {
+  const navigation = useNavigation();
   const scrollX = React.useRef(new Animated.Value(0)).current;
   const [carouselData, setCarouselData] = React.useState([]);
   React.useEffect(() => {
@@ -48,7 +51,7 @@ export default function Carousel({data}) {
     console.log('ca data', data);
   }, [data]);
   return (
-    <SafeAreaView style={{flex: 1, backgroundColor: 'black'}}>
+    <View style={{flex: 1, backgroundColor: 'black'}}>
       <ScrollView
         horizontal={true}
         decelerationRate={0}
@@ -80,7 +83,7 @@ export default function Carousel({data}) {
 
           return (
             <Animated.View
-              key={item.slug}
+              key={item?.slug}
               style={{
                 width: ITEM_WIDTH,
                 height: ITEM_HEIGHT,
@@ -91,23 +94,36 @@ export default function Carousel({data}) {
                 transform: [{scale: translate}],
                 borderRadius: 11,
               }}>
-              <Image
-                // source={item.imgSrc}
-                source={{
-                  uri: item.thumbnail
-                    ? `https://fumbble.com/static/${item.thumbnail}`
-                    : '',
-                }}
+              <TouchableOpacity
                 style={{
                   width: '100%',
                   height: '100%',
-                  resizeMode: 'contain',
                 }}
-              />
+                onPress={() =>
+                  navigation.navigate('Room', {
+                    id: item?.username,
+                    details: item?.slug,
+                    // role: item.role,
+                  })
+                }>
+                <Image
+                  // source={item.imgSrc}
+                  source={{
+                    uri: item.thumbnail
+                      ? `https://fumbble.com/static/${item.thumbnail}`
+                      : '',
+                  }}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    resizeMode: 'contain',
+                  }}
+                />
+              </TouchableOpacity>
             </Animated.View>
           );
         })}
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }

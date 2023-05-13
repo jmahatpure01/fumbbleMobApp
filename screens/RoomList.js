@@ -29,9 +29,11 @@ export default class RoomList extends Component {
             Authorization: token,
           },
         });
+        // console.log('rlist', response);
         if (response.ok) {
           const json = await response.json();
-          this.setState({rooms: json.rooms});
+          console.log('rlist', json);
+          this.setState({rooms: json});
         } else {
           console.log(response);
         }
@@ -65,7 +67,7 @@ export default class RoomList extends Component {
           keyExtractor={item => item.slug}
           ItemSeparatorComponent={<View style={defaultStyles.listSeperator} />}
         /> */}
-        <Trending data={this.state.rooms} />
+        <Trending carouselData={this.state.rooms} />
         <FloatingButtonBar>
           <View style={styles.container}>
             <View style={styles.btnRow}>

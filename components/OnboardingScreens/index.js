@@ -41,20 +41,56 @@ const OnboardingScreens = () => {
   ];
 
   const onboardingData = [
+    // {
+    //   id: 0,
+    //   btnText: 'Send OTP',
+    //   onboardComponent: (
+    //     <TextInputField
+    //       inputFieldTitle="Mobile Number"
+    //       inputType="numeric"
+    //       value={phoneNumber}
+    //       handleInputChange={value => setPhoneNumber(value)}
+    //       maxLength={10}
+    //     />
+    //   ),
+    //   btnFunction: function () {
+    //     if (phoneNumber.length === 10) {
+    //       setCurrentPageId(currentPageId + 1);
+    //     } else {
+    //       setCurrentPageId(currentPageId);
+    //     }
+    //   },
+    // },
+    // {
+    //   id: 1,
+    //   btnText: 'Submit',
+    //   onboardComponent: (
+    //     <OnboardOTPinput
+    //       value={otp}
+    //       handleInputChange={value => setOtp(value)}
+    //     />
+    //   ),
+    //   btnFunction: function () {
+    //     if (otp.length === 6) {
+    //       setCurrentPageId(currentPageId + 1);
+    //     } else {
+    //       setCurrentPageId(currentPageId);
+    //     }
+    //   },
+    // },
     {
       id: 0,
-      btnText: 'Send OTP',
+      btnText: 'Submit',
       onboardComponent: (
         <TextInputField
-          inputFieldTitle="Mobile Number"
-          inputType="numeric"
-          value={phoneNumber}
-          handleInputChange={value => setPhoneNumber(value)}
-          maxLength={10}
+          inputFieldTitle="Full Name"
+          value={fullname}
+          handleInputChange={value => setFullname(value)}
         />
       ),
       btnFunction: function () {
-        if (phoneNumber.length === 10) {
+        const re = /^[A-Za-z ]+$/;
+        if (fullname.length > 0 && re.test(fullname)) {
           setCurrentPageId(currentPageId + 1);
         } else {
           setCurrentPageId(currentPageId);
@@ -63,23 +99,6 @@ const OnboardingScreens = () => {
     },
     {
       id: 1,
-      btnText: 'Submit',
-      onboardComponent: (
-        <OnboardOTPinput
-          value={otp}
-          handleInputChange={value => setOtp(value)}
-        />
-      ),
-      btnFunction: function () {
-        if (otp.length === 6) {
-          setCurrentPageId(currentPageId + 1);
-        } else {
-          setCurrentPageId(currentPageId);
-        }
-      },
-    },
-    {
-      id: 2,
       btnText: 'Submit',
       onboardComponent: (
         <TextInputField
@@ -92,7 +111,7 @@ const OnboardingScreens = () => {
         />
       ),
       btnFunction: function () {
-        if (age.length <= 3) {
+        if (age.length > 0 && age.length <= 3) {
           setCurrentPageId(currentPageId + 1);
         } else {
           setCurrentPageId(currentPageId);
@@ -100,7 +119,7 @@ const OnboardingScreens = () => {
       },
     },
     {
-      id: 3,
+      id: 2,
       btnText: 'Ready',
       onboardComponent: (
         <MotiText
@@ -122,27 +141,27 @@ const OnboardingScreens = () => {
         setCurrentPageId(currentPageId + 1);
       },
     },
+    // {
+    //   id: 2,
+    //   btnText: 'Submit',
+    //   onboardComponent: (
+    //     <TextInputField
+    //       inputFieldTitle="Full Name"
+    //       value={fullname}
+    //       handleInputChange={value => setFullname(value)}
+    //     />
+    //   ),
+    //   btnFunction: function () {
+    //     const re = /^[A-Za-z ]+$/;
+    //     if (fullname.length > 0 && re.test(fullname)) {
+    //       setCurrentPageId(currentPageId + 1);
+    //     } else {
+    //       setCurrentPageId(currentPageId);
+    //     }
+    //   },
+    // },
     {
-      id: 4,
-      btnText: 'Submit',
-      onboardComponent: (
-        <TextInputField
-          inputFieldTitle="Full Name"
-          value={fullname}
-          handleInputChange={value => setFullname(value)}
-        />
-      ),
-      btnFunction: function () {
-        const re = /^[A-Za-z ]+$/;
-        if (fullname.length > 0 && re.test(fullname)) {
-          setCurrentPageId(currentPageId + 1);
-        } else {
-          setCurrentPageId(currentPageId);
-        }
-      },
-    },
-    {
-      id: 5,
+      id: 3,
       btnText: 'Submit',
       onboardComponent: (
         <OnboardingScreenDropdown
@@ -156,7 +175,7 @@ const OnboardingScreens = () => {
       },
     },
     {
-      id: 6,
+      id: 4,
       btnText: 'Submit',
       onboardComponent: <InputSexDropdown getValue={sex => setSex(sex)} />,
       btnFunction: async function () {
@@ -165,7 +184,7 @@ const OnboardingScreens = () => {
           const userInfo = await GoogleSignin.signIn();
           console.log('user info', userInfo);
 
-          fetch(CONFIG.SERVER_URL + 'signup', {
+          const response = await fetch(CONFIG.SERVER_URL + 'signup', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -178,12 +197,17 @@ const OnboardingScreens = () => {
               city: city,
               age: age,
             }),
-          }).then(response => {
-            console.log('response', response);
-            if (response.ok) {
-              navigation.replace('Home');
-            }
           });
+          console.log('signup resp', response);
+          if (response.ok) {
+            navigation.replace('Home');
+          }
+          // .then(response => {
+          //   console.log('response', response);
+          //   if (response.ok) {
+          //     navigation.replace('Home');
+          //   }
+          // });
         } catch (error) {
           if (error.code === statusCodes.SIGN_IN_CANCELLED) {
             // user cancelled the login flow
@@ -199,7 +223,7 @@ const OnboardingScreens = () => {
     },
   ];
 
-  const [currentPageId, setCurrentPageId] = useState(onboardingData[2].id);
+  const [currentPageId, setCurrentPageId] = useState(onboardingData[0].id);
 
   return (
     <View style={styles.background}>

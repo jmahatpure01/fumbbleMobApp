@@ -4,7 +4,7 @@ import {FlatList} from 'react-native-gesture-handler';
 import FlippingCard from '../Cards/FlippingCard';
 import FlipCard from '../Cards/FlipCard';
 
-const ListCarousel = ({data}) => {
+const ListCarousel = ({data, checkFunc}) => {
   const listCarouselData = [
     {
       id: 1,
@@ -57,16 +57,24 @@ const ListCarousel = ({data}) => {
       },
     },
   ];
+
+  // const [backcardState, setBackcardState] = useState(false);
+  // const [backcardValue, setBackcardValue] = useState('');
   return (
     <FlatList
       data={data}
       // renderItem={({item}) => <FlippingCard data={item} />}
-      renderItem={({item}) => <FlipCard data={item} />}
+      renderItem={({item}) => <FlipCard data={item} checkFunc={checkFunc} />}
       keyExtractor={item => item.id}
       horizontal
       showsHorizontalScrollIndicator={false}
       style={{flex: 1, marginHorizontal: 15}}
       ItemSeparatorComponent={() => <View style={{width: 10}} />}
+      // ListFooterComponent={<View>
+      //   <Text style={{color:'white'}}>Load More</Text>
+      // </View>}
+      // onEndReached={()=>setCurrentPage(currentPage+1)}
+      // onEndReachedThreshold={1}
       //   bounces={false}
     />
   );

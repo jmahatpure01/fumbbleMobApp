@@ -10,6 +10,8 @@ import {
   View,
 } from 'react-native';
 import React from 'react';
+import FloatingButtonBar from '../FloatingButtonBar';
+import RectangularButtons from '../BottomTab/components/RectangularButtons';
 
 const {screenWidth, screenHeight} = Dimensions.get('screen');
 
@@ -53,6 +55,12 @@ const RoomTabComp = ({tabCompData}) => {
         )}
         numColumns={3}
       />
+      {/* <FloatingButtonBar>
+        <View style={styles.floatingbarContainer}>
+        <RectangularButtons btnTitle='Edit Profile' customStyles='regular' btnBackground='activeWhite'/>
+        <RectangularButtons btnTitle='More' customStyles='regular' btnBackground='active'/>
+        </View>
+      </FloatingButtonBar> */}
     </View>
   );
 };
@@ -62,7 +70,8 @@ export default RoomTabComp;
 const styles = StyleSheet.create({
   container: {
     width: screenWidth,
-    // height: "100%",
+    // height: screenHeight,
+    flex:1,
     alignItems: 'center',
     // marginBottom: 40,
     // flexWrap: "wrap",
@@ -111,4 +120,9 @@ const styles = StyleSheet.create({
   //   justifyContent: 'center',
   //   alignItems: 'center',
   // },
+  floatingbarContainer:{
+    width:'100%',
+    flexDirection:'row',
+    justifyContent:'space-between'
+  }
 });

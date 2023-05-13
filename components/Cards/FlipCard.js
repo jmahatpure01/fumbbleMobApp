@@ -16,12 +16,14 @@ import Animated, {
 import Cross from '../Svgs/Cross';
 import CONFIG from '../../config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Plus from '../Svgs/Plus';
 
 const FrontFace = ({data, rotate}) => {
   return (
     <TouchableOpacity
       style={styles.frontCard}
-      onPress={() => (rotate.value = rotate.value ? 0 : 1)}>
+      // onPress={() => (rotate.value = rotate.value ? 0 : 1)}
+    >
       <ImageBackground
         // source={data.imgSrc}
         source={{uri: `https://fumbble.com/static/${data.thumbnail}`}}
@@ -47,15 +49,24 @@ const FrontFace = ({data, rotate}) => {
   );
 };
 
-const BackFace = ({data, rotate}) => {
-  const [subscribe, setSubscribe] = useState(false);
+const BackFace = ({data, rotate, checkFunc}) => {
+  const [isSubscribed, setIsSubscribe] = useState(false);
   const [token, setToken] = useState('');
+  const [backcardState, setBackcardState] = useState(false);
+  const [backcardValue, setBackcardValue] = useState('');
 
   useEffect(() => {
     AsyncStorage.getItem('token').then(token => setToken(token));
+    // setIsSubscribe(data?.is_auth_user_subscribed)
+    console.log('fc data', data);
   }, []);
 
-  const subscribeRoom = () => {
+  useEffect(() => {
+    console.log('status', data?.is_auth_user_subscribed);
+    setIsSubscribe(data?.is_auth_user_subscribed);
+  }, [data?.is_auth_user_subscribed]);
+
+  const subscribeRoom = subStatus => {
     fetch(CONFIG.SERVER_URL + 'room-waitlist', {
       method: 'POST',
       headers: {
@@ -63,41 +74,53 @@ const BackFace = ({data, rotate}) => {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        operation: 'subscribe',
+        operation: subStatus,
         conf_slug: data?.slug,
         is_viewer_only: false,
       }),
     }).then(response => {
-      console.log('resp', response);
-      setSubscribe(true);
+      console.log('resp', subStatus, response);
+      setIsSubscribe(!isSubscribed);
+      checkFunc();
     });
-    console.log('subs', subscribe);
+    // isSubscribed
+    //   ? console.log('unsubscribed', subStatus)
+    //   : console.log('subscribed', subStatus);
   };
 
-  const unsubscribeRoom = () => {
-    fetch(CONFIG.SERVER_URL + 'room-waitlist', {
-      method: 'POST',
-      headers: {
-        Authorization: token,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        operation: 'unsubscribe',
-        conf_slug: data?.slug,
-        is_viewer_only: false,
-      }),
-    }).then(response => {
-      console.log('resp', response);
-      setSubscribe(false);
-    });
-    console.log('subs', subscribe);
-  };
+  // const unsubscribeRoom = () => {
+  //   fetch(CONFIG.SERVER_URL + 'room-waitlist', {
+  //     method: 'POST',
+  //     headers: {
+  //       Authorization: token,
+  //       'Content-Type': 'application/json',
+  //     },
+  //     body: JSON.stringify({
+  //       operation: 'unsubscribe',
+  //       conf_slug: data?.slug,
+  //       is_viewer_only: false,
+  //     }),
+  //   }).then(response => {
+  //     console.log('resp', response);
+  //     setSubscribe(false);
+  //   });
+  //   console.log('unsubs', data?.is_auth_user_subscribed);
+  // };
 
+  const handleBackcard = () => {
+    // setBackcardState(!backcardState);
+    // if(!backcardState){
+
+    // }
+    // console.log('bcv', backcardState);
+    rotate.value = rotate.value ? 0 : 1;
+  };
   let getSchedule = new Date(data?.scheduled_at);
   return (
     <TouchableOpacity
       style={[styles.backCard, {width: 124, height: 178}]}
-      onPress={() => (rotate.value = rotate.value ? 0 : 1)}>
+      // onPress={() => (rotate.value = rotate.value ? 0 : 1)}
+      onPress={() => handleBackcard()}>
       <Text style={[styles.backInfo, {color: '#000000'}]}>
         {'@' + data?.username}
         {/* {data.description.userName} */}
@@ -137,23 +160,27 @@ const BackFace = ({data, rotate}) => {
         </Text>
       </View>
       <TouchableOpacity
-        onPress={() => (subscribe ? unsubscribeRoom() : subscribeRoom())}
+        onPress={() =>
+          isSubscribed
+            ? subscribeRoom('unsubscribe')
+            : subscribeRoom('subscribe')
+        }
         style={[
           styles.backBtn,
-          subscribe
+          isSubscribed
             ? {backgroundColor: '#EEEEEE'}
             : {backgroundColor: '#5855D6'},
         ]}>
-        {subscribe ? (
+        {isSubscribed ? (
           <Cross color="black" style={styles.backBtnImg} />
         ) : (
-          <Text style={{color: '#000000', fontSize: 16}}>+</Text>
+          <Plus color="white" style={{width: 15, height: 15}} />
         )}
       </TouchableOpacity>
     </TouchableOpacity>
   );
 };
-const FlipCard = ({data}) => {
+const FlipCard = ({data, checkFunc}) => {
   const spin = useSharedValue(0);
   const frontAnimationStyle = useAnimatedStyle(() => {
     const spinVal = interpolate(spin.value, [0, 1], [0, 180]);
@@ -187,7 +214,7 @@ const FlipCard = ({data}) => {
       </Animated.View>
       <Animated.View
         style={[{backfaceVisibility: 'hidden'}, backAnimatedStyle]}>
-        <BackFace data={data} rotate={spin} />
+        <BackFace data={data} rotate={spin} checkFunc={checkFunc} />
       </Animated.View>
       {/* <TouchableOpacity onPress={() => (spin.value = spin.value ? 0 : 1)}>
         <Text style={{color: '#FFFFFF'}}>Press</Text>

@@ -69,7 +69,7 @@ const SearchRoom = () => {
   return (
     <View style={styles.container}>
       <SearchBar
-        // value={searchItem}
+        value={voiceSearch}
         handleChange={delayFetchData}
         placeHolderText="event name"
       />

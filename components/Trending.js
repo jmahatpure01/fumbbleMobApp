@@ -6,33 +6,39 @@ import Carousel from './carousels/Carousel';
 import CONFIG from '../config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const Trending = () => {
-  const [carouselData, setCarouselData] = useState([]);
+const Trending = ({carouselData}) => {
+  // const [carouselData, setCarouselData] = useState([]);
+  const [checkChange, setCheckChange] = useState(false);
 
   useEffect(() => {
-    async function fetchData() {
-      const token = await AsyncStorage.getItem('token');
-      const response = await fetch(CONFIG.SERVER_URL + 'room-list', {
-        method: 'GET',
-        headers: {
-          Authorization: token,
-        },
-      });
-      console.log(response);
-      if (response.ok) {
-        const json = await response.json();
-        setCarouselData(json);
-        console.log(json);
-      } else {
-        console.log(response);
-      }
-    }
-    fetchData();
-    console.log(carouselData);
-  }, []);
+    console.log('cc', checkChange);
+    console.log('cdata', carouselData);
+  }, [checkChange]);
+
+  // useEffect(() => {
+  //   async function fetchData() {
+  //     const token = await AsyncStorage.getItem('token');
+  //     const response = await fetch(CONFIG.SERVER_URL + 'room-list', {
+  //       method: 'GET',
+  //       headers: {
+  //         Authorization: token,
+  //       },
+  //     });
+  //     console.log(response);
+  //     if (response.ok) {
+  //       const json = await response.json();
+  //       setCarouselData(json);
+  //       console.log(json);
+  //     } else {
+  //       console.log(response);
+  //     }
+  //   }
+  //   fetchData();
+  //   console.log(carouselData);
+  // }, [checkChange]);
 
   return (
-    <ScrollView>
+    <ScrollView showsVerticalScrollIndicator={false}>
       <View style={styles.trending}>
         <Text style={[styles.headerText, {marginBottom: 40}]}>Trending</Text>
         {/* <BigCarousel /> */}
@@ -40,11 +46,17 @@ const Trending = () => {
       </View>
       <View style={styles.caroueslList}>
         <Text style={styles.headerText}>Your roomies are live</Text>
-        <ListCarousel data={carouselData?.following} />
+        <ListCarousel
+          data={carouselData?.following}
+          checkFunc={checkChange => setCheckChange(!checkChange)}
+        />
       </View>
       <View style={styles.caroueslList}>
         <Text style={styles.headerText}>Upcoming live</Text>
-        <ListCarousel data={carouselData?.upcoming} />
+        <ListCarousel
+          data={carouselData?.upcoming}
+          checkFunc={checkChange => setCheckChange(!checkChange)}
+        />
       </View>
     </ScrollView>
   );

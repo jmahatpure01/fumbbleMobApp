@@ -21,13 +21,13 @@ const GoogleSignInButton = props => {
       const userInfo = await GoogleSignin.signIn();
       console.log('user info', userInfo);
       if (userInfo?.user?.email) {
-        const response = await fetch(CONFIG.SERVER_URL + 'user', {
+        const response = await fetch(CONFIG.SERVER_URL + 'checkUser', {
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({
             email: userInfo.user.email,
             socialId: userInfo.user.id,
-            age: 25,
+            // age: 25,
           }),
         });
         console.log('response', response);
@@ -35,6 +35,12 @@ const GoogleSignInButton = props => {
           const json = await response.json();
           console.log('json response', json);
           AsyncStorage.setItem('token', json.user.uuid);
+          const token = await AsyncStorage.getItem('token');
+          console.log('token', token);
+          AsyncStorage.setItem('username', userInfo?.user?.email.split('@')[0]);
+          console.log('username', json.user?.email?.split('@')[0]);
+          navigation.replace('Home');
+        } else {
           navigation.replace('Onboarding');
         }
       }

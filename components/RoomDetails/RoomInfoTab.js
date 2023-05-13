@@ -8,9 +8,11 @@ import {
 import React, {useEffect, useState} from 'react';
 import RoomTabComp from './RoomTabComp';
 import RoomsList from './RoomsList';
+import FloatingButtonBar from '../FloatingButtonBar';
+import RectangularButtons from '../BottomTab/components/RectangularButtons';
 const screenWidth = Dimensions.get('screen').width;
 
-const RoomInfoTab = ({data}) => {
+const RoomInfoTab = ({data,loadNextPage}) => {
   const tabComponentData1 = [
     {
       id: 1,
@@ -86,7 +88,7 @@ const RoomInfoTab = ({data}) => {
     {
       id: 1,
       tabTitle: 'Rooms',
-      component: <RoomsList tabCompData={data.rooms} />,
+      component: <RoomsList tabCompData={data.rooms} loadNextPage={loadNextPage}/>,
     },
     {
       id: 2,
@@ -154,6 +156,12 @@ const RoomInfoTab = ({data}) => {
           )
         );
       })}
+      {/* <FloatingButtonBar>
+        <View style={styles.floatingbarContainer}>
+        <RectangularButtons btnTitle='Edit Profile' customStyles='regular' btnBackground='activeWhite'/>
+        <RectangularButtons btnTitle='More' customStyles='regular' btnBackground='active'/>
+        </View>
+      </FloatingButtonBar> */}
     </View>
   );
 };
@@ -164,6 +172,7 @@ const styles = StyleSheet.create({
   container: {
     width: screenWidth,
     height: '100%',
+    flex:1
   },
   tabPane: {
     height: 45,
@@ -180,4 +189,9 @@ const styles = StyleSheet.create({
     borderBottomLeftRadius: 15,
     borderBottomRightRadius: 15,
   },
+  floatingbarContainer:{
+    width:'100%',
+    flexDirection:'row',
+    justifyContent:'space-between'
+  }
 });

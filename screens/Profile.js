@@ -1,19 +1,28 @@
 import {Dimensions, Image, StyleSheet, Text, View} from 'react-native';
 import React, {useEffect, useState} from 'react';
-import RoomInfoTab from './RoomInfoTab';
-import CONFIG from '../../config';
+import RoomInfoTab from '../components/RoomDetails/RoomInfoTab';
+import CONFIG from '../config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import FloatingButtonBar from '../components/FloatingButtonBar';
+import RectangularButtons from '../components/BottomTab/components/RectangularButtons';
+import FloatingTabBar from '../components/FloatingTabBar';
 
 const {screenWidth, screenHeight} = Dimensions.get('screen');
 
 const RoomInfo = () => {
   const [data, setData] = useState([]);
   const [username, setUsername] = useState('');
+  const [authToken, setAuthToken] = useState('');
+  const [currentPage, setCurrentPage] = useState(0);
+
   useEffect(() => {
     const fetchUserData = async () => {
       const token = await AsyncStorage.getItem('token');
+      setAuthToken(token);
+      console.log('auth1', authToken);
       const userName = await AsyncStorage.getItem('username');
       setUsername(userName);
+      // console.log('username', username);
       const response = await fetch(CONFIG.SERVER_URL + `getUser/${username}`, {
         method: 'GET',
         headers: {
@@ -23,7 +32,7 @@ const RoomInfo = () => {
       console.log('resp', response);
       if (response.ok) {
         const json = await response.json();
-        console.log(json);
+        console.log('room data', json);
         setData(json.user);
       } else {
         console.log(response);
@@ -32,7 +41,36 @@ const RoomInfo = () => {
 
     fetchUserData();
     console.log('data', data);
-  }, []);
+  }, [username]);
+
+  // useEffect(() => {
+  //   const fetchLoadMoreData = async () => {
+  //     const response = await fetch(
+  //       CONFIG.SERVER_URL + `load-more-rooms/user/${currentPage}`,
+  //       {
+  //         method: 'GET',
+  //         headers: {
+  //           Authorization: authToken,
+  //         },
+  //       },
+  //     );
+  //     // console.log('load more',response);
+  //     if (response.ok) {
+  //       const json = await response.json();
+  //       setData([...data, json.rooms]);
+  //     } else {
+  //       console.log(response);
+  //     }
+  //   };
+
+  //   if (currentPage > 0) {
+  //     fetchLoadMoreData();
+  //   }
+  // }, [currentPage]);
+
+  // useEffect(()=>{
+  //   AsyncStorage.getAllKeys().then((keys)=> AsyncStorage.multiGet(keys).then((data) => console.log('async data',data)));
+  // },[])
   return (
     <View style={styles.container}>
       <View style={styles.profile}>
@@ -44,7 +82,7 @@ const RoomInfo = () => {
             />
           ) : (
             <Image
-              source={require('../../assets/images/profileImg2.png')}
+              source={require('../assets/images/profileImg2.png')}
               style={styles.profileImg}
             />
           )}
@@ -52,8 +90,25 @@ const RoomInfo = () => {
         </View>
       </View>
       <View style={styles.tabs}>
-        <RoomInfoTab data={data} />
+        <RoomInfoTab
+          data={data}
+          loadNextPage={currentPage => setCurrentPage(currentPage + 10)}
+        />
       </View>
+      <FloatingButtonBar>
+        <View style={styles.floatingbarContainer}>
+          <RectangularButtons
+            btnTitle="Edit Profile"
+            customStyles="regular"
+            btnBackground="activeWhite"
+          />
+          <RectangularButtons
+            btnTitle="More"
+            customStyles="regular"
+            btnBackground="active"
+          />
+        </View>
+      </FloatingButtonBar>
     </View>
   );
 };
@@ -88,14 +143,22 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   userName: {
+    width: 120,
     color: '#FFFFFF',
     marginTop: 20,
     textAlign: 'center',
-    fontSize: 16,
+    fontSize: 14,
     fontFamily: 'Urbanist-Medium',
   },
   tabs: {
     height: '60%',
     paddingBottom: 20,
+  },
+  floatingbarContainer: {
+    // borderWidth:1,
+    // borderColor:'red',
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   },
 });
