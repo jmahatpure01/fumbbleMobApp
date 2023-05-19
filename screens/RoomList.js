@@ -16,6 +16,7 @@ export default class RoomList extends Component {
     this.state = {
       rooms: [],
       role: 'SUBSCRIBER',
+      checkChange: 0,
     };
   }
 
@@ -43,6 +44,32 @@ export default class RoomList extends Component {
     }
   }
 
+  async componentDidUpdate(prevProps, prevState) {
+    if (this.state.checkChange !== prevState.checkChange) {
+      try {
+        const token = await AsyncStorage.getItem('token');
+        if (token) {
+          const response = await fetch(CONFIG.SERVER_URL + 'room-list', {
+            method: 'GET',
+            headers: {
+              Authorization: token,
+            },
+          });
+          // console.log('rlist', response);
+          if (response.ok) {
+            const json = await response.json();
+            console.log('rlist', json);
+            this.setState({rooms: json});
+          } else {
+            console.log(response);
+          }
+        }
+      } catch (err) {
+        console.log(err);
+      }
+    }
+  }
+
   switchConnection() {
     this.setState({
       role: this.state.role === 'PUBLISHER' ? 'SUBSCRIBER' : 'PUBLISHER',
@@ -67,7 +94,15 @@ export default class RoomList extends Component {
           keyExtractor={item => item.slug}
           ItemSeparatorComponent={<View style={defaultStyles.listSeperator} />}
         /> */}
-        <Trending carouselData={this.state.rooms} />
+        <Trending
+          carouselData={this.state.rooms}
+          checkFunc={() =>
+            this.setState(prevState => ({
+              checkChange: prevState.checkChange + 1,
+            }))
+          }
+          checkChange={this.state.checkChange}
+        />
         <FloatingButtonBar>
           <View style={styles.container}>
             <View style={styles.btnRow}>

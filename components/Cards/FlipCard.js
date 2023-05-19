@@ -49,11 +49,10 @@ const FrontFace = ({data, rotate}) => {
   );
 };
 
-const BackFace = ({data, rotate, checkFunc}) => {
+const BackFace = ({data, rotate, checkFunc, handleFlip}) => {
   const [isSubscribed, setIsSubscribe] = useState(false);
   const [token, setToken] = useState('');
-  const [backcardState, setBackcardState] = useState(false);
-  const [backcardValue, setBackcardValue] = useState('');
+  const [backcardId, setBackcardId] = useState(null);
 
   useEffect(() => {
     AsyncStorage.getItem('token').then(token => setToken(token));
@@ -107,20 +106,24 @@ const BackFace = ({data, rotate, checkFunc}) => {
   //   console.log('unsubs', data?.is_auth_user_subscribed);
   // };
 
-  const handleBackcard = () => {
-    // setBackcardState(!backcardState);
-    // if(!backcardState){
-
-    // }
-    // console.log('bcv', backcardState);
+  const handleBackcard = id => {
+    // const isCardId
+    setBackcardId(prevValue => (prevValue ? null : data?.slug));
+    // console.log('id', id);
+    // console.log('bci', backcardId);
     rotate.value = rotate.value ? 0 : 1;
+    // if (backcardId === id) {
+    //   rotate.value = 1;
+    // } else {
+    //   rotate.value = 0;
+    // }
   };
   let getSchedule = new Date(data?.scheduled_at);
   return (
     <TouchableOpacity
       style={[styles.backCard, {width: 124, height: 178}]}
       // onPress={() => (rotate.value = rotate.value ? 0 : 1)}
-      onPress={() => handleBackcard()}>
+      onPress={() => handleBackcard(data.slug)}>
       <Text style={[styles.backInfo, {color: '#000000'}]}>
         {'@' + data?.username}
         {/* {data.description.userName} */}
@@ -165,13 +168,14 @@ const BackFace = ({data, rotate, checkFunc}) => {
             ? subscribeRoom('unsubscribe')
             : subscribeRoom('subscribe')
         }
+        // onPress={() => console.log('cp')}
         style={[
           styles.backBtn,
-          isSubscribed
+          isSubscribed || data?.subscribers > 0
             ? {backgroundColor: '#EEEEEE'}
             : {backgroundColor: '#5855D6'},
         ]}>
-        {isSubscribed ? (
+        {isSubscribed || data?.subscribers > 0 ? (
           <Cross color="black" style={styles.backBtnImg} />
         ) : (
           <Plus color="white" style={{width: 15, height: 15}} />
@@ -181,6 +185,24 @@ const BackFace = ({data, rotate, checkFunc}) => {
   );
 };
 const FlipCard = ({data, checkFunc}) => {
+  const [backcardId, setBackcardId] = useState(null);
+
+  const handleFlip = (id, rotate) => {
+    // const isCardId
+    // setBackcardId(prevValue => (prevValue ? null : data?.slug));
+    setBackcardId(id);
+    console.log('id', id);
+    console.log('bci', backcardId);
+    if (backcardId === id) {
+      // rotate.value = rotate.value ? 0 : 1;
+      rotate.value = 1;
+      console.log('same');
+    } else {
+      rotate.value = 0;
+      console.log('!same');
+    }
+  };
+
   const spin = useSharedValue(0);
   const frontAnimationStyle = useAnimatedStyle(() => {
     const spinVal = interpolate(spin.value, [0, 1], [0, 180]);
@@ -214,7 +236,12 @@ const FlipCard = ({data, checkFunc}) => {
       </Animated.View>
       <Animated.View
         style={[{backfaceVisibility: 'hidden'}, backAnimatedStyle]}>
-        <BackFace data={data} rotate={spin} checkFunc={checkFunc} />
+        <BackFace
+          data={data}
+          rotate={spin}
+          checkFunc={checkFunc}
+          handleFlip={() => handleFlip(data.slug, spin)}
+        />
       </Animated.View>
       {/* <TouchableOpacity onPress={() => (spin.value = spin.value ? 0 : 1)}>
         <Text style={{color: '#FFFFFF'}}>Press</Text>

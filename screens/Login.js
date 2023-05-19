@@ -19,7 +19,7 @@ export default class Login extends Component {
         const json = await response.json();
         AsyncStorage.setItem('username', json.user?.email?.split('@')[0]);
       }
-      this.props.navigation.replace('Onboarding');
+      this.props.navigation.replace('Home');
     }
   }
 

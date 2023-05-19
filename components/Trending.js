@@ -1,4 +1,10 @@
-import {StyleSheet, Text, ScrollView, View} from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  ScrollView,
+  View,
+  TouchableOpacity,
+} from 'react-native';
 import React, {useState, useEffect} from 'react';
 import BigCarousel from './carousels/BigCarousel';
 import ListCarousel from './carousels/ListCarousel';
@@ -6,12 +12,13 @@ import Carousel from './carousels/Carousel';
 import CONFIG from '../config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const Trending = ({carouselData}) => {
+const Trending = ({carouselData, checkFunc, checkChange}) => {
   // const [carouselData, setCarouselData] = useState([]);
-  const [checkChange, setCheckChange] = useState(false);
+  // const [checkChange, setCheckChange] = useState(false);
 
   useEffect(() => {
-    console.log('cc', checkChange);
+    // console.log('cc', checkChange);
+    // checkFunc;
     console.log('cdata', carouselData);
   }, [checkChange]);
 
@@ -48,14 +55,16 @@ const Trending = ({carouselData}) => {
         <Text style={styles.headerText}>Your roomies are live</Text>
         <ListCarousel
           data={carouselData?.following}
-          checkFunc={checkChange => setCheckChange(!checkChange)}
+          // checkFunc={checkChange => setCheckChange(!checkChange)}
+          checkFunc={checkFunc}
         />
       </View>
       <View style={styles.caroueslList}>
         <Text style={styles.headerText}>Upcoming live</Text>
         <ListCarousel
           data={carouselData?.upcoming}
-          checkFunc={checkChange => setCheckChange(!checkChange)}
+          // checkFunc={checkChange => setCheckChange(!checkChange)}
+          checkFunc={checkFunc}
         />
       </View>
     </ScrollView>

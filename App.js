@@ -21,6 +21,7 @@ import Trending from './components/Trending';
 import {StateContext, DispatchContext} from './context';
 import SearchRoom from './components/SearchScreens/SearchRoom';
 import SearchUser from './components/SearchScreens/SearchUser';
+import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 
 function SettingsScreen() {
   const [username, setUsername] = React.useState('');
@@ -63,6 +64,7 @@ function Home() {
   );
 }
 
+// const Tab = createMaterialTopTabNavigator();
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 

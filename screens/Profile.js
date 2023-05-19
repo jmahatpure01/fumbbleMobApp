@@ -6,13 +6,16 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import FloatingButtonBar from '../components/FloatingButtonBar';
 import RectangularButtons from '../components/BottomTab/components/RectangularButtons';
 import FloatingTabBar from '../components/FloatingTabBar';
+import {useNavigation} from '@react-navigation/native';
 
 const {screenWidth, screenHeight} = Dimensions.get('screen');
 
 const RoomInfo = () => {
+  const navigation = useNavigation();
   const [data, setData] = useState([]);
   const [username, setUsername] = useState('');
   const [authToken, setAuthToken] = useState('');
+  const [checkValue, setCheckValue] = useState(0);
   const [currentPage, setCurrentPage] = useState(0);
 
   useEffect(() => {
@@ -23,25 +26,34 @@ const RoomInfo = () => {
       const userName = await AsyncStorage.getItem('username');
       setUsername(userName);
       // console.log('username', username);
-      const response = await fetch(CONFIG.SERVER_URL + `getUser/${username}`, {
-        method: 'GET',
-        headers: {
-          Authorization: token,
-        },
-      });
-      console.log('resp', response);
-      if (response.ok) {
-        const json = await response.json();
-        console.log('room data', json);
-        setData(json.user);
+      if (authToken && username) {
+        const response = await fetch(
+          CONFIG.SERVER_URL + `getUser/${username}`,
+          {
+            method: 'GET',
+            headers: {
+              Authorization: token,
+            },
+          },
+        );
+        console.log('resp', response);
+        if (response.ok) {
+          const json = await response.json();
+          console.log('room data', json);
+          setData(json.user);
+        } else {
+          console.log(response);
+        }
       } else {
-        console.log(response);
+        // navigation.goBack();
+        setCheckValue(checkValue + 1);
+        // console.log('cv', checkValue);
       }
     };
 
     fetchUserData();
     console.log('data', data);
-  }, [username]);
+  }, [checkValue]);
 
   // useEffect(() => {
   //   const fetchLoadMoreData = async () => {
