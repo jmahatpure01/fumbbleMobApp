@@ -70,9 +70,10 @@ export default class Room extends Component {
 
   async componentDidMount() {
     const token = await AsyncStorage.getItem('token');
-    console.log(token);
-    if (token) {
-      const isHost = token === this.props.route.params.details.host_id;
+    const username = await AsyncStorage.getItem('username');
+    console.log(token, username);
+    if (token && username) {
+      const isHost = username === this.props.route.params.details.username;
       let isCoHost = false;
       if (!isHost) {
         const cohosts = this.props.route.params.details?.cohosts;
@@ -82,7 +83,6 @@ export default class Room extends Component {
           }
         }
       }
-      const username = await AsyncStorage.getItem('username');
       this.setState({
         isHost,
         role: isHost ? 'MODERATOR' : this.props.route.params.role,

@@ -102,6 +102,7 @@ export default class RoomList extends Component {
             }))
           }
           checkChange={this.state.checkChange}
+          role={this.state.role}
         />
         <FloatingButtonBar>
           <View style={styles.container}>

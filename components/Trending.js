@@ -12,7 +12,7 @@ import Carousel from './carousels/Carousel';
 import CONFIG from '../config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const Trending = ({carouselData, checkFunc, checkChange}) => {
+const Trending = ({carouselData, checkFunc, checkChange, role}) => {
   // const [carouselData, setCarouselData] = useState([]);
   // const [checkChange, setCheckChange] = useState(false);
 
@@ -49,7 +49,7 @@ const Trending = ({carouselData, checkFunc, checkChange}) => {
       <View style={styles.trending}>
         <Text style={[styles.headerText, {marginBottom: 40}]}>Trending</Text>
         {/* <BigCarousel /> */}
-        <Carousel data={carouselData?.trending} />
+        <Carousel data={carouselData?.trending} role={role} />
       </View>
       <View style={styles.caroueslList}>
         <Text style={styles.headerText}>Your roomies are live</Text>
