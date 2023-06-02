@@ -42,7 +42,7 @@ const ITEM_HEIGHT = 334;
 //   },
 // ];
 
-export default function Carousel({data}) {
+export default function Carousel({data, role}) {
   const navigation = useNavigation();
   const scrollX = React.useRef(new Animated.Value(0)).current;
   const [carouselData, setCarouselData] = React.useState([]);
@@ -83,8 +83,6 @@ export default function Carousel({data}) {
               outputRange: [0.5, 1, 0.5],
             });
 
-            // console.log('hsh', item?.slug);
-
             return (
               <Animated.View
                 key={item?.slug}
@@ -105,9 +103,9 @@ export default function Carousel({data}) {
                   }}
                   onPress={() =>
                     navigation.navigate('Room', {
-                      id: item?.username,
-                      details: item?.slug,
-                      // role: item.role,
+                      id: item?.slug,
+                      details: item,
+                      role: role,
                     })
                   }>
                   <Image

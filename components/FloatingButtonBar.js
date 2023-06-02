@@ -22,6 +22,8 @@ const FloatingButtonBar = props => {
           display: 'flex',
           flexDirection: 'row',
           height: '100%',
+          width: '95%',
+          justifyContent: 'space-between',
         }}
         renderLeftActions={() => (
           <View style={{backgroundColor: 'transparent', width: 100}}></View>

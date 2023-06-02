@@ -38,8 +38,7 @@ const GoogleSignInButton = props => {
           const token = await AsyncStorage.getItem('token');
           console.log('token', token);
           AsyncStorage.setItem('username', json?.user?.username);
-          // AsyncStorage.setItem('username', userInfo?.user?.email.split('@')[0]);
-          console.log('username', json.user?.username);
+          console.log('username', json?.user?.username);
           navigation.replace('Home');
         } else {
           navigation.replace('Onboarding');

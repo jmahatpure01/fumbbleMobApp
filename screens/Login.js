@@ -111,7 +111,6 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: 'Urbanist-SemiBold',
     maxWidth: 226,
-    textAlign: 'center',
     color: '#EEEEEE',
   },
   btnContainer: {
