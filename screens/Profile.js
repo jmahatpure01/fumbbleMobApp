@@ -46,7 +46,9 @@ const RoomInfo = () => {
         }
       } else {
         // navigation.goBack();
+        if (checkValue > 3) return;
         setCheckValue(checkValue + 1);
+        // console.log();
         // console.log('cv', checkValue);
       }
     };
@@ -113,11 +115,13 @@ const RoomInfo = () => {
             btnTitle="Edit Profile"
             customStyles="regular"
             btnBackground="activeWhite"
+            pressHandler={() => navigation.navigate('UserProfile')}
           />
           <RectangularButtons
             btnTitle="More"
             customStyles="regular"
             btnBackground="active"
+            pressHandler={() => navigation.navigate('Settings')}
           />
         </View>
       </FloatingButtonBar>

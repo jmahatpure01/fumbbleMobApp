@@ -21,10 +21,17 @@ const screenWidth = Dimensions.get('screen').width;
 const SearchList = ({data}) => {
   return (
     <View style={styles.listContainer}>
-      <Image
-        source={{uri: `https://fumbble.com/static/${data?.pic_url}`}}
-        style={styles.searchImg}
-      />
+      {data?.pic_url ? (
+        <Image
+          source={{uri: `https://fumbble.com/static/${data?.pic_url}`}}
+          style={styles.searchImg}
+        />
+      ) : (
+        <Image
+          source={require('../../assets/images/profileImg1.png')}
+          style={styles.searchImg}
+        />
+      )}
       <Text style={styles.searchItem}>{data?.name}</Text>
     </View>
   );

@@ -65,7 +65,7 @@ const ListCarousel = ({data, checkFunc}) => {
       data={data}
       // renderItem={({item}) => <FlippingCard data={item} />}
       renderItem={({item}) => <FlipCard data={item} checkFunc={checkFunc} />}
-      keyExtractor={item => item.id}
+      keyExtractor={item => item?.slug}
       horizontal
       showsHorizontalScrollIndicator={false}
       style={{flex: 1, marginHorizontal: 15}}

@@ -62,7 +62,8 @@ const RectangularButtons = ({
         styles.defaultSize,
         customStyles && getCustomStyles(customStyles),
         btnBackground && {backgroundColor: getCustomBackground(btnBackground)},
-      ]}>
+      ]}
+      onPress={pressHandler}>
       <Text
         style={[
           styles.defaultText,

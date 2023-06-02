@@ -171,11 +171,11 @@ const BackFace = ({data, rotate, checkFunc, handleFlip}) => {
         // onPress={() => console.log('cp')}
         style={[
           styles.backBtn,
-          isSubscribed || data?.subscribers > 0
+          isSubscribed 
             ? {backgroundColor: '#EEEEEE'}
             : {backgroundColor: '#5855D6'},
         ]}>
-        {isSubscribed || data?.subscribers > 0 ? (
+        {isSubscribed   ? (
           <Cross color="black" style={styles.backBtnImg} />
         ) : (
           <Plus color="white" style={{width: 15, height: 15}} />

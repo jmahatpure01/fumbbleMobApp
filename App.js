@@ -22,6 +22,7 @@ import {StateContext, DispatchContext} from './context';
 import SearchRoom from './components/SearchScreens/SearchRoom';
 import SearchUser from './components/SearchScreens/SearchUser';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
+import Settings from './screens/Settings';
 
 function SettingsScreen() {
   const [username, setUsername] = React.useState('');
@@ -64,8 +65,8 @@ function Home() {
   );
 }
 
-// const Tab = createMaterialTopTabNavigator();
-const Tab = createBottomTabNavigator();
+const Tab = createMaterialTopTabNavigator();
+// const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 
 const myTheme = {
@@ -111,12 +112,13 @@ export default function App() {
                 options={{gestureEnabled: true}}>
                 <Stack.Screen name="Login" component={Login} />
                 <Stack.Screen name="Home" component={Home} />
+                <Stack.Screen name="Settings" component={Settings} />
                 <Stack.Screen name="Profile" component={RoomInfo} />
                 <Stack.Screen name="MyRoom" component={MyRoom} />
                 <Stack.Screen name="SearchRoom" component={SearchRoom} />
                 <Stack.Screen name="SearchUser" component={SearchUser} />
                 {/* <Stack.Screen name="Trending" component={Trending} /> */}
-                {/* <Stack.Screen name="User_Profile" component={UserProfile} /> */}
+                <Stack.Screen name="UserProfile" component={UserProfile} />
                 {/* <Stack.Screen name="Room_Invites" component={RoomInvitees} /> */}
                 <Stack.Screen name="Onboarding" component={OnboardingScreens} />
                 <Stack.Screen name="Room" component={Room} />

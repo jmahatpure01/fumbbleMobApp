@@ -16,7 +16,6 @@ const UserProfile = () => {
   return (
     <View style={styles.profileScreen}>
       <ScrollView style={{marginTop: 10}}>
-        {/* <View> */}
         <View style={styles.profile}>
           <View style={styles.profileImgContainer}>
             <ImageBackground
@@ -60,7 +59,6 @@ const UserProfile = () => {
             customStyle="profilePage"
           />
         </View>
-        {/* </View> */}
       </ScrollView>
     </View>
   );
@@ -100,7 +98,6 @@ const styles = StyleSheet.create({
     marginTop: 20,
     textAlign: 'center',
     fontSize: 18,
-    fontWeight: 300,
   },
   profileDetails: {
     justifyContent: 'center',
