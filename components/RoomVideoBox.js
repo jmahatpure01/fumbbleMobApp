@@ -38,12 +38,12 @@ const RoomVideoBox = props => {
 
   const reportUser = () => {
     toggleOverflowList();
-    if (viewShot.current) {
-      viewShot.current.capture().then(uri => {
-        console.log('uri', uri);
-        props.displayConfirmationForReport(props.stream, uri);
-      });
-    }
+    // if (viewShot.current) {
+    //   viewShot.current.capture().then(uri => {
+    //     console.log('uri', uri);
+    //     props.displayConfirmationForReport(props.stream, uri);
+    //   });
+    // }
   };
 
   return (
@@ -92,24 +92,24 @@ const RoomVideoBox = props => {
         ) : (
           <></>
         )}
-        <ViewShot ref={viewShot} options={{result: 'tmpfile'}}>
-          <RTCView
-            zOrder={0}
-            objectFit="cover"
-            mirror={true}
-            streamURL={props.stream?.getMediaStream()?.toURL()}
-            style={[
-              styles.selfView,
-              props.style,
-              {
-                minHeight:
-                  props.isSpeaking && !props.isMuted
-                    ? height / 3 - 17
-                    : height / 3 - 13,
-              },
-            ]}
-          />
-        </ViewShot>
+        {/* <ViewShot ref={viewShot} options={{result: 'tmpfile'}}> */}
+        <RTCView
+          zOrder={0}
+          objectFit="cover"
+          mirror={true}
+          streamURL={props.stream?.getMediaStream()?.toURL()}
+          style={[
+            styles.selfView,
+            props.style,
+            {
+              minHeight:
+                props.isSpeaking && !props.isMuted
+                  ? height / 3 - 17
+                  : height / 3 - 13,
+            },
+          ]}
+        />
+        {/* </ViewShot> */}
         <Text style={styles.name}>
           {authUser === getNicknameTag(props.stream)
             ? 'You'

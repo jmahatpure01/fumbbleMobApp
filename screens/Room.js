@@ -689,7 +689,7 @@ export default class Room extends Component {
             muteUnmuteSubscriberMic={this.muteUnmuteSubscriberMic}
           />
         )}
-        <FloatingButtonBar>
+        <FloatingButtonBar style={{backgroundColor: '#000'}}>
           {this.state.isHost || this.state.isCoHost ? (
             <Button
               text="Pause"

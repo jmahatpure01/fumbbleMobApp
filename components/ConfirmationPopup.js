@@ -6,7 +6,7 @@ const ConfirmationPopup = props => {
   console.log(props.image);
   return (
     <View style={styles.container}>
-      <Image
+      {/* <Image
         source={{uri: props.image}}
         style={{
           zIndex: 20,
@@ -15,7 +15,7 @@ const ConfirmationPopup = props => {
           borderColor: 'grey',
           borderWidth: 1,
         }}
-      />
+      /> */}
       <View style={styles.textCont}>
         <Text style={styles.text}>{props.msg}</Text>
       </View>

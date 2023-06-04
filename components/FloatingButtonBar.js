@@ -14,7 +14,7 @@ const FloatingButtonBar = props => {
 
   return !state ? (
     <Animated.View
-      style={[styles.floatingContainer]}
+      style={[styles.floatingContainer, props.style]}
       entering={FadeInRight}
       exiting={FadeOutRight}>
       <Swipeable
