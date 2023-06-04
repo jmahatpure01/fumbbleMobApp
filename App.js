@@ -58,7 +58,9 @@ function Home() {
         headerShown: false,
       }}
       initialRouteName="Rooms"
-      backBehavior="initialRoute">
+      backBehavior="initialRoute"
+      tabBarPosition="bottom"
+      detachInactiveScreens={true}>
       <Tab.Screen name="P2PRooms" component={P2PRoom} />
       <Tab.Screen name="Rooms" component={RoomList} />
       <Tab.Screen name="Profile" component={RoomInfo} />

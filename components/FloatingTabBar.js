@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
     marginRight: '10%',
     height: 48,
     borderRadius: 50,
-    position:'absolute',
+    position: 'absolute',
     bottom: 36,
     paddingHorizontal: 12,
     paddingVertical: 10,
