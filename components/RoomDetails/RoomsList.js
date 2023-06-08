@@ -11,7 +11,7 @@ import FlippingCard from '../Cards/FlippingCard';
 import FlipCard from '../Cards/FlipCard';
 const {screenWidth, screenHeight} = Dimensions.get('screen');
 
-const RoomsList = ({tabCompData,loadNextPage}) => {
+const RoomsList = ({tabCompData, loadNextPage}) => {
   return (
     <View
       style={[
@@ -25,7 +25,7 @@ const RoomsList = ({tabCompData,loadNextPage}) => {
           <View
             style={[
               // (item.id === 1 || item.id === 2) && {marginTop: 40},
-              {marginHorizontal: 30, marginTop: 20},
+              {marginHorizontal: 20, marginTop: 20},
               // item.id === tabCompData.length && {marginBottom: 50},
             ]}>
             <FlipCard data={item} />
@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     // marginTop: 10,
-    // marginBottom: 40,
+    marginBottom: 40,
     // paddingBottom: 50,
   },
 });

@@ -1,5 +1,6 @@
 import {
   Dimensions,
+  Pressable,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -12,7 +13,7 @@ import FloatingButtonBar from '../FloatingButtonBar';
 import RectangularButtons from '../BottomTab/components/RectangularButtons';
 const screenWidth = Dimensions.get('screen').width;
 
-const RoomInfoTab = ({data,loadNextPage}) => {
+const RoomInfoTab = ({data, loadNextPage}) => {
   const tabComponentData1 = [
     {
       id: 1,
@@ -88,7 +89,9 @@ const RoomInfoTab = ({data,loadNextPage}) => {
     {
       id: 1,
       tabTitle: 'Rooms',
-      component: <RoomsList tabCompData={data.rooms} loadNextPage={loadNextPage}/>,
+      component: (
+        <RoomsList tabCompData={data.rooms} loadNextPage={loadNextPage} />
+      ),
     },
     {
       id: 2,
@@ -110,7 +113,7 @@ const RoomInfoTab = ({data,loadNextPage}) => {
       <View style={{flexDirection: 'row'}}>
         {tabData.map(items => {
           return (
-            <TouchableOpacity
+            <Pressable
               key={items.id}
               onPress={() => setTabId(items.id)}
               // onPress={() => handleTab(items.id)}
@@ -136,7 +139,7 @@ const RoomInfoTab = ({data,loadNextPage}) => {
                   {items?.tabTitle}
                 </Text>
               </View>
-            </TouchableOpacity>
+            </Pressable>
           );
         })}
       </View>
@@ -172,7 +175,7 @@ const styles = StyleSheet.create({
   container: {
     width: screenWidth,
     height: '100%',
-    flex:1
+    flex: 1,
   },
   tabPane: {
     height: 45,
@@ -189,9 +192,9 @@ const styles = StyleSheet.create({
     borderBottomLeftRadius: 15,
     borderBottomRightRadius: 15,
   },
-  floatingbarContainer:{
-    width:'100%',
-    flexDirection:'row',
-    justifyContent:'space-between'
-  }
+  floatingbarContainer: {
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
 });

@@ -22,7 +22,7 @@ const FloatingButtonBar = props => {
           display: 'flex',
           flexDirection: 'row',
           height: '100%',
-          width: '95%',
+          // width: '95%',
           justifyContent: 'space-between',
         }}
         renderLeftActions={() => (

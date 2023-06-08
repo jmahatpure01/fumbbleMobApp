@@ -15,7 +15,7 @@ const {screenWidth} = Dimensions.get('window');
 const UserProfile = () => {
   return (
     <View style={styles.profileScreen}>
-      <ScrollView style={{marginTop: 10}}>
+      <ScrollView style={{marginTop: 10}} showsVerticalScrollIndicator={false}>
         <View style={styles.profile}>
           <View style={styles.profileImgContainer}>
             <ImageBackground
