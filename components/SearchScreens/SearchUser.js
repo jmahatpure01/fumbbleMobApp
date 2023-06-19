@@ -1,4 +1,11 @@
-import {Dimensions, StyleSheet, Text, View, Image} from 'react-native';
+import {
+  Dimensions,
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  Pressable,
+} from 'react-native';
 import React, {useState, useEffect} from 'react';
 import SearchBar from '../SearchBar';
 import {FlatList} from 'react-native-gesture-handler';
@@ -18,9 +25,19 @@ import SpeechToText from '../SpeechToText';
 import Voice from '@react-native-voice/voice';
 const screenWidth = Dimensions.get('screen').width;
 
-const SearchList = ({data}) => {
+const SearchList = ({data, token}) => {
+  const navigation = useNavigation();
   return (
-    <View style={styles.listContainer}>
+    <Pressable
+      style={styles.listContainer}
+      onPress={() =>
+        navigation.navigate('UserInfo', {
+          name: data?.name,
+          userName: data?.username,
+          picUrl: data?.pic_url,
+          token: token,
+        })
+      }>
       {data?.pic_url ? (
         <Image
           source={{uri: `https://fumbble.com/static/${data?.pic_url}`}}
@@ -33,7 +50,7 @@ const SearchList = ({data}) => {
         />
       )}
       <Text style={styles.searchItem}>{data?.name}</Text>
-    </View>
+    </Pressable>
   );
 };
 const SearchUser = () => {
@@ -82,7 +99,7 @@ const SearchUser = () => {
       <View style={{marginTop: 28}}>
         <FlatList
           data={searchData}
-          renderItem={({item}) => <SearchList data={item} />}
+          renderItem={({item}) => <SearchList data={item} token={token} />}
           showsVerticalScrollIndicator={false}
         />
       </View>

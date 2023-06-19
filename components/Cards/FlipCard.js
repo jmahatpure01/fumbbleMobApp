@@ -5,6 +5,7 @@ import {
   Text,
   TouchableOpacity,
   View,
+  Pressable,
 } from 'react-native';
 import React, {useEffect, useState} from 'react';
 import Animated, {
@@ -19,11 +20,17 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Plus from '../Svgs/Plus';
 
 const FrontFace = ({data, rotate}) => {
+  const [backcardVisible, setBackcardVisible] = useState(false);
+  const handleFrontCard = () => {
+    rotate.value = rotate.value ? 0 : 1;
+    setBackcardVisible(true);
+    console.log('front card pressed', backcardVisible);
+  };
   return (
     <TouchableOpacity
-      style={styles.frontCard}
+      style={[styles.frontCard, backcardVisible && {zIndex: -1}]}
       // onPress={() => (rotate.value = rotate.value ? 0 : 1)}
-    >
+      onPress={() => handleFrontCard()}>
       <ImageBackground
         // source={data.imgSrc}
         source={{uri: `https://fumbble.com/static/${data.thumbnail}`}}
@@ -49,20 +56,31 @@ const FrontFace = ({data, rotate}) => {
   );
 };
 
-const BackFace = ({data, rotate, checkFunc, handleFlip}) => {
+const BackFace = ({
+  data,
+  rotate,
+  checkFunc,
+  activeCardId,
+  activeCardHandler,
+  isRoomSubscribed,
+}) => {
   const [isSubscribed, setIsSubscribe] = useState(false);
   const [token, setToken] = useState('');
-  const [backcardId, setBackcardId] = useState(null);
-
+  const backCardId = data?.slug;
   useEffect(() => {
     AsyncStorage.getItem('token').then(token => setToken(token));
     // setIsSubscribe(data?.is_auth_user_subscribed)
+    console.log('bcid', backCardId);
     console.log('fc data', data);
   }, []);
 
   useEffect(() => {
     console.log('status', data?.is_auth_user_subscribed);
-    setIsSubscribe(data?.is_auth_user_subscribed);
+    if (data.is_auth_user_subscribed === undefined) {
+      setIsSubscribe(isRoomSubscribed);
+    } else {
+      setIsSubscribe(data?.is_auth_user_subscribed);
+    }
   }, [data?.is_auth_user_subscribed]);
 
   const subscribeRoom = subStatus => {
@@ -87,40 +105,15 @@ const BackFace = ({data, rotate, checkFunc, handleFlip}) => {
     //   : console.log('subscribed', subStatus);
   };
 
-  // const unsubscribeRoom = () => {
-  //   fetch(CONFIG.SERVER_URL + 'room-waitlist', {
-  //     method: 'POST',
-  //     headers: {
-  //       Authorization: token,
-  //       'Content-Type': 'application/json',
-  //     },
-  //     body: JSON.stringify({
-  //       operation: 'unsubscribe',
-  //       conf_slug: data?.slug,
-  //       is_viewer_only: false,
-  //     }),
-  //   }).then(response => {
-  //     console.log('resp', response);
-  //     setSubscribe(false);
-  //   });
-  //   console.log('unsubs', data?.is_auth_user_subscribed);
-  // };
-
   const handleBackcard = id => {
-    // const isCardId
-    setBackcardId(prevValue => (prevValue ? null : data?.slug));
     // console.log('id', id);
-    // console.log('bci', backcardId);
+    activeCardHandler(id);
     rotate.value = rotate.value ? 0 : 1;
-    // if (backcardId === id) {
-    //   rotate.value = 1;
-    // } else {
-    //   rotate.value = 0;
-    // }
+    // console.log('back card pressed');
   };
   let getSchedule = new Date(data?.scheduled_at);
   return (
-    <TouchableOpacity
+    <Pressable
       style={[styles.backCard, {width: 124, height: 178}]}
       // onPress={() => (rotate.value = rotate.value ? 0 : 1)}
       onPress={() => handleBackcard(data.slug)}>
@@ -171,37 +164,44 @@ const BackFace = ({data, rotate, checkFunc, handleFlip}) => {
         // onPress={() => console.log('cp')}
         style={[
           styles.backBtn,
-          isSubscribed 
+          isSubscribed
             ? {backgroundColor: '#EEEEEE'}
             : {backgroundColor: '#5855D6'},
         ]}>
-        {isSubscribed   ? (
+        {isSubscribed ? (
           <Cross color="black" style={styles.backBtnImg} />
         ) : (
           <Plus color="white" style={{width: 15, height: 15}} />
         )}
       </TouchableOpacity>
-    </TouchableOpacity>
+    </Pressable>
   );
 };
-const FlipCard = ({data, checkFunc}) => {
-  const [backcardId, setBackcardId] = useState(null);
+const FlipCard = ({
+  data,
+  checkFunc,
+  carouselCardId,
+  carouselCardIdHandler,
+  isRoomSubscribed,
+}) => {
+  // const [backcardId, setBackcardId] = useState(null);
+  const [activeCardId, setActiveCardId] = useState('');
 
-  const handleFlip = (id, rotate) => {
-    // const isCardId
-    // setBackcardId(prevValue => (prevValue ? null : data?.slug));
-    setBackcardId(id);
-    console.log('id', id);
-    console.log('bci', backcardId);
-    if (backcardId === id) {
-      // rotate.value = rotate.value ? 0 : 1;
-      rotate.value = 1;
-      console.log('same');
-    } else {
-      rotate.value = 0;
-      console.log('!same');
-    }
-  };
+  // const handleFlip = (id, rotate) => {
+  //   // const isCardId
+  //   // setBackcardId(prevValue => (prevValue ? null : data?.slug));
+  //   setBackcardId(id);
+  //   console.log('id', id);
+  //   console.log('bci', backcardId);
+  //   if (backcardId === id) {
+  //     // rotate.value = rotate.value ? 0 : 1;
+  //     rotate.value = 1;
+  //     console.log('same');
+  //   } else {
+  //     rotate.value = 0;
+  //     console.log('!same');
+  //   }
+  // };
 
   const spin = useSharedValue(0);
   const frontAnimationStyle = useAnimatedStyle(() => {
@@ -209,7 +209,7 @@ const FlipCard = ({data, checkFunc}) => {
     return {
       transform: [
         {
-          rotateY: withTiming(`${spinVal}deg`, {duration: 500}),
+          rotateY: withTiming(`${spinVal}deg`, {duration: 300}),
         },
       ],
     };
@@ -220,18 +220,14 @@ const FlipCard = ({data, checkFunc}) => {
     return {
       transform: [
         {
-          rotateY: withTiming(`${spinVal}deg`, {duration: 500}),
+          rotateY: withTiming(`${spinVal}deg`, {duration: 300}),
         },
       ],
     };
   }, []);
   return (
     <View>
-      <Animated.View
-        style={[
-          {backfaceVisibility: 'hidden', position: 'absolute'},
-          frontAnimationStyle,
-        ]}>
+      <Animated.View style={[{position: 'absolute'}, frontAnimationStyle]}>
         <FrontFace data={data} rotate={spin} />
       </Animated.View>
       <Animated.View
@@ -240,7 +236,11 @@ const FlipCard = ({data, checkFunc}) => {
           data={data}
           rotate={spin}
           checkFunc={checkFunc}
-          handleFlip={() => handleFlip(data.slug, spin)}
+          isRoomSubscribed={isRoomSubscribed}
+          // handleFlip={() => handleFlip(data.slug, spin)}
+          // carouselCardIdHandler={carouselCardIdHandler}
+          activeCardId={activeCardId}
+          activeCardHandler={setActiveCardId}
         />
       </Animated.View>
       {/* <TouchableOpacity onPress={() => (spin.value = spin.value ? 0 : 1)}>
@@ -257,7 +257,7 @@ const styles = StyleSheet.create({
     width: 124,
     height: 178,
     // position: 'absolute',
-    zIndex: 10,
+    // zIndex: 10,
     // backfaceVisibility: 'hidden',
   },
   fCardImg: {
@@ -276,7 +276,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     // backfaceVisibility: 'hidden',
     borderRadius: 11,
-    zIndex: -1,
+    // zIndex: -1,
+    // display: 'none',
   },
   backInfo: {
     color: '#707070',

@@ -11,7 +11,7 @@ import FlippingCard from '../Cards/FlippingCard';
 import FlipCard from '../Cards/FlipCard';
 const {screenWidth, screenHeight} = Dimensions.get('screen');
 
-const RoomsList = ({tabCompData, loadNextPage}) => {
+const RoomsList = ({tabCompData, loadNextPage, isRoomSubscribed}) => {
   return (
     <View
       style={[
@@ -28,7 +28,7 @@ const RoomsList = ({tabCompData, loadNextPage}) => {
               {marginHorizontal: 20, marginTop: 20},
               // item.id === tabCompData.length && {marginBottom: 50},
             ]}>
-            <FlipCard data={item} />
+            <FlipCard data={item} isRoomSubscribed={isRoomSubscribed} />
           </View>
         )}
         showsVerticalScrollIndicator={false}

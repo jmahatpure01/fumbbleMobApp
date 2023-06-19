@@ -10,6 +10,8 @@ import React from 'react';
 import TextInputField from '../OnboardingScreens/components/TextInputField';
 import OnboardingScreenDropdown from '../OnboardingScreens/components/OnboardingScreenDropdown';
 import OnboardingScreenButton from '../OnboardingScreens/components/OnboardingScreenButton';
+import FloatingButtonBar from '../FloatingButtonBar';
+import RectangularButtons from '../BottomTab/components/RectangularButtons';
 const {screenWidth} = Dimensions.get('window');
 
 const UserProfile = () => {
@@ -54,12 +56,31 @@ const UserProfile = () => {
             inputType="numeric"
             customStyle="profilePage"
           />
-          <OnboardingScreenDropdown
-            dropdownTitle="Sex"
-            customStyle="profilePage"
-          />
+          <View
+            style={{width: '100%', alignItems: 'center', marginBottom: 110}}>
+            <OnboardingScreenDropdown
+              dropdownTitle="Sex"
+              customStyle="profilePage"
+            />
+          </View>
         </View>
       </ScrollView>
+      <FloatingButtonBar>
+        <View style={styles.floatingbarContainer}>
+          <RectangularButtons
+            btnTitle="Discard"
+            customStyles="medium"
+            btnBackground="activeWhite"
+            // pressHandler={() => navigation.navigate('UserProfile')}
+          />
+          <RectangularButtons
+            btnTitle="Save"
+            customStyles="medium"
+            btnBackground="active"
+            // pressHandler={() => navigation.navigate('Settings')}
+          />
+        </View>
+      </FloatingButtonBar>
     </View>
   );
 };
@@ -102,5 +123,12 @@ const styles = StyleSheet.create({
   profileDetails: {
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  floatingbarContainer: {
+    // borderWidth:1,
+    // borderColor:'red',
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   },
 });

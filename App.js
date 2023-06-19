@@ -23,6 +23,7 @@ import SearchRoom from './components/SearchScreens/SearchRoom';
 import SearchUser from './components/SearchScreens/SearchUser';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 import Settings from './screens/Settings';
+import UserInfo from './components/SearchScreens/UserInfo';
 
 function SettingsScreen() {
   const [username, setUsername] = React.useState('');
@@ -64,6 +65,10 @@ function Home() {
       <Tab.Screen name="P2PRooms" component={P2PRoom} />
       <Tab.Screen name="Rooms" component={RoomList} />
       <Tab.Screen name="Profile" component={RoomInfo} />
+      <Tab.Screen name="SearchRoom" component={SearchRoom} />
+      <Tab.Screen name="SearchUser" component={SearchUser} />
+      <Tab.Screen name="UserProfile" component={UserProfile} />
+      <Tab.Screen name="Settings" component={Settings} />
     </Tab.Navigator>
   );
 }
@@ -122,6 +127,7 @@ export default function App() {
                 <Stack.Screen name="SearchUser" component={SearchUser} />
                 {/* <Stack.Screen name="Trending" component={Trending} /> */}
                 <Stack.Screen name="UserProfile" component={UserProfile} />
+                <Stack.Screen name="UserInfo" component={UserInfo} />
                 {/* <Stack.Screen name="Room_Invites" component={RoomInvitees} /> */}
                 <Stack.Screen name="Onboarding" component={OnboardingScreens} />
                 <Stack.Screen name="Room" component={Room} />

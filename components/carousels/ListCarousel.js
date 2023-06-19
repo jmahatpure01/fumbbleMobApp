@@ -1,5 +1,5 @@
 import {StyleSheet, Text, View} from 'react-native';
-import React from 'react';
+import React, {useState, useEffect} from 'react';
 import {FlatList} from 'react-native-gesture-handler';
 import FlippingCard from '../Cards/FlippingCard';
 import FlipCard from '../Cards/FlipCard';
@@ -60,11 +60,20 @@ const ListCarousel = ({data, checkFunc}) => {
 
   // const [backcardState, setBackcardState] = useState(false);
   // const [backcardValue, setBackcardValue] = useState('');
+  // const [carouselCardId, setCarouselCardId] = useState('');
+
   return (
     <FlatList
       data={data}
       // renderItem={({item}) => <FlippingCard data={item} />}
-      renderItem={({item}) => <FlipCard data={item} checkFunc={checkFunc} />}
+      renderItem={({item}) => (
+        <FlipCard
+          data={item}
+          checkFunc={checkFunc}
+          // carouselCardId={carouselCardId}
+          // carouselCardIdHandler={setCarouselCardId}
+        />
+      )}
       keyExtractor={item => item?.slug}
       horizontal
       showsHorizontalScrollIndicator={false}

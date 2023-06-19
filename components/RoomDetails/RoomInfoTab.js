@@ -90,7 +90,11 @@ const RoomInfoTab = ({data, loadNextPage}) => {
       id: 1,
       tabTitle: 'Rooms',
       component: (
-        <RoomsList tabCompData={data.rooms} loadNextPage={loadNextPage} />
+        <RoomsList
+          tabCompData={data.rooms}
+          loadNextPage={loadNextPage}
+          isRoomSubscribed={true}
+        />
       ),
     },
     {
