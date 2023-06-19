@@ -66,6 +66,7 @@ const BackFace = ({
 }) => {
   const [isSubscribed, setIsSubscribe] = useState(false);
   const [token, setToken] = useState('');
+  const [showBtn, setshowBtn] = useState(false);
   const backCardId = data?.slug;
   useEffect(() => {
     AsyncStorage.getItem('token').then(token => setToken(token));
@@ -108,6 +109,7 @@ const BackFace = ({
   const handleBackcard = id => {
     // console.log('id', id);
     activeCardHandler(id);
+    setshowBtn(!showBtn);
     rotate.value = rotate.value ? 0 : 1;
     // console.log('back card pressed');
   };
@@ -155,25 +157,27 @@ const BackFace = ({
           people are waiting
         </Text>
       </View>
-      <TouchableOpacity
-        onPress={() =>
-          isSubscribed
-            ? subscribeRoom('unsubscribe')
-            : subscribeRoom('subscribe')
-        }
-        // onPress={() => console.log('cp')}
-        style={[
-          styles.backBtn,
-          isSubscribed
-            ? {backgroundColor: '#EEEEEE'}
-            : {backgroundColor: '#5855D6'},
-        ]}>
-        {isSubscribed ? (
-          <Cross color="black" style={styles.backBtnImg} />
-        ) : (
-          <Plus color="white" style={{width: 15, height: 15}} />
-        )}
-      </TouchableOpacity>
+      {showBtn && (
+        <TouchableOpacity
+          onPress={() =>
+            isSubscribed
+              ? subscribeRoom('unsubscribe')
+              : subscribeRoom('subscribe')
+          }
+          // onPress={() => console.log('cp')}
+          style={[
+            styles.backBtn,
+            isSubscribed
+              ? {backgroundColor: '#EEEEEE'}
+              : {backgroundColor: '#5855D6'},
+          ]}>
+          {isSubscribed ? (
+            <Cross color="black" style={styles.backBtnImg} />
+          ) : (
+            <Plus color="white" style={{width: 15, height: 15}} />
+          )}
+        </TouchableOpacity>
+      )}
     </Pressable>
   );
 };
