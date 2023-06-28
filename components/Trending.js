@@ -14,37 +14,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import NewCarousel from './carousels/NewCarousel';
 
 const Trending = ({carouselData, checkFunc, checkChange, role}) => {
-  // const [carouselData, setCarouselData] = useState([]);
-  // const [checkChange, setCheckChange] = useState(false);
-
-  useEffect(() => {
-    // console.log('cc', checkChange);
-    // checkFunc;
-    console.log('cdata', carouselData);
-  }, [checkChange]);
-
-  // useEffect(() => {
-  //   async function fetchData() {
-  //     const token = await AsyncStorage.getItem('token');
-  //     const response = await fetch(CONFIG.SERVER_URL + 'room-list', {
-  //       method: 'GET',
-  //       headers: {
-  //         Authorization: token,
-  //       },
-  //     });
-  //     console.log(response);
-  //     if (response.ok) {
-  //       const json = await response.json();
-  //       setCarouselData(json);
-  //       console.log(json);
-  //     } else {
-  //       console.log(response);
-  //     }
-  //   }
-  //   fetchData();
-  //   console.log(carouselData);
-  // }, [checkChange]);
-
   return (
     <ScrollView showsVerticalScrollIndicator={false}>
       <View style={styles.trending}>

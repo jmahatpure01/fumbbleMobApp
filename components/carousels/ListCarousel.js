@@ -3,6 +3,7 @@ import React, {useState, useEffect} from 'react';
 import {FlatList} from 'react-native-gesture-handler';
 import FlippingCard from '../Cards/FlippingCard';
 import FlipCard from '../Cards/FlipCard';
+import NewFlipCard from '../Cards/NewFlipCard';
 
 const ListCarousel = ({data, checkFunc}) => {
   const listCarouselData = [
@@ -58,20 +59,29 @@ const ListCarousel = ({data, checkFunc}) => {
     },
   ];
 
-  // const [backcardState, setBackcardState] = useState(false);
-  // const [backcardValue, setBackcardValue] = useState('');
-  // const [carouselCardId, setCarouselCardId] = useState('');
+  const [activeCard, setActiveCard] = useState(null);
+  const handleCardPress = id => {
+    setActiveCard(id);
+  };
 
+  useEffect(() => {
+    console.log('acid', activeCard);
+  }, [activeCard]);
   return (
     <FlatList
       data={data}
       // renderItem={({item}) => <FlippingCard data={item} />}
       renderItem={({item}) => (
-        <FlipCard
+        // <FlipCard
+        //   data={item}
+        //   checkFunc={checkFunc}
+        //   // carouselCardId={carouselCardId}
+        //   // carouselCardIdHandler={setCarouselCardId}
+        // />
+        <NewFlipCard
           data={item}
           checkFunc={checkFunc}
-          // carouselCardId={carouselCardId}
-          // carouselCardIdHandler={setCarouselCardId}
+          cardIdHandler={handleCardPress}
         />
       )}
       keyExtractor={item => item?.slug}

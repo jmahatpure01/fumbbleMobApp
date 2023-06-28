@@ -47,7 +47,6 @@ const FloatingTabBar = ({state, descriptors, navigation}) => {
               Icon = Profile;
               break;
             default:
-              return null;
               break;
           }
           const isFocused = state.index === index;

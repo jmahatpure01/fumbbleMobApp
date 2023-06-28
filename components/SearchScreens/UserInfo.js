@@ -11,20 +11,11 @@ import CONFIG from '../../config';
 import {FlatList} from 'react-native-gesture-handler';
 import FlipCard from '../Cards/FlipCard';
 import FloatingButtonBar from '../FloatingButtonBar';
-import {useNavigation} from '@react-navigation/native';
 const {screenHeight, screenWidth} = Dimensions.get('screen');
 
 const UserInfo = ({route}) => {
   const [data, setData] = useState([]);
   const {name, userName, picUrl, token} = route?.params;
-  const navigation = useNavigation();
-
-  useEffect(() => {
-    navigation.setOptions({
-      tabBarVisible: true,
-      tabBarIcon: () => null,
-    });
-  }, [navigation]);
 
   useEffect(() => {
     const fetchUserInfo = async () => {

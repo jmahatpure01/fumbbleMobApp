@@ -90,7 +90,8 @@ const TextInputField = ({
           </Text>
         )}
         <TextInput
-          value={value}
+          // value={value}
+          defaultValue={value}
           // onChangeText={val => setValue(val)}
           onChangeText={handleInputChange}
           style={[
@@ -117,13 +118,13 @@ const styles = StyleSheet.create({
     width: '100%',
     color: '#EEEEEE',
     fontSize: 27,
-    fontFamily: 'Urbanist-Regular',
+    fontFamily: 'Urbanist-Medium',
     textAlign: 'center',
     marginBottom: 20,
   },
   inputField: {
     color: '#FFFFFF',
-    fontSize: 16,
+    fontSize: 14,
     // fontSize: 12,
     fontFamily: 'Urbanist-Medium',
     fontWeight: '500',

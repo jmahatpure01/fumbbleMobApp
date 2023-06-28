@@ -48,7 +48,6 @@ function SettingsScreen() {
 }
 function Home() {
   const tabBarVisibility = React.useContext(StateContext);
-
   return (
     <Tab.Navigator
       // eslint-disable-next-line react/no-unstable-nested-components
@@ -65,10 +64,6 @@ function Home() {
       <Tab.Screen name="P2PRooms" component={P2PRoom} />
       <Tab.Screen name="Rooms" component={RoomList} />
       <Tab.Screen name="Profile" component={RoomInfo} />
-      <Tab.Screen name="SearchRoom" component={SearchRoom} />
-      <Tab.Screen name="SearchUser" component={SearchUser} />
-      <Tab.Screen name="UserProfile" component={UserProfile} />
-      <Tab.Screen name="Settings" component={Settings} />
     </Tab.Navigator>
   );
 }
