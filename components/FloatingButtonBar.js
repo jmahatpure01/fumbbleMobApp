@@ -1,12 +1,17 @@
 import React from 'react';
 import {View, StyleSheet, Text, Dimensions} from 'react-native';
 import Swipeable from 'react-native-gesture-handler/Swipeable';
-import {DispatchContext, StateContext} from '../context';
+import {
+  DispatchContext,
+  StateContext,
+  FloatingButtonBarProps,
+} from '../context';
 import Animated, {FadeInRight, FadeOutRight} from 'react-native-reanimated';
 
 const FloatingButtonBar = props => {
   const dispatch = React.useContext(DispatchContext);
   const state = React.useContext(StateContext);
+  const propsContext = React.useContext(FloatingButtonBarProps);
   const {width} = Dimensions.get('window');
   const swipeLeft = () => {
     dispatch({type: 'change'});
@@ -29,7 +34,7 @@ const FloatingButtonBar = props => {
           <View style={{backgroundColor: 'transparent', width: 100}}></View>
         )}
         onSwipeableWillOpen={dir => (dir === 'left' ? swipeLeft() : null)}>
-        {props.children}
+        {props.children || propsContext.children}
       </Swipeable>
     </Animated.View>
   ) : (

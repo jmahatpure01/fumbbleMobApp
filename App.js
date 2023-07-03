@@ -18,12 +18,18 @@ import MyRoom from './components/RoomDetails/MyRoom';
 import RoomInfo from './screens/Profile';
 import BottomTab from './components/BottomTab';
 import Trending from './components/Trending';
-import {StateContext, DispatchContext} from './context';
+import {
+  StateContext,
+  DispatchContext,
+  FloatingButtonBarProps,
+  UpdateFloatingButtonBarProps,
+} from './context';
 import SearchRoom from './components/SearchScreens/SearchRoom';
 import SearchUser from './components/SearchScreens/SearchUser';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 import Settings from './screens/Settings';
 import UserInfo from './components/SearchScreens/UserInfo';
+import FloatingButtonBar from './components/FloatingButtonBar';
 
 function SettingsScreen() {
   const [username, setUsername] = React.useState('');
@@ -52,7 +58,11 @@ function Home() {
     <Tab.Navigator
       // eslint-disable-next-line react/no-unstable-nested-components
       tabBar={props =>
-        tabBarVisibility ? <FloatingTabBar {...props} /> : <></>
+        tabBarVisibility ? (
+          <FloatingTabBar {...props} />
+        ) : (
+          <FloatingButtonBar {...props} />
+        )
       }
       screenOptions={{
         headerShown: false,
@@ -104,32 +114,50 @@ export default function App() {
     visibilityReducer,
     initialValue,
   );
+
+  const [floatingButtonBarProps, updateFloatingButtonBarProps] =
+    React.useReducer((props, action) => {
+      if (action.type === 'change') {
+        return {...props, ...action.payload};
+      } else {
+        throw Error('Unknown action: ' + action.type);
+      }
+    }, {});
+
   return (
     <ErrorBoundary onError={errorHandler}>
       <GestureHandlerRootView style={{flex: 1}}>
-        <StateContext.Provider value={tabBarVisibility}>
-          <DispatchContext.Provider value={dispatch}>
-            <NavigationContainer theme={myTheme}>
-              <Stack.Navigator
-                screenOptions={{headerShown: false}}
-                options={{gestureEnabled: true}}>
-                <Stack.Screen name="Login" component={Login} />
-                <Stack.Screen name="Home" component={Home} />
-                <Stack.Screen name="Settings" component={Settings} />
-                <Stack.Screen name="Profile" component={RoomInfo} />
-                <Stack.Screen name="MyRoom" component={MyRoom} />
-                <Stack.Screen name="SearchRoom" component={SearchRoom} />
-                <Stack.Screen name="SearchUser" component={SearchUser} />
-                {/* <Stack.Screen name="Trending" component={Trending} /> */}
-                <Stack.Screen name="UserProfile" component={UserProfile} />
-                <Stack.Screen name="UserInfo" component={UserInfo} />
-                {/* <Stack.Screen name="Room_Invites" component={RoomInvitees} /> */}
-                <Stack.Screen name="Onboarding" component={OnboardingScreens} />
-                <Stack.Screen name="Room" component={Room} />
-              </Stack.Navigator>
-            </NavigationContainer>
-          </DispatchContext.Provider>
-        </StateContext.Provider>
+        <FloatingButtonBarProps.Provider value={floatingButtonBarProps}>
+          <UpdateFloatingButtonBarProps.Provider
+            value={updateFloatingButtonBarProps}>
+            <StateContext.Provider value={tabBarVisibility}>
+              <DispatchContext.Provider value={dispatch}>
+                <NavigationContainer theme={myTheme}>
+                  <Stack.Navigator
+                    screenOptions={{headerShown: false}}
+                    options={{gestureEnabled: true}}>
+                    <Stack.Screen name="Login" component={Login} />
+                    <Stack.Screen name="Home" component={Home} />
+                    <Stack.Screen name="Settings" component={Settings} />
+                    <Stack.Screen name="Profile" component={RoomInfo} />
+                    <Stack.Screen name="MyRoom" component={MyRoom} />
+                    <Stack.Screen name="SearchRoom" component={SearchRoom} />
+                    <Stack.Screen name="SearchUser" component={SearchUser} />
+                    {/* <Stack.Screen name="Trending" component={Trending} /> */}
+                    <Stack.Screen name="UserProfile" component={UserProfile} />
+                    <Stack.Screen name="UserInfo" component={UserInfo} />
+                    {/* <Stack.Screen name="Room_Invites" component={RoomInvitees} /> */}
+                    <Stack.Screen
+                      name="Onboarding"
+                      component={OnboardingScreens}
+                    />
+                    <Stack.Screen name="Room" component={Room} />
+                  </Stack.Navigator>
+                </NavigationContainer>
+              </DispatchContext.Provider>
+            </StateContext.Provider>
+          </UpdateFloatingButtonBarProps.Provider>
+        </FloatingButtonBarProps.Provider>
       </GestureHandlerRootView>
     </ErrorBoundary>
   );
