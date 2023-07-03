@@ -1,9 +1,9 @@
 import React from 'react';
-import {StyleSheet, Text, TouchableOpacity} from 'react-native';
+import {Pressable, StyleSheet, Text, TouchableOpacity} from 'react-native';
 
 const Button = props => {
   return (
-    <TouchableOpacity
+    <Pressable
       style={[
         styles.btnContainer,
         props.style,
@@ -25,7 +25,7 @@ const Button = props => {
       ) : (
         <></>
       )}
-    </TouchableOpacity>
+    </Pressable>
   );
 };
 

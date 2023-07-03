@@ -15,12 +15,18 @@ import ArrowLeft from '../Svgs/ArrowLeft';
 import Cross from '../Svgs/Cross';
 import {debounce} from 'lodash';
 import SpeechToText from '../SpeechToText';
+import NewFlipCard from '../Cards/NewFlipCard';
 const screenWidth = Dimensions.get('screen').width;
 
-const SearchList = ({data}) => {
+const SearchList = ({data, activeCard, cardIdHandler}) => {
   return (
     <View style={{marginBottom: 22, marginHorizontal: 22}}>
-      <FlipCard data={data} />
+      {/* <FlipCard data={data} /> */}
+      <NewFlipCard
+        data={data}
+        activeCard={activeCard}
+        cardIdHandler={cardIdHandler}
+      />
       {/* <Text style={{color: '#FFFFFF', fontSize: 20}}>{data.topic}</Text> */}
     </View>
   );
@@ -31,7 +37,10 @@ const SearchRoom = () => {
   const [searchData, setSearchData] = useState([]);
   const [token, setToken] = useState('');
   const [voiceSearch, setVoiceSearch] = useState('');
-
+  const [activeCard, setActiveCard] = useState(null);
+  const handleCardPress = id => {
+    setActiveCard(id);
+  };
   useEffect(() => {
     AsyncStorage.getItem('token').then(token => setToken(token));
   }, []);
@@ -78,7 +87,13 @@ const SearchRoom = () => {
           data={searchData}
           keyExtractor={item => item.id}
           numColumns={2}
-          renderItem={({item}) => <SearchList data={item} />}
+          renderItem={({item}) => (
+            <SearchList
+              data={item}
+              activeCard={activeCard}
+              cardIdHandler={handleCardPress}
+            />
+          )}
           showsVerticalScrollIndicator={false}
           bounces={false}
         />

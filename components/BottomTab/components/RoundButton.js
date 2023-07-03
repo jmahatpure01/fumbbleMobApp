@@ -1,4 +1,11 @@
-import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import React from 'react';
 import Mic from '../../Svgs/Mic';
 
@@ -19,7 +26,7 @@ const RoundButton = ({children, btnBackground, handlePress}) => {
   }
 
   return (
-    <TouchableOpacity
+    <Pressable
       onPress={handlePress}
       style={[
         styles.default,
@@ -28,7 +35,7 @@ const RoundButton = ({children, btnBackground, handlePress}) => {
       {/* <Image source={require('../../../assets/mic.png')} style={styles.icon} /> */}
       {/* <Image source={iconSrc} style={styles.icon} /> */}
       {children}
-    </TouchableOpacity>
+    </Pressable>
   );
 };
 

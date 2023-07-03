@@ -9,9 +9,14 @@ import {
 import React, {useState} from 'react';
 import FlippingCard from '../Cards/FlippingCard';
 import FlipCard from '../Cards/FlipCard';
+import NewFlipCard from '../Cards/NewFlipCard';
 const {screenWidth, screenHeight} = Dimensions.get('screen');
 
 const RoomsList = ({tabCompData, loadNextPage, isRoomSubscribed}) => {
+  const [activeCard, setActiveCard] = useState(null);
+  const handleCardPress = id => {
+    setActiveCard(id);
+  };
   return (
     <View
       style={[
@@ -28,7 +33,13 @@ const RoomsList = ({tabCompData, loadNextPage, isRoomSubscribed}) => {
               {marginHorizontal: 20, marginTop: 20},
               // item.id === tabCompData.length && {marginBottom: 50},
             ]}>
-            <FlipCard data={item} isRoomSubscribed={isRoomSubscribed} />
+            {/* <FlipCard data={item} isRoomSubscribed={isRoomSubscribed} /> */}
+            <NewFlipCard
+              data={item}
+              isRoomSubscribed={isRoomSubscribed}
+              activeCard={activeCard}
+              cardIdHandler={handleCardPress}
+            />
           </View>
         )}
         showsVerticalScrollIndicator={false}

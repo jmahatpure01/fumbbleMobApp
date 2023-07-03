@@ -64,9 +64,6 @@ const ListCarousel = ({data, checkFunc}) => {
     setActiveCard(id);
   };
 
-  useEffect(() => {
-    console.log('acid', activeCard);
-  }, [activeCard]);
   return (
     <FlatList
       data={data}
@@ -81,7 +78,9 @@ const ListCarousel = ({data, checkFunc}) => {
         <NewFlipCard
           data={item}
           checkFunc={checkFunc}
+          activeCard={activeCard}
           cardIdHandler={handleCardPress}
+          extraData={activeCard}
         />
       )}
       keyExtractor={item => item?.slug}

@@ -17,22 +17,27 @@ import CONFIG from '../../config';
 const NewFlipCard = ({
   data,
   checkFunc,
-  carouselCardId,
-  carouselCardIdHandler,
   isRoomSubscribed,
   cardIdHandler,
+  activeCard,
 }) => {
   const [isFlipped, setIsFlipped] = useState(false);
   const flipAnimation = useRef(new Animated.Value(0)).current;
   const [isSubscribed, setIsSubscribe] = useState(false);
   const [token, setToken] = useState('');
-  const backCardId = data?.slug;
   useEffect(() => {
     AsyncStorage.getItem('token').then(token => setToken(token));
     // setIsSubscribe(data?.is_auth_user_subscribed)
-    console.log('bcid', backCardId);
     console.log('fc data', data);
   }, []);
+
+  useEffect(() => {
+    if (data?.slug === activeCard) {
+      setIsFlipped(true);
+    } else {
+      setIsFlipped(false);
+    }
+  }, [activeCard]);
 
   useEffect(() => {
     console.log('status', data?.is_auth_user_subscribed);
