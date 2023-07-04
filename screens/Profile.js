@@ -7,6 +7,8 @@ import FloatingButtonBar from '../components/FloatingButtonBar';
 import RectangularButtons from '../components/BottomTab/components/RectangularButtons';
 import FloatingTabBar from '../components/FloatingTabBar';
 import {useNavigation} from '@react-navigation/native';
+import {useFocusEffect} from '@react-navigation/native';
+import {UpdateFloatingButtonBarProps} from '../context';
 
 const {screenWidth, screenHeight} = Dimensions.get('screen');
 
@@ -17,45 +19,68 @@ const RoomInfo = () => {
   const [authToken, setAuthToken] = useState('');
   const [checkValue, setCheckValue] = useState(0);
   const [currentPage, setCurrentPage] = useState(0);
-
-  useEffect(() => {
-    const fetchUserData = async () => {
-      const token = await AsyncStorage.getItem('token');
-      setAuthToken(token);
-      console.log('auth1', authToken);
-      const userName = await AsyncStorage.getItem('username');
-      setUsername(userName);
-      // console.log('username', username);
-      if (authToken && username) {
-        const response = await fetch(
-          CONFIG.SERVER_URL + `getUser/${username}`,
-          {
-            method: 'GET',
-            headers: {
-              Authorization: token,
-            },
-          },
-        );
-        console.log('resp', response);
-        if (response.ok) {
-          const json = await response.json();
-          console.log('room data', json);
-          setData(json.user);
-        } else {
-          console.log(response);
-        }
+  const updateFloatingButtonBarProps = React.useContext(
+    UpdateFloatingButtonBarProps,
+  );
+  const fetchUserData = async () => {
+    const token = await AsyncStorage.getItem('token');
+    // setAuthToken(token);
+    const userName = await AsyncStorage.getItem('username');
+    console.log('username', userName);
+    if (token && userName) {
+      const response = await fetch(CONFIG.SERVER_URL + `getUser/${userName}`, {
+        method: 'GET',
+        headers: {
+          Authorization: token,
+        },
+      });
+      console.log('resp', response);
+      if (response.ok) {
+        const json = await response.json();
+        console.log('room data', json);
+        setData(json.user);
       } else {
-        // navigation.goBack();
-        if (checkValue > 3) return;
-        setCheckValue(checkValue + 1);
-        // console.log();
-        // console.log('cv', checkValue);
+        console.log(response);
       }
-    };
-
+    } else {
+      // navigation.goBack();
+      // if (checkValue > 3) return;
+      // setCheckValue(checkValue + 1);
+      // console.log();
+      // console.log('cv', checkValue);
+    }
+    setUsername(userName);
+  };
+  useEffect(() => {
     fetchUserData();
-    console.log('data', data);
-  }, [checkValue]);
+  }, []);
+
+  useFocusEffect(
+    React.useCallback(() => {
+      updateFloatingButtonBarProps({
+        type: 'change',
+        payload: {
+          children: (
+            <View style={styles.floatingbarContainer}>
+              <RectangularButtons
+                btnTitle="Edit Profile"
+                customStyles="regular"
+                btnBackground="activeWhite"
+                pressHandler={() => navigation.navigate('UserProfile')}
+              />
+              <RectangularButtons
+                btnTitle="More"
+                customStyles="regular"
+                btnBackground="active"
+                pressHandler={() => navigation.navigate('Settings')}
+              />
+            </View>
+          ),
+        },
+      });
+      fetchUserData();
+    }, [navigation, updateFloatingButtonBarProps]),
+  );
 
   // useEffect(() => {
   //   const fetchLoadMoreData = async () => {
@@ -109,22 +134,6 @@ const RoomInfo = () => {
           loadNextPage={currentPage => setCurrentPage(currentPage + 10)}
         />
       </View>
-      <FloatingButtonBar>
-        <View style={styles.floatingbarContainer}>
-          <RectangularButtons
-            btnTitle="Edit Profile"
-            customStyles="regular"
-            btnBackground="activeWhite"
-            pressHandler={() => navigation.navigate('UserProfile')}
-          />
-          <RectangularButtons
-            btnTitle="More"
-            customStyles="regular"
-            btnBackground="active"
-            pressHandler={() => navigation.navigate('Settings')}
-          />
-        </View>
-      </FloatingButtonBar>
     </View>
   );
 };

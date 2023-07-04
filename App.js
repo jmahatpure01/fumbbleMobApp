@@ -15,7 +15,7 @@ import OnboardingScreens from './components/OnboardingScreens';
 import UserProfile from './components/ProfileSection/UserProfile';
 import RoomInvitees from './components/RoomDetails/RoomInvitees';
 import MyRoom from './components/RoomDetails/MyRoom';
-import RoomInfo from './screens/Profile';
+import Profile from './screens/Profile';
 import BottomTab from './components/BottomTab';
 import Trending from './components/Trending';
 import {
@@ -31,27 +31,6 @@ import Settings from './screens/Settings';
 import UserInfo from './components/SearchScreens/UserInfo';
 import FloatingButtonBar from './components/FloatingButtonBar';
 
-function SettingsScreen() {
-  const [username, setUsername] = React.useState('');
-  React.useEffect(() => {
-    AsyncStorage.getItem('username').then(value => {
-      setUsername(value);
-    });
-  }, []);
-  return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        height: '100%',
-      }}>
-      <Text style={{color: 'white'}}>Settings!</Text>
-      <BottomTab />
-      <Text style={{color: 'white'}}>{username}</Text>
-    </View>
-  );
-}
 function Home() {
   const tabBarVisibility = React.useContext(StateContext);
   return (
@@ -73,7 +52,7 @@ function Home() {
       detachInactiveScreens={true}>
       <Tab.Screen name="P2PRooms" component={P2PRoom} />
       <Tab.Screen name="Rooms" component={RoomList} />
-      <Tab.Screen name="Profile" component={RoomInfo} />
+      <Tab.Screen name="Profile" component={Profile} />
     </Tab.Navigator>
   );
 }
@@ -139,7 +118,7 @@ export default function App() {
                     <Stack.Screen name="Login" component={Login} />
                     <Stack.Screen name="Home" component={Home} />
                     <Stack.Screen name="Settings" component={Settings} />
-                    <Stack.Screen name="Profile" component={RoomInfo} />
+                    <Stack.Screen name="Profile" component={Profile} />
                     <Stack.Screen name="MyRoom" component={MyRoom} />
                     <Stack.Screen name="SearchRoom" component={SearchRoom} />
                     <Stack.Screen name="SearchUser" component={SearchUser} />

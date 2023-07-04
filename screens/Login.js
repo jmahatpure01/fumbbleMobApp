@@ -13,12 +13,8 @@ export default class Login extends Component {
 
   async componentDidMount() {
     const token = await AsyncStorage.getItem('token');
-    if (token) {
-      const response = await fetch(CONFIG.SERVER_URL + 'getUser/' + token);
-      if (response.ok) {
-        const json = await response.json();
-        AsyncStorage.setItem('username', json.user?.email?.split('@')[0]);
-      }
+    const username = await AsyncStorage.getItem('username');
+    if (token && username) {
       this.props.navigation.replace('Home');
     }
   }

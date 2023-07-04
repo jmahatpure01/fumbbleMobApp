@@ -27,13 +27,7 @@ const FloatingTabBar = ({state, descriptors, navigation}) => {
           dir === 'right' ? dispatch({type: 'change'}) : null
         }>
         {state.routes.map((route, index) => {
-          const {options} = descriptors[route.key];
-          const label =
-            options.tabBarLabel !== undefined
-              ? options.tabBarLabel
-              : options.title !== undefined
-              ? options.title
-              : route.name;
+          const label = route.name;
 
           let Icon = Logo;
           switch (route.name) {
@@ -54,13 +48,15 @@ const FloatingTabBar = ({state, descriptors, navigation}) => {
           const getIcon = () => <Icon color={isFocused ? 'white' : 'black'} />;
 
           const onPress = () => {
-            const event = navigation.emit({
-              type: 'tabPress',
-              target: route.key,
-              canPreventDefault: true,
-            });
+            const event =
+              navigation.emit &&
+              navigation.emit({
+                type: 'tabPress',
+                target: route.key,
+                canPreventDefault: true,
+              });
 
-            if (!isFocused && !event.defaultPrevented) {
+            if (!isFocused && !event?.defaultPrevented) {
               // The `merge: true` option makes sure that the params inside the tab screen are preserved
               navigation.navigate({name: route.name, merge: true});
             }
@@ -68,10 +64,11 @@ const FloatingTabBar = ({state, descriptors, navigation}) => {
           };
 
           const onLongPress = () => {
-            navigation.emit({
-              type: 'tabLongPress',
-              target: route.key,
-            });
+            navigation.emit &&
+              navigation.emit({
+                type: 'tabLongPress',
+                target: route.key,
+              });
           };
 
           return (
@@ -79,8 +76,6 @@ const FloatingTabBar = ({state, descriptors, navigation}) => {
               key={label}
               accessibilityRole="button"
               accessibilityState={isFocused ? {selected: true} : {}}
-              accessibilityLabel={options.tabBarAccessibilityLabel}
-              testID={options.tabBarTestID}
               onPress={onPress}
               onLongPress={onLongPress}
               style={[styles.tabBtn, isFocused ? styles.activeBtn : null]}>

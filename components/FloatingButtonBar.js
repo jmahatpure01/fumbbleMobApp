@@ -7,11 +7,14 @@ import {
   FloatingButtonBarProps,
 } from '../context';
 import Animated, {FadeInRight, FadeOutRight} from 'react-native-reanimated';
+import FloatingTabBar from './FloatingTabBar';
+import {useNavigation} from '@react-navigation/native';
 
 const FloatingButtonBar = props => {
   const dispatch = React.useContext(DispatchContext);
   const state = React.useContext(StateContext);
   const propsContext = React.useContext(FloatingButtonBarProps);
+  const navigation = useNavigation();
   const {width} = Dimensions.get('window');
   const swipeLeft = () => {
     dispatch({type: 'change'});
@@ -38,7 +41,16 @@ const FloatingButtonBar = props => {
       </Swipeable>
     </Animated.View>
   ) : (
-    <></>
+    <FloatingTabBar
+      navigation={{
+        navigate: navProps =>
+          navigation.navigate('Home', {screen: navProps.name}),
+      }}
+      state={{
+        routes: [{name: 'P2PRooms'}, {name: 'Rooms'}, {name: 'Profile'}],
+        index: -1,
+      }}
+    />
   );
 };
 

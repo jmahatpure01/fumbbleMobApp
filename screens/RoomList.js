@@ -1,10 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, {Component} from 'react';
-import {FlatList, StyleSheet, Text, View} from 'react-native';
-import RoomCard from '../components/RoomCard';
+import {StyleSheet, Text, View} from 'react-native';
 import CONFIG from '../config';
 import defaultStyles from '../styles/default.style';
-import FloatingButtonBar from '../components/FloatingButtonBar';
 import Button from '../components/Button';
 import Trending from '../components/Trending';
 import RoundButton from '../components/BottomTab/components/RoundButton';
@@ -19,6 +17,7 @@ export default class RoomList extends Component {
       role: 'SUBSCRIBER',
       checkChange: 0,
     };
+    this.focusListener = null;
   }
 
   async componentDidMount() {
@@ -40,68 +39,81 @@ export default class RoomList extends Component {
           console.log(response);
         }
       }
-      this.context({
-        type: 'change',
-        payload: {
-          children: (
-            <View style={styles.container}>
-              <View style={styles.btnRow}>
-                <Button
-                  // eslint-disable-next-line react-native/no-inline-styles
-                  style={{
-                    backgroundColor:
-                      this.state.role === 'SUBSCRIBER' ? '#5855D6' : '#000000',
-                    width: this.state.role === 'SUBSCRIBER' ? '45%' : '55%',
-                    borderTopRightRadius:
-                      this.state.role === 'SUBSCRIBER' ? 19 : 0,
-                    borderBottomRightRadius:
-                      this.state.role === 'SUBSCRIBER' ? 19 : 0,
-                    zIndex: this.state.role === 'SUBSCRIBER' ? 2 : 1,
-                  }}
-                  // eslint-disable-next-line react-native/no-inline-styles
-                  textStyle={{
-                    // color: this.state.role === 'SUBSCRIBER' ? '#FFF' : '#000',
-                    color: '#FFFFFF',
-                  }}
-                  text="View"
-                  onPress={() => this.switchConnection()}
-                />
-                <Button
-                  // eslint-disable-next-line react-native/no-inline-styles
-                  style={{
-                    backgroundColor:
-                      this.state.role === 'SUBSCRIBER' ? '#000000' : '#5855D6',
-                    width: this.state.role === 'SUBSCRIBER' ? '55%' : '45%',
-                    marginLeft: -10,
-                    borderTopLeftRadius:
-                      this.state.role === 'SUBSCRIBER' ? 0 : 19,
-                    borderBottomLeftRadius:
-                      this.state.role === 'SUBSCRIBER' ? 0 : 19,
-                    zIndex: this.state.role === 'SUBSCRIBER' ? 1 : 2,
-                  }}
-                  // eslint-disable-next-line react-native/no-inline-styles
-                  textStyle={{
-                    // color: this.state.role === 'SUBSCRIBER' ? '#000' : '#FFF',
-                    color: '#FFFFFF',
-                  }}
-                  text="Interact"
-                  onPress={() => this.switchConnection()}
-                />
-              </View>
-              <RoundButton
-                btnBackground="dark"
-                handlePress={() =>
-                  this.props.navigation.navigate('SearchRoom')
-                }>
-                <Search style={styles.icon} />
-              </RoundButton>
-            </View>
-          ),
-        },
+      this.setFloatingBarContext();
+      this.focusListener = this.props.navigation.addListener('focus', () => {
+        this.setFloatingBarContext();
+        console.log('route', this.props.route);
+        if (this.props.route.params?.route) {
+          this.props.navigation.jumpTo(this.props.route.params?.route);
+        }
       });
     } catch (err) {
       console.log(err);
     }
+  }
+
+  componentWillUnmount() {
+    this.focusListener && this.focusListener();
+  }
+
+  setFloatingBarContext() {
+    this.context({
+      type: 'change',
+      payload: {
+        children: (
+          <View style={styles.container}>
+            <View style={styles.btnRow}>
+              <Button
+                // eslint-disable-next-line react-native/no-inline-styles
+                style={{
+                  backgroundColor:
+                    this.state.role === 'SUBSCRIBER' ? '#5855D6' : '#000000',
+                  width: this.state.role === 'SUBSCRIBER' ? '45%' : '55%',
+                  borderTopRightRadius:
+                    this.state.role === 'SUBSCRIBER' ? 19 : 0,
+                  borderBottomRightRadius:
+                    this.state.role === 'SUBSCRIBER' ? 19 : 0,
+                  zIndex: this.state.role === 'SUBSCRIBER' ? 2 : 1,
+                }}
+                // eslint-disable-next-line react-native/no-inline-styles
+                textStyle={{
+                  // color: this.state.role === 'SUBSCRIBER' ? '#FFF' : '#000',
+                  color: '#FFFFFF',
+                }}
+                text="View"
+                onPress={() => this.switchConnection()}
+              />
+              <Button
+                // eslint-disable-next-line react-native/no-inline-styles
+                style={{
+                  backgroundColor:
+                    this.state.role === 'SUBSCRIBER' ? '#000000' : '#5855D6',
+                  width: this.state.role === 'SUBSCRIBER' ? '55%' : '45%',
+                  marginLeft: -10,
+                  borderTopLeftRadius:
+                    this.state.role === 'SUBSCRIBER' ? 0 : 19,
+                  borderBottomLeftRadius:
+                    this.state.role === 'SUBSCRIBER' ? 0 : 19,
+                  zIndex: this.state.role === 'SUBSCRIBER' ? 1 : 2,
+                }}
+                // eslint-disable-next-line react-native/no-inline-styles
+                textStyle={{
+                  // color: this.state.role === 'SUBSCRIBER' ? '#000' : '#FFF',
+                  color: '#FFFFFF',
+                }}
+                text="Interact"
+                onPress={() => this.switchConnection()}
+              />
+            </View>
+            <RoundButton
+              btnBackground="dark"
+              handlePress={() => this.props.navigation.navigate('SearchRoom')}>
+              <Search style={styles.icon} />
+            </RoundButton>
+          </View>
+        ),
+      },
+    });
   }
 
   async componentDidUpdate(prevProps, prevState) {
