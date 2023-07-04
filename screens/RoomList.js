@@ -42,10 +42,6 @@ export default class RoomList extends Component {
       this.setFloatingBarContext();
       this.focusListener = this.props.navigation.addListener('focus', () => {
         this.setFloatingBarContext();
-        console.log('route', this.props.route);
-        if (this.props.route.params?.route) {
-          this.props.navigation.jumpTo(this.props.route.params?.route);
-        }
       });
     } catch (err) {
       console.log(err);
