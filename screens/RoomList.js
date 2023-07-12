@@ -7,9 +7,31 @@ import Button from '../components/Button';
 import Trending from '../components/Trending';
 import RoundButton from '../components/BottomTab/components/RoundButton';
 import Search from '../components/Svgs/Search';
-import {UpdateFloatingButtonBarProps} from '../context';
+import {UpdateFloatingButtonBarProps, DispatchContext} from '../context';
 
 export default class RoomList extends Component {
+  constructor(props) {
+    super(props);
+  }
+  render() {
+    return (
+      <UpdateFloatingButtonBarProps.Consumer>
+        {updateFloatingButtonBarProps => (
+          <DispatchContext.Consumer>
+            {dispatch => (
+              <RoomListInner
+                updateFloatingButtonBarProps={updateFloatingButtonBarProps}
+                dispatch={dispatch}
+                {...this.props}
+              />
+            )}
+          </DispatchContext.Consumer>
+        )}
+      </UpdateFloatingButtonBarProps.Consumer>
+    );
+  }
+}
+class RoomListInner extends Component {
   constructor(props) {
     super(props);
     this.state = {
@@ -18,6 +40,9 @@ export default class RoomList extends Component {
       checkChange: 0,
     };
     this.focusListener = null;
+    this.swipeStart = null;
+    this.swipeStop = null;
+    this.blurListener = null;
   }
 
   async componentDidMount() {
@@ -42,6 +67,25 @@ export default class RoomList extends Component {
       this.setFloatingBarContext();
       this.focusListener = this.props.navigation.addListener('focus', () => {
         this.setFloatingBarContext();
+        this.swipeStart = this.props.navigation.addListener(
+          'swipeStart',
+          () => {
+            this.props.dispatch({type: 'change'});
+          },
+        );
+        this.swipeStop = this.props.navigation.addListener('swipeEnd', () => {
+          this.props.dispatch({type: 'change'});
+        });
+      });
+      this.swipeStart = this.props.navigation.addListener('swipeStart', () => {
+        this.props.dispatch({type: 'change'});
+      });
+      this.swipeStop = this.props.navigation.addListener('swipeEnd', () => {
+        this.props.dispatch({type: 'change'});
+      });
+      this.blurListener = this.props.navigation.addListener('blur', () => {
+        this.swipeStart && this.swipeStart();
+        this.swipeStop && this.swipeStop();
       });
     } catch (err) {
       console.log(err);
@@ -50,10 +94,13 @@ export default class RoomList extends Component {
 
   componentWillUnmount() {
     this.focusListener && this.focusListener();
+    this.swipeStart && this.swipeStart();
+    this.swipeStop && this.swipeStop();
+    this.blurListener && this.blurListener();
   }
 
   setFloatingBarContext() {
-    this.context({
+    this.props.updateFloatingButtonBarProps({
       type: 'change',
       payload: {
         children: (
@@ -177,7 +224,6 @@ export default class RoomList extends Component {
   }
 }
 
-RoomList.contextType = UpdateFloatingButtonBarProps;
 const styles = StyleSheet.create({
   container: {
     width: '100%',

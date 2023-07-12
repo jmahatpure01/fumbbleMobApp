@@ -8,7 +8,7 @@ import RectangularButtons from '../components/BottomTab/components/RectangularBu
 import FloatingTabBar from '../components/FloatingTabBar';
 import {useNavigation} from '@react-navigation/native';
 import {useFocusEffect} from '@react-navigation/native';
-import {UpdateFloatingButtonBarProps} from '../context';
+import {UpdateFloatingButtonBarProps, DispatchContext} from '../context';
 
 const {screenWidth, screenHeight} = Dimensions.get('screen');
 
@@ -22,6 +22,8 @@ const RoomInfo = () => {
   const updateFloatingButtonBarProps = React.useContext(
     UpdateFloatingButtonBarProps,
   );
+  const dispatch = React.useContext(DispatchContext);
+
   const fetchUserData = async () => {
     const token = await AsyncStorage.getItem('token');
     // setAuthToken(token);
@@ -79,7 +81,19 @@ const RoomInfo = () => {
         },
       });
       fetchUserData();
-    }, [navigation, updateFloatingButtonBarProps]),
+      const swipeStart = navigation.addListener('swipeStart', () => {
+        dispatch({type: 'change'});
+      });
+      const swipeStop = navigation.addListener('swipeEnd', () => {
+        dispatch({type: 'change'});
+      });
+      const blur = navigation.addListener('blur', () => {
+        swipeStart();
+        swipeStop();
+      });
+
+      return blur;
+    }, [dispatch, navigation, updateFloatingButtonBarProps]),
   );
 
   // useEffect(() => {
