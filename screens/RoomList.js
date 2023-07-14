@@ -185,11 +185,16 @@ class RoomListInner extends Component {
     }
   }
 
-  switchConnection() {
-    this.setState({
-      role: this.state.role === 'PUBLISHER' ? 'SUBSCRIBER' : 'PUBLISHER',
-    });
-  }
+  switchConnection = () => {
+    // console.log('role', this.state.role);
+    this.setState(
+      {
+        role: this.state.role === 'PUBLISHER' ? 'SUBSCRIBER' : 'PUBLISHER',
+      },
+      () => this.setFloatingBarContext(),
+    );
+    // console.log('state changed', this.state);
+  };
 
   render() {
     return (

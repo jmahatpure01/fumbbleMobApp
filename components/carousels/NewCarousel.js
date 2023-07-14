@@ -50,7 +50,7 @@ const NewCarousel = ({data, role}) => {
         // ref={carouselRef}
         sliderWidth={screenWidth}
         sliderHeight={224}
-        itemWidth={screenWidth - 80}
+        itemWidth={screenWidth - 150}
         data={data}
         renderItem={renderItem}
         hasParallaxImages={true}
@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   item: {
-    width: screenWidth - 80,
+    width: screenWidth - 150,
     height: 334,
   },
   imageContainer: {
@@ -76,6 +76,7 @@ const styles = StyleSheet.create({
     marginBottom: Platform.select({ios: 0, android: 1}), // Prevent a random Android rendering issue
     backgroundColor: 'black',
     borderRadius: 11,
+    marginHorizontal: 4,
   },
   image: {
     resizeMode: 'contain',

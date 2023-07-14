@@ -23,6 +23,8 @@ import CONFIG from '../../config';
 import {debounce} from 'lodash';
 import SpeechToText from '../SpeechToText';
 import Voice from '@react-native-voice/voice';
+import Verified from '../Svgs/Verified';
+import VideoCamera from '../Svgs/VideoCamera';
 const screenWidth = Dimensions.get('screen').width;
 
 const SearchList = ({data, token}) => {
@@ -38,7 +40,7 @@ const SearchList = ({data, token}) => {
           token: token,
         })
       }>
-      {data?.pic_url ? (
+      {!!data?.pic_url ? (
         <Image
           source={{uri: `https://fumbble.com/static/${data?.pic_url}`}}
           style={styles.searchImg}
@@ -49,7 +51,21 @@ const SearchList = ({data, token}) => {
           style={styles.searchImg}
         />
       )}
-      <Text style={styles.searchItem}>{data?.name}</Text>
+      <View>
+        <View style={{flexDirection: 'row', marginBottom: 5}}>
+          <Text style={styles.searchItem}>{data?.username}</Text>
+          <View
+            style={{
+              flexDirection: 'row',
+              width: 30,
+              justifyContent: 'space-between',
+            }}>
+            <Verified />
+            <VideoCamera />
+          </View>
+        </View>
+        <Text style={[styles.searchItem, {marginBottom: 5}]}>{data?.name}</Text>
+      </View>
     </Pressable>
   );
 };
@@ -179,6 +195,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Urbanist-Medium',
     fontSize: 12,
     marginLeft: 12,
+    marginRight: 4,
   },
   tabbarContainer: {
     width: '100%',

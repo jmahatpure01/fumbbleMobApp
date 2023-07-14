@@ -30,6 +30,7 @@ import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs
 import Settings from './screens/Settings';
 import UserInfo from './components/SearchScreens/UserInfo';
 import FloatingButtonBar from './components/FloatingButtonBar';
+import SplashScreen from 'react-native-splash-screen';
 
 function Home() {
   const tabBarVisibility = React.useContext(StateContext);
@@ -102,6 +103,10 @@ export default function App() {
         throw Error('Unknown action: ' + action.type);
       }
     }, {});
+
+  React.useEffect(() => {
+    SplashScreen.hide();
+  }, []);
 
   return (
     <ErrorBoundary onError={errorHandler}>
