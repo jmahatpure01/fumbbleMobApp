@@ -9,13 +9,19 @@ import {
 import React, {useEffect, useLayoutEffect, useState} from 'react';
 import CONFIG from '../../config';
 import {FlatList} from 'react-native-gesture-handler';
-import FlipCard from '../Cards/FlipCard';
 import FloatingButtonBar from '../FloatingButtonBar';
+import Verified from '../Svgs/Verified';
+import NewFlipCard from '../Cards/NewFlipCard';
 const {screenHeight, screenWidth} = Dimensions.get('screen');
 
 const UserInfo = ({route}) => {
   const [data, setData] = useState([]);
   const {name, userName, picUrl, token} = route?.params;
+  const [activeCard, setActiveCard] = useState(null);
+
+  const handleCardPress = id => {
+    setActiveCard(id);
+  };
 
   useEffect(() => {
     const fetchUserInfo = async () => {
@@ -51,7 +57,16 @@ const UserInfo = ({route}) => {
               style={styles.profileImg}
             />
           )}
-          <Text style={styles.userName}>@{userName}</Text>
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'center',
+              alignItems: 'center',
+              marginTop: 20,
+            }}>
+            <Text style={styles.userName}>@{userName}</Text>
+            <Verified />
+          </View>
         </View>
       </View>
       <View style={styles.content}>
@@ -76,7 +91,12 @@ const UserInfo = ({route}) => {
           renderItem={({item}) => {
             return (
               <View style={styles.cardContainer}>
-                <FlipCard data={item} isRoomSubscribed={true} />
+                <NewFlipCard
+                  data={item}
+                  isRoomSubscribed={true}
+                  activeCard={activeCard}
+                  cardIdHandler={handleCardPress}
+                />
               </View>
             );
           }}
@@ -115,12 +135,10 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   userName: {
-    width: 120,
     color: '#FFFFFF',
-    marginTop: 20,
-    textAlign: 'center',
     fontSize: 14,
     fontFamily: 'Urbanist-Medium',
+    marginRight: 4,
   },
   content: {
     backgroundColor: '#333333',

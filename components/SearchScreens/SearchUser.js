@@ -192,7 +192,7 @@ const styles = StyleSheet.create({
   },
   searchItem: {
     color: '#FFFFFF',
-    fontFamily: 'Urbanist-Medium',
+    fontFamily: 'WorkSans-Regular',
     fontSize: 12,
     marginLeft: 12,
     marginRight: 4,
