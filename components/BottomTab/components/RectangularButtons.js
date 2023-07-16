@@ -96,6 +96,6 @@ const styles = StyleSheet.create({
   defaultText: {
     fontSize: 12,
     color: '#FFFFFF',
-    fontFamily: 'Urbanist-Medium',
+    fontFamily: 'WorkSans-Regular',
   },
 });

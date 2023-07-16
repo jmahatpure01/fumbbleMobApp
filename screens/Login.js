@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
   contentText: {
     fontSize: 30,
     color: '#EEEEEE',
-    fontFamily: 'Urbanist-Regular',
+    fontFamily: 'WorkSans-Regular',
   },
   footer: {
     borderColor: 'blue',
@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: 20,
     fontSize: 11,
-    fontFamily: 'Urbanist-SemiBold',
+    fontFamily: 'WorkSans-Regular',
     maxWidth: 226,
     color: '#EEEEEE',
   },

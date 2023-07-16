@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
   },
   btnText: {
     color: '#333333',
-    fontFamily: 'Urbanist-SemiBold',
+    fontFamily: 'WorkSans-Regular',
     fontWeight: '400',
     fontSize: 16,
     marginLeft: 12,

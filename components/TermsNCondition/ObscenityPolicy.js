@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   modalTxt: {
-    fontFamily: 'Urbanist-Medium',
+    fontFamily: 'WorkSans-Regular',
     fontSize: 11,
     marginBottom: 8,
   },

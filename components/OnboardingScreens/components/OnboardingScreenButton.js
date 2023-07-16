@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   btnText: {
     color: '#000000',
     fontSize: 18,
-    fontFamily: 'Urbanist-Medium',
+    fontFamily: 'WorkSans-Regular',
     width: '62%',
     textAlign: 'right',
   },

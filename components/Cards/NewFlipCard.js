@@ -130,7 +130,15 @@ const NewFlipCard = ({
       </Animated.View>
       <Animated.View
         style={[styles.cardContainer, styles.backFace, backAnimatedStyle]}>
-        <Text style={[styles.backInfo, {color: '#000000'}]}>
+        <Text
+          style={[
+            styles.backInfo,
+            {
+              color: '#000000',
+              fontFamily: 'WorkSans-Medium',
+              fontWeight: '700',
+            },
+          ]}>
           {'@' + data?.username}
           {/* {data.description.userName} */}
         </Text>
@@ -139,7 +147,7 @@ const NewFlipCard = ({
         <Text
           style={[
             styles.backInfo,
-            {fontSize: 9, fontFamily: 'Urbanist-Regular'},
+            {fontSize: 9, fontFamily: 'WorkSans-Regular'},
           ]}>
           {/* {data.description.date} */}
           {String(getSchedule.getDay()).padStart(2, '0') +
@@ -157,7 +165,7 @@ const NewFlipCard = ({
             ).toLowerCase()}
         </Text>
         <View>
-          <Text style={[styles.backInfo, {fontFamily: 'Urbanist-Regular'}]}>
+          <Text style={[styles.backInfo, {fontFamily: 'WorkSans-Regular'}]}>
             {data?.subscribers}
           </Text>
           <Text

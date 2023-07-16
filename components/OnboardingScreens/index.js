@@ -275,5 +275,6 @@ const styles = StyleSheet.create({
     fontSize: 30,
     textAlign: 'center',
     fontWeight: '300',
+    fontFamily: 'WorkSans-Regular',
   },
 });

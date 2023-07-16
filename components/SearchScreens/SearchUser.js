@@ -61,7 +61,7 @@ const SearchList = ({data, token}) => {
               justifyContent: 'space-between',
             }}>
             <Verified />
-            <VideoCamera />
+            {data?.is_creator && <VideoCamera />}
           </View>
         </View>
         <Text style={[styles.searchItem, {marginBottom: 5}]}>{data?.name}</Text>
