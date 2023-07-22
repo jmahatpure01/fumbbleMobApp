@@ -7,39 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		00E356F31AD99517003FC87E /* fumbbleMobAppTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* fumbbleMobAppTests.m */; };
+		00E356F31AD99517003FC87E /* fumbbleTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* fumbbleTests.m */; };
 		0C80B921A6F3F58F76C31292 /* libPods-fumbble.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-fumbble.a */; };
 		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
-		7699B88040F8A987B510C191 /* libPods-fumbble-fumbbleMobAppTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-fumbble-fumbbleMobAppTests.a */; };
+		7699B88040F8A987B510C191 /* libPods-fumbble-fumbbleTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-fumbble-fumbbleTests.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		45957C1522B744B6AD1BF86B /* Unbounded-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35F64C1404EF4CF3B46EA4EF /* Unbounded-Black.ttf */; };
-		56AD7925B74B4B7A8373578A /* Unbounded-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 091FA5378D6047C29384DD71 /* Unbounded-Bold.ttf */; };
-		87D56525C5674DC19EEEBBB9 /* Unbounded-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CF47BC6F23364B4CA77FD2CF /* Unbounded-ExtraBold.ttf */; };
-		6506B7F693AE4FDA8EF8E4C2 /* Unbounded-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A378117E63F0408181712A07 /* Unbounded-ExtraLight.ttf */; };
-		8C468B3085674DBC8D7BBECF /* Unbounded-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2C66D162DEC44841B9594248 /* Unbounded-Light.ttf */; };
-		8DAA0B8882724AF2AFED6B4F /* Unbounded-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = EB94BDB1A29B49E4AE16DF6E /* Unbounded-Medium.ttf */; };
-		67575B30417B40BE83DDFF2A /* Unbounded-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6D7E942E0D7B4144AC46CFA6 /* Unbounded-Regular.ttf */; };
-		BFD2F71250A04A9B866C3DB6 /* Unbounded-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A5845605DE66486B93047647 /* Unbounded-SemiBold.ttf */; };
-		06955F3609F54E2487E9DC37 /* Urbanist-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 17171ACFBAF246AEB531CFF4 /* Urbanist-Black.ttf */; };
-		21010C2E9AF246A4873E3DF9 /* Urbanist-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 651ACD105FCB43F99FDA9D16 /* Urbanist-BlackItalic.ttf */; };
-		C663975ADC0D46ADA8EECFBE /* Urbanist-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A02EB59DA1AE4FB59D6D7773 /* Urbanist-Bold.ttf */; };
-		F7470F7F486B45769F1762C1 /* Urbanist-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 82E2879A13A448D7BA0DFA8F /* Urbanist-BoldItalic.ttf */; };
-		E7A670029E2948B3BB24E7A5 /* Urbanist-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3190C105723B4E128B600E1B /* Urbanist-ExtraBold.ttf */; };
-		2F84CCAF38B94F07927E9F2E /* Urbanist-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C5FDBB182AEA400FAA6D9F28 /* Urbanist-ExtraBoldItalic.ttf */; };
-		29D83039830A4F1B9B50D11D /* Urbanist-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 92D9F96AE8AA4A8995F1E642 /* Urbanist-ExtraLight.ttf */; };
-		5297F27B44764ABE96D87A00 /* Urbanist-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 58D6DFA7C27F461EBF0C0080 /* Urbanist-ExtraLightItalic.ttf */; };
-		EE69788CE1184F09B2E9D523 /* Urbanist-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 33320C1BC6F54FD585C2E673 /* Urbanist-Italic.ttf */; };
-		E5F357BECBE9461FA637F9AA /* Urbanist-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AE69269A76A34526A59FEF14 /* Urbanist-Light.ttf */; };
-		7DE63B9A50EE418982AAAB9C /* Urbanist-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8F55D7942CE24F208579315C /* Urbanist-LightItalic.ttf */; };
-		2F5850F7028F427E8A2EF3C7 /* Urbanist-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1E27513119D240C5A9E79F64 /* Urbanist-Medium.ttf */; };
-		9295C0376CEB45FBA682AB11 /* Urbanist-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 547B7A2F17E24DA1AC65B99B /* Urbanist-MediumItalic.ttf */; };
-		EED5393340C749DA910C603F /* Urbanist-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 88BDF353AF9A4478BD01A8BB /* Urbanist-Regular.ttf */; };
-		ECFC5CF083B845D2A59FB1B2 /* Urbanist-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2B54CBC7BA3D4E21B5C23E01 /* Urbanist-SemiBold.ttf */; };
-		E57A641B491644EC9E96F704 /* Urbanist-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BC13E7F056904C3186307DFD /* Urbanist-SemiBoldItalic.ttf */; };
-		26CB5E61E84E4C6E923A63DF /* Urbanist-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 04D461B7BCA04211A5B5A898 /* Urbanist-Thin.ttf */; };
-		7255F22F408643F48A007A7F /* Urbanist-ThinItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C41125240D91466396BD1787 /* Urbanist-ThinItalic.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -53,49 +27,23 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		00E356EE1AD99517003FC87E /* fumbbleMobAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = fumbbleMobAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		00E356EE1AD99517003FC87E /* fumbbleTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = fumbbleTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		00E356F21AD99517003FC87E /* fumbbleMobAppTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = fumbbleMobAppTests.m; sourceTree = "<group>"; };
+		00E356F21AD99517003FC87E /* fumbbleTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = fumbbleTests.m; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* fumbble.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = fumbble.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = fumbble/AppDelegate.h; sourceTree = "<group>"; };
 		13B07FB01A68108700A75B9A /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AppDelegate.mm; path = fumbble/AppDelegate.mm; sourceTree = "<group>"; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = fumbble/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = fumbble/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = fumbble/main.m; sourceTree = "<group>"; };
-		19F6CBCC0A4E27FBF8BF4A61 /* libPods-fumbble-fumbbleMobAppTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-fumbble-fumbbleMobAppTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		19F6CBCC0A4E27FBF8BF4A61 /* libPods-fumbble-fumbbleTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-fumbble-fumbbleTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B4392A12AC88292D35C810B /* Pods-fumbble.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-fumbble.debug.xcconfig"; path = "Target Support Files/Pods-fumbble/Pods-fumbble.debug.xcconfig"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-fumbble.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-fumbble.release.xcconfig"; path = "Target Support Files/Pods-fumbble/Pods-fumbble.release.xcconfig"; sourceTree = "<group>"; };
-		5B7EB9410499542E8C5724F5 /* Pods-fumbble-fumbbleMobAppTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-fumbble-fumbbleMobAppTests.debug.xcconfig"; path = "Target Support Files/Pods-fumbble-fumbbleMobAppTests/Pods-fumbble-fumbbleMobAppTests.debug.xcconfig"; sourceTree = "<group>"; };
+		5B7EB9410499542E8C5724F5 /* Pods-fumbble-fumbbleTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-fumbble-fumbbleTests.debug.xcconfig"; path = "Target Support Files/Pods-fumbble-fumbbleTests/Pods-fumbble-fumbbleTests.debug.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-fumbble.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-fumbble.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = fumbble/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		89C6BE57DB24E9ADA2F236DE /* Pods-fumbble-fumbbleMobAppTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-fumbble-fumbbleMobAppTests.release.xcconfig"; path = "Target Support Files/Pods-fumbble-fumbbleMobAppTests/Pods-fumbble-fumbbleMobAppTests.release.xcconfig"; sourceTree = "<group>"; };
+		89C6BE57DB24E9ADA2F236DE /* Pods-fumbble-fumbbleTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-fumbble-fumbbleTests.release.xcconfig"; path = "Target Support Files/Pods-fumbble-fumbbleTests/Pods-fumbble-fumbbleTests.release.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		35F64C1404EF4CF3B46EA4EF /* Unbounded-Black.ttf */ = {isa = PBXFileReference; name = "Unbounded-Black.ttf"; path = "../assets/fonts/Unbounded-Black.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		091FA5378D6047C29384DD71 /* Unbounded-Bold.ttf */ = {isa = PBXFileReference; name = "Unbounded-Bold.ttf"; path = "../assets/fonts/Unbounded-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		CF47BC6F23364B4CA77FD2CF /* Unbounded-ExtraBold.ttf */ = {isa = PBXFileReference; name = "Unbounded-ExtraBold.ttf"; path = "../assets/fonts/Unbounded-ExtraBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		A378117E63F0408181712A07 /* Unbounded-ExtraLight.ttf */ = {isa = PBXFileReference; name = "Unbounded-ExtraLight.ttf"; path = "../assets/fonts/Unbounded-ExtraLight.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		2C66D162DEC44841B9594248 /* Unbounded-Light.ttf */ = {isa = PBXFileReference; name = "Unbounded-Light.ttf"; path = "../assets/fonts/Unbounded-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		EB94BDB1A29B49E4AE16DF6E /* Unbounded-Medium.ttf */ = {isa = PBXFileReference; name = "Unbounded-Medium.ttf"; path = "../assets/fonts/Unbounded-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		6D7E942E0D7B4144AC46CFA6 /* Unbounded-Regular.ttf */ = {isa = PBXFileReference; name = "Unbounded-Regular.ttf"; path = "../assets/fonts/Unbounded-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		A5845605DE66486B93047647 /* Unbounded-SemiBold.ttf */ = {isa = PBXFileReference; name = "Unbounded-SemiBold.ttf"; path = "../assets/fonts/Unbounded-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		17171ACFBAF246AEB531CFF4 /* Urbanist-Black.ttf */ = {isa = PBXFileReference; name = "Urbanist-Black.ttf"; path = "../assets/fonts/Urbanist-Black.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		651ACD105FCB43F99FDA9D16 /* Urbanist-BlackItalic.ttf */ = {isa = PBXFileReference; name = "Urbanist-BlackItalic.ttf"; path = "../assets/fonts/Urbanist-BlackItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		A02EB59DA1AE4FB59D6D7773 /* Urbanist-Bold.ttf */ = {isa = PBXFileReference; name = "Urbanist-Bold.ttf"; path = "../assets/fonts/Urbanist-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		82E2879A13A448D7BA0DFA8F /* Urbanist-BoldItalic.ttf */ = {isa = PBXFileReference; name = "Urbanist-BoldItalic.ttf"; path = "../assets/fonts/Urbanist-BoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		3190C105723B4E128B600E1B /* Urbanist-ExtraBold.ttf */ = {isa = PBXFileReference; name = "Urbanist-ExtraBold.ttf"; path = "../assets/fonts/Urbanist-ExtraBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		C5FDBB182AEA400FAA6D9F28 /* Urbanist-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; name = "Urbanist-ExtraBoldItalic.ttf"; path = "../assets/fonts/Urbanist-ExtraBoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		92D9F96AE8AA4A8995F1E642 /* Urbanist-ExtraLight.ttf */ = {isa = PBXFileReference; name = "Urbanist-ExtraLight.ttf"; path = "../assets/fonts/Urbanist-ExtraLight.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		58D6DFA7C27F461EBF0C0080 /* Urbanist-ExtraLightItalic.ttf */ = {isa = PBXFileReference; name = "Urbanist-ExtraLightItalic.ttf"; path = "../assets/fonts/Urbanist-ExtraLightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		33320C1BC6F54FD585C2E673 /* Urbanist-Italic.ttf */ = {isa = PBXFileReference; name = "Urbanist-Italic.ttf"; path = "../assets/fonts/Urbanist-Italic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		AE69269A76A34526A59FEF14 /* Urbanist-Light.ttf */ = {isa = PBXFileReference; name = "Urbanist-Light.ttf"; path = "../assets/fonts/Urbanist-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		8F55D7942CE24F208579315C /* Urbanist-LightItalic.ttf */ = {isa = PBXFileReference; name = "Urbanist-LightItalic.ttf"; path = "../assets/fonts/Urbanist-LightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		1E27513119D240C5A9E79F64 /* Urbanist-Medium.ttf */ = {isa = PBXFileReference; name = "Urbanist-Medium.ttf"; path = "../assets/fonts/Urbanist-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		547B7A2F17E24DA1AC65B99B /* Urbanist-MediumItalic.ttf */ = {isa = PBXFileReference; name = "Urbanist-MediumItalic.ttf"; path = "../assets/fonts/Urbanist-MediumItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		88BDF353AF9A4478BD01A8BB /* Urbanist-Regular.ttf */ = {isa = PBXFileReference; name = "Urbanist-Regular.ttf"; path = "../assets/fonts/Urbanist-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		2B54CBC7BA3D4E21B5C23E01 /* Urbanist-SemiBold.ttf */ = {isa = PBXFileReference; name = "Urbanist-SemiBold.ttf"; path = "../assets/fonts/Urbanist-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		BC13E7F056904C3186307DFD /* Urbanist-SemiBoldItalic.ttf */ = {isa = PBXFileReference; name = "Urbanist-SemiBoldItalic.ttf"; path = "../assets/fonts/Urbanist-SemiBoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		04D461B7BCA04211A5B5A898 /* Urbanist-Thin.ttf */ = {isa = PBXFileReference; name = "Urbanist-Thin.ttf"; path = "../assets/fonts/Urbanist-Thin.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		C41125240D91466396BD1787 /* Urbanist-ThinItalic.ttf */ = {isa = PBXFileReference; name = "Urbanist-ThinItalic.ttf"; path = "../assets/fonts/Urbanist-ThinItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -103,7 +51,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7699B88040F8A987B510C191 /* libPods-fumbble-fumbbleMobAppTests.a in Frameworks */,
+				7699B88040F8A987B510C191 /* libPods-fumbble-fumbbleTests.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -118,13 +66,13 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		00E356EF1AD99517003FC87E /* fumbbleMobAppTests */ = {
+		00E356EF1AD99517003FC87E /* fumbbleTests */ = {
 			isa = PBXGroup;
 			children = (
-				00E356F21AD99517003FC87E /* fumbbleMobAppTests.m */,
+				00E356F21AD99517003FC87E /* fumbbleTests.m */,
 				00E356F01AD99517003FC87E /* Supporting Files */,
 			);
-			path = fumbbleMobAppTests;
+			path = fumbbleTests;
 			sourceTree = "<group>";
 		};
 		00E356F01AD99517003FC87E /* Supporting Files */ = {
@@ -153,7 +101,7 @@
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				5DCACB8F33CDC322A6C60F78 /* libPods-fumbble.a */,
-				19F6CBCC0A4E27FBF8BF4A61 /* libPods-fumbble-fumbbleMobAppTests.a */,
+				19F6CBCC0A4E27FBF8BF4A61 /* libPods-fumbble-fumbbleTests.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -170,11 +118,10 @@
 			children = (
 				13B07FAE1A68108700A75B9A /* fumbble */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
-				00E356EF1AD99517003FC87E /* fumbbleMobAppTests */,
+				00E356EF1AD99517003FC87E /* fumbbleTests */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
-				CF95EAD3FD424FFFAC01B12E /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -185,7 +132,7 @@
 			isa = PBXGroup;
 			children = (
 				13B07F961A680F5B00A75B9A /* fumbble.app */,
-				00E356EE1AD99517003FC87E /* fumbbleMobAppTests.xctest */,
+				00E356EE1AD99517003FC87E /* fumbbleTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -195,52 +142,18 @@
 			children = (
 				3B4392A12AC88292D35C810B /* Pods-fumbble.debug.xcconfig */,
 				5709B34CF0A7D63546082F79 /* Pods-fumbble.release.xcconfig */,
-				5B7EB9410499542E8C5724F5 /* Pods-fumbble-fumbbleMobAppTests.debug.xcconfig */,
-				89C6BE57DB24E9ADA2F236DE /* Pods-fumbble-fumbbleMobAppTests.release.xcconfig */,
+				5B7EB9410499542E8C5724F5 /* Pods-fumbble-fumbbleTests.debug.xcconfig */,
+				89C6BE57DB24E9ADA2F236DE /* Pods-fumbble-fumbbleTests.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
 		};
-		CF95EAD3FD424FFFAC01B12E /* Resources */ = {
-			isa = "PBXGroup";
-			children = (
-				35F64C1404EF4CF3B46EA4EF /* Unbounded-Black.ttf */,
-				091FA5378D6047C29384DD71 /* Unbounded-Bold.ttf */,
-				CF47BC6F23364B4CA77FD2CF /* Unbounded-ExtraBold.ttf */,
-				A378117E63F0408181712A07 /* Unbounded-ExtraLight.ttf */,
-				2C66D162DEC44841B9594248 /* Unbounded-Light.ttf */,
-				EB94BDB1A29B49E4AE16DF6E /* Unbounded-Medium.ttf */,
-				6D7E942E0D7B4144AC46CFA6 /* Unbounded-Regular.ttf */,
-				A5845605DE66486B93047647 /* Unbounded-SemiBold.ttf */,
-				17171ACFBAF246AEB531CFF4 /* Urbanist-Black.ttf */,
-				651ACD105FCB43F99FDA9D16 /* Urbanist-BlackItalic.ttf */,
-				A02EB59DA1AE4FB59D6D7773 /* Urbanist-Bold.ttf */,
-				82E2879A13A448D7BA0DFA8F /* Urbanist-BoldItalic.ttf */,
-				3190C105723B4E128B600E1B /* Urbanist-ExtraBold.ttf */,
-				C5FDBB182AEA400FAA6D9F28 /* Urbanist-ExtraBoldItalic.ttf */,
-				92D9F96AE8AA4A8995F1E642 /* Urbanist-ExtraLight.ttf */,
-				58D6DFA7C27F461EBF0C0080 /* Urbanist-ExtraLightItalic.ttf */,
-				33320C1BC6F54FD585C2E673 /* Urbanist-Italic.ttf */,
-				AE69269A76A34526A59FEF14 /* Urbanist-Light.ttf */,
-				8F55D7942CE24F208579315C /* Urbanist-LightItalic.ttf */,
-				1E27513119D240C5A9E79F64 /* Urbanist-Medium.ttf */,
-				547B7A2F17E24DA1AC65B99B /* Urbanist-MediumItalic.ttf */,
-				88BDF353AF9A4478BD01A8BB /* Urbanist-Regular.ttf */,
-				2B54CBC7BA3D4E21B5C23E01 /* Urbanist-SemiBold.ttf */,
-				BC13E7F056904C3186307DFD /* Urbanist-SemiBoldItalic.ttf */,
-				04D461B7BCA04211A5B5A898 /* Urbanist-Thin.ttf */,
-				C41125240D91466396BD1787 /* Urbanist-ThinItalic.ttf */,
-			);
-			name = Resources;
-			sourceTree = "<group>";
-			path = "";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		00E356ED1AD99517003FC87E /* fumbbleMobAppTests */ = {
+		00E356ED1AD99517003FC87E /* fumbbleTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "fumbbleMobAppTests" */;
+			buildConfigurationList = 00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "fumbbleTests" */;
 			buildPhases = (
 				A55EABD7B0C7F3A422A6CC61 /* [CP] Check Pods Manifest.lock */,
 				00E356EA1AD99517003FC87E /* Sources */,
@@ -254,9 +167,9 @@
 			dependencies = (
 				00E356F51AD99517003FC87E /* PBXTargetDependency */,
 			);
-			name = fumbbleMobAppTests;
-			productName = fumbbleMobAppTests;
-			productReference = 00E356EE1AD99517003FC87E /* fumbbleMobAppTests.xctest */;
+			name = fumbbleTests;
+			productName = fumbbleTests;
+			productReference = 00E356EE1AD99517003FC87E /* fumbbleTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 		13B07F861A680F5B00A75B9A /* fumbble */ = {
@@ -312,7 +225,7 @@
 			projectRoot = "";
 			targets = (
 				13B07F861A680F5B00A75B9A /* fumbble */,
-				00E356ED1AD99517003FC87E /* fumbbleMobAppTests */,
+				00E356ED1AD99517003FC87E /* fumbbleTests */,
 			);
 		};
 /* End PBXProject section */
@@ -331,32 +244,6 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
-				45957C1522B744B6AD1BF86B /* Unbounded-Black.ttf in Resources */,
-				56AD7925B74B4B7A8373578A /* Unbounded-Bold.ttf in Resources */,
-				87D56525C5674DC19EEEBBB9 /* Unbounded-ExtraBold.ttf in Resources */,
-				6506B7F693AE4FDA8EF8E4C2 /* Unbounded-ExtraLight.ttf in Resources */,
-				8C468B3085674DBC8D7BBECF /* Unbounded-Light.ttf in Resources */,
-				8DAA0B8882724AF2AFED6B4F /* Unbounded-Medium.ttf in Resources */,
-				67575B30417B40BE83DDFF2A /* Unbounded-Regular.ttf in Resources */,
-				BFD2F71250A04A9B866C3DB6 /* Unbounded-SemiBold.ttf in Resources */,
-				06955F3609F54E2487E9DC37 /* Urbanist-Black.ttf in Resources */,
-				21010C2E9AF246A4873E3DF9 /* Urbanist-BlackItalic.ttf in Resources */,
-				C663975ADC0D46ADA8EECFBE /* Urbanist-Bold.ttf in Resources */,
-				F7470F7F486B45769F1762C1 /* Urbanist-BoldItalic.ttf in Resources */,
-				E7A670029E2948B3BB24E7A5 /* Urbanist-ExtraBold.ttf in Resources */,
-				2F84CCAF38B94F07927E9F2E /* Urbanist-ExtraBoldItalic.ttf in Resources */,
-				29D83039830A4F1B9B50D11D /* Urbanist-ExtraLight.ttf in Resources */,
-				5297F27B44764ABE96D87A00 /* Urbanist-ExtraLightItalic.ttf in Resources */,
-				EE69788CE1184F09B2E9D523 /* Urbanist-Italic.ttf in Resources */,
-				E5F357BECBE9461FA637F9AA /* Urbanist-Light.ttf in Resources */,
-				7DE63B9A50EE418982AAAB9C /* Urbanist-LightItalic.ttf in Resources */,
-				2F5850F7028F427E8A2EF3C7 /* Urbanist-Medium.ttf in Resources */,
-				9295C0376CEB45FBA682AB11 /* Urbanist-MediumItalic.ttf in Resources */,
-				EED5393340C749DA910C603F /* Urbanist-Regular.ttf in Resources */,
-				ECFC5CF083B845D2A59FB1B2 /* Urbanist-SemiBold.ttf in Resources */,
-				E57A641B491644EC9E96F704 /* Urbanist-SemiBoldItalic.ttf in Resources */,
-				26CB5E61E84E4C6E923A63DF /* Urbanist-Thin.ttf in Resources */,
-				7255F22F408643F48A007A7F /* Urbanist-ThinItalic.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -411,7 +298,7 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-fumbble-fumbbleMobAppTests-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-fumbble-fumbbleTests-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -446,15 +333,15 @@
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-fumbble-fumbbleMobAppTests/Pods-fumbble-fumbbleMobAppTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-fumbble-fumbbleTests/Pods-fumbble-fumbbleTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-fumbble-fumbbleMobAppTests/Pods-fumbble-fumbbleMobAppTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-fumbble-fumbbleTests/Pods-fumbble-fumbbleTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-fumbble-fumbbleMobAppTests/Pods-fumbble-fumbbleMobAppTests-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-fumbble-fumbbleTests/Pods-fumbble-fumbbleTests-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		E235C05ADACE081382539298 /* [CP] Copy Pods Resources */ = {
@@ -480,15 +367,15 @@
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-fumbble-fumbbleMobAppTests/Pods-fumbble-fumbbleMobAppTests-resources-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-fumbble-fumbbleTests/Pods-fumbble-fumbbleTests-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-fumbble-fumbbleMobAppTests/Pods-fumbble-fumbbleMobAppTests-resources-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-fumbble-fumbbleTests/Pods-fumbble-fumbbleTests-resources-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-fumbble-fumbbleMobAppTests/Pods-fumbble-fumbbleMobAppTests-resources.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-fumbble-fumbbleTests/Pods-fumbble-fumbbleTests-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		FD10A7F022414F080027D42C /* Start Packager */ = {
@@ -517,7 +404,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				00E356F31AD99517003FC87E /* fumbbleMobAppTests.m in Sources */,
+				00E356F31AD99517003FC87E /* fumbbleTests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -543,14 +430,14 @@
 /* Begin XCBuildConfiguration section */
 		00E356F61AD99517003FC87E /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5B7EB9410499542E8C5724F5 /* Pods-fumbble-fumbbleMobAppTests.debug.xcconfig */;
+			baseConfigurationReference = 5B7EB9410499542E8C5724F5 /* Pods-fumbble-fumbbleTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
 					"$(inherited)",
 				);
-				INFOPLIST_FILE = fumbbleMobAppTests/Info.plist;
+				INFOPLIST_FILE = fumbbleTests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.4;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -570,11 +457,11 @@
 		};
 		00E356F71AD99517003FC87E /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 89C6BE57DB24E9ADA2F236DE /* Pods-fumbble-fumbbleMobAppTests.release.xcconfig */;
+			baseConfigurationReference = 89C6BE57DB24E9ADA2F236DE /* Pods-fumbble-fumbbleTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COPY_PHASE_STRIP = NO;
-				INFOPLIST_FILE = fumbbleMobAppTests/Info.plist;
+				INFOPLIST_FILE = fumbbleTests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.4;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -599,8 +486,10 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = D6LN7D74XM;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = fumbble/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Fumbble;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -611,7 +500,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.fumbble;
 				PRODUCT_NAME = fumbble;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -626,7 +515,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = D6LN7D74XM;
 				INFOPLIST_FILE = fumbble/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Fumbble;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -637,7 +528,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.fumbble;
 				PRODUCT_NAME = fumbble;
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -677,7 +568,7 @@
 				COPY_PHASE_STRIP = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = i386;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -705,12 +596,14 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				OTHER_CFLAGS = "$(inherited)";
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
 					"-DFOLLY_NO_CONFIG",
 					"-DFOLLY_MOBILE=1",
 					"-DFOLLY_USE_LIBCPP=1",
 				);
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 			};
 			name = Debug;
@@ -748,7 +641,7 @@
 				COPY_PHASE_STRIP = YES;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = i386;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -768,12 +661,14 @@
 					"\"$(inherited)\"",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OTHER_CFLAGS = "$(inherited)";
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
 					"-DFOLLY_NO_CONFIG",
 					"-DFOLLY_MOBILE=1",
 					"-DFOLLY_USE_LIBCPP=1",
 				);
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -782,7 +677,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "fumbbleMobAppTests" */ = {
+		00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "fumbbleTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				00E356F61AD99517003FC87E /* Debug */,

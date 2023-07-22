@@ -1,5 +1,5 @@
 import React from 'react';
-import {Text, TouchableOpacity, StyleSheet, Image} from 'react-native';
+import {Text, TouchableOpacity, StyleSheet, Image, Platform} from 'react-native';
 import {
   GoogleSignin,
   statusCodes,
@@ -11,7 +11,9 @@ import CONFIG from '../config';
 const GoogleSignInButton = props => {
   const navigation = useNavigation();
   React.useEffect(() => {
-    GoogleSignin.configure();
+    if(Platform.OS === 'android') {
+      GoogleSignin.configure();
+    }
   }, []);
 
   // Somewhere in your code
