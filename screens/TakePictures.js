@@ -14,6 +14,7 @@ import defaultStyles from '../styles/default.style';
 import {useNavigation} from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import CONFIG from '../config';
+import {Image as imageCompressor} from 'react-native-compressor';
 
 const TakePictures = () => {
   React.useEffect(() => {
@@ -65,19 +66,37 @@ const TakePictures = () => {
     const username = await AsyncStorage.getItem('username');
     const token = await AsyncStorage.getItem('token');
     if (token && username && currPhotos.length === 3) {
+      const imageOne = await imageCompressor.compress(
+        'file://' + currPhotos[0].path,
+        {
+          compressionMethod: 'auto',
+        },
+      );
+      const imageTwo = await imageCompressor.compress(
+        'file://' + currPhotos[1].path,
+        {
+          compressionMethod: 'auto',
+        },
+      );
+      const imageThree = await imageCompressor.compress(
+        'file://' + currPhotos[2].path,
+        {
+          compressionMethod: 'auto',
+        },
+      );
       data.append('username', username);
       data.append('photos', {
-        uri: 'file://' + currPhotos[0].path,
+        uri: imageOne,
         name: username + '_left_side.jpg',
         type: 'image/jpeg',
       });
       data.append('photos', {
-        uri: 'file://' + currPhotos[1].path,
+        uri: imageTwo,
         name: username + '_front_side.jpg',
         type: 'image/jpeg',
       });
       data.append('photos', {
-        uri: 'file://' + currPhotos[2].path,
+        uri: imageThree,
         name: username + '_right_side.jpg',
         type: 'image/jpeg',
       });
