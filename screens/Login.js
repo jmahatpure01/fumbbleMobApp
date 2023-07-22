@@ -14,8 +14,11 @@ export default class Login extends Component {
   async componentDidMount() {
     const token = await AsyncStorage.getItem('token');
     const username = await AsyncStorage.getItem('username');
-    if (token && username) {
+    const picsUploaded = await AsyncStorage.getItem('picsUploaded');
+    if (token && username && picsUploaded) {
       this.props.navigation.replace('Home');
+    } else if (!picsUploaded && token && username) {
+      this.props.navigation.replace('TakePictures');
     }
   }
 

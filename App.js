@@ -1,14 +1,12 @@
 import * as React from 'react';
 import {Text, View, TextInput, Alert} from 'react-native';
 import {NavigationContainer} from '@react-navigation/native';
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import Room from './screens/Room';
 import RoomList from './screens/RoomList';
 import FloatingTabBar from './components/FloatingTabBar';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import P2PRoom from './screens/P2PRoom';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import Login from './screens/Login';
 import ErrorBoundary from 'react-native-error-boundary';
 import OnboardingScreens from './components/OnboardingScreens';
@@ -31,6 +29,7 @@ import Settings from './screens/Settings';
 import UserInfo from './components/SearchScreens/UserInfo';
 import FloatingButtonBar from './components/FloatingButtonBar';
 import SplashScreen from 'react-native-splash-screen';
+import TakePictures from './screens/TakePictures';
 
 function Home() {
   const tabBarVisibility = React.useContext(StateContext);
@@ -122,6 +121,10 @@ export default function App() {
                     options={{gestureEnabled: true}}>
                     <Stack.Screen name="Login" component={Login} />
                     <Stack.Screen name="Home" component={Home} />
+                    <Stack.Screen
+                      name="TakePictures"
+                      component={TakePictures}
+                    />
                     <Stack.Screen name="Settings" component={Settings} />
                     <Stack.Screen name="Profile" component={Profile} />
                     <Stack.Screen name="MyRoom" component={MyRoom} />
