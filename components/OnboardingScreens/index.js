@@ -16,7 +16,7 @@ import {
 import {useNavigation} from '@react-navigation/native';
 const {screenHeight, screenWidth} = Dimensions.get('screen');
 
-const OnboardingScreens = () => {
+const OnboardingScreens = (props) => {
   const navigation = useNavigation();
   const [phoneNumber, setPhoneNumber] = useState('');
   const [fullname, setFullname] = useState('');
@@ -180,9 +180,10 @@ const OnboardingScreens = () => {
       onboardComponent: <InputSexDropdown getValue={sex => setSex(sex)} />,
       btnFunction: async function () {
         try {
-          await GoogleSignin.hasPlayServices();
-          const userInfo = await GoogleSignin.signIn();
-          console.log('user info', userInfo);
+          const userInfo = {
+            email: props.route.params.userInfo ? props.route.params.userInfo.user?.email : props.route.params.appleAuthRequestResponse?.email,
+            id: props.route.params.userInfo ? props.route.params.userInfo.user?.id : props.route.params.appleAuthRequestResponse?.user
+          }
 
           const response = await fetch(CONFIG.SERVER_URL + 'signup', {
             method: 'POST',
@@ -190,8 +191,8 @@ const OnboardingScreens = () => {
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-              email: userInfo?.user?.email,
-              socialId: userInfo?.user?.id,
+              email: userInfo?.email,
+              socialId: userInfo?.id,
               name: fullname,
               sex: sex,
               city: city,

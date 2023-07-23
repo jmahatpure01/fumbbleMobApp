@@ -1,9 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, {Component} from 'react';
-import {Text, View, StyleSheet, Dimensions} from 'react-native';
+import {Text, View, StyleSheet, Dimensions, Platform} from 'react-native';
 import GoogleSignInButton from '../components/GoogleSignInButton';
 import CONFIG from '../config';
 import defaultStyles from '../styles/default.style';
+import AppleSignInButton from '../components/AppleSignInButton';
 const {height} = Dimensions.get('window');
 
 export default class Login extends Component {
@@ -50,7 +51,7 @@ export default class Login extends Component {
             </Text>
           </View>
           <View style={styles.btnContainer}>
-            <GoogleSignInButton />
+            {Platform.OS === 'android' ? <GoogleSignInButton /> : <AppleSignInButton /> }
           </View>
         </View>
       </View>

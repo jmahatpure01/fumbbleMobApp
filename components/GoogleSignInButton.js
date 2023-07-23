@@ -43,10 +43,9 @@ const GoogleSignInButton = props => {
           console.log('username', json?.user?.username);
           navigation.replace('Home');
         } else {
-          navigation.replace('Onboarding');
+          navigation.replace('Onboarding', {userInfo});
         }
       }
-      this.setState({userInfo});
     } catch (error) {
       if (error.code === statusCodes.SIGN_IN_CANCELLED) {
         // user cancelled the login flow

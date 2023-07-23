@@ -14,6 +14,24 @@
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		7699B88040F8A987B510C191 /* libPods-fumbble-fumbbleTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-fumbble-fumbbleTests.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		236EFCA537F04334A3B6B0A9 /* WorkSans-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7D04F929E44E4034A87FC058 /* WorkSans-Black.ttf */; };
+		16CE8FFDEB67422B85CDC618 /* WorkSans-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D8D03687B4124C4C805BEA4C /* WorkSans-BlackItalic.ttf */; };
+		1A8E97E83F1347B7849AA7D7 /* WorkSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 090B04D669F64908AEEC8C06 /* WorkSans-Bold.ttf */; };
+		C7161FDB0AD3413E8567122C /* WorkSans-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7738B20D110F42CE9FA25E77 /* WorkSans-BoldItalic.ttf */; };
+		F7F66690BD6046FEB5ACF869 /* WorkSans-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F8D19BC358F047CDA297C293 /* WorkSans-ExtraBold.ttf */; };
+		B39CAC9A47E24FDC87E31BAB /* WorkSans-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 964531D4D7EC4B1AB7CB9C22 /* WorkSans-ExtraBoldItalic.ttf */; };
+		C4371DD5C5294FD281DB5472 /* WorkSans-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B7B3CB8A783B42F686FF0132 /* WorkSans-ExtraLight.ttf */; };
+		C40700EB13064EA1B46155C1 /* WorkSans-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D8A8B035E40249C1938F6BC1 /* WorkSans-ExtraLightItalic.ttf */; };
+		6B13ACD6EF0544D98FA0F45B /* WorkSans-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F7FC9E38BB4E413CB88A9682 /* WorkSans-Italic.ttf */; };
+		44B08DBE7BC444068AF295E6 /* WorkSans-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AE02CBE470D14EA7B4C5209C /* WorkSans-Light.ttf */; };
+		7C1A5777748C42B1BD77046C /* WorkSans-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B2EBDBEB54C6423FA17BE582 /* WorkSans-LightItalic.ttf */; };
+		A8E4B333C57E462C9EB2990A /* WorkSans-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 558A02F65EB34B22BC0816B1 /* WorkSans-Medium.ttf */; };
+		5ED35F08012C4501AE4C1702 /* WorkSans-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 85EBFD1822564839BCA80280 /* WorkSans-MediumItalic.ttf */; };
+		B429C93A30054AE0B31E4CF3 /* WorkSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3068FDD0A1B343BE987E2D69 /* WorkSans-Regular.ttf */; };
+		EB32B3A3EFC24E1C81C8354E /* WorkSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6156280706FF40FC80D53EBE /* WorkSans-SemiBold.ttf */; };
+		728CE6FE922548388CF5F86E /* WorkSans-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9B0133BAFBBF4E4BBC895F31 /* WorkSans-SemiBoldItalic.ttf */; };
+		8E10D853D40E429181BAC449 /* WorkSans-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D5C4571ABA9A4556A3F3C8A8 /* WorkSans-Thin.ttf */; };
+		AA626876714F431683CC94EA /* WorkSans-ThinItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E49E42EDA6544C0DBA5B11E5 /* WorkSans-ThinItalic.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -37,6 +55,7 @@
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = fumbble/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = fumbble/main.m; sourceTree = "<group>"; };
 		19F6CBCC0A4E27FBF8BF4A61 /* libPods-fumbble-fumbbleTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-fumbble-fumbbleTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		2B44AD092A6D18DA00904F81 /* fumbble.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = fumbble.entitlements; path = fumbble/fumbble.entitlements; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-fumbble.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-fumbble.debug.xcconfig"; path = "Target Support Files/Pods-fumbble/Pods-fumbble.debug.xcconfig"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-fumbble.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-fumbble.release.xcconfig"; path = "Target Support Files/Pods-fumbble/Pods-fumbble.release.xcconfig"; sourceTree = "<group>"; };
 		5B7EB9410499542E8C5724F5 /* Pods-fumbble-fumbbleTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-fumbble-fumbbleTests.debug.xcconfig"; path = "Target Support Files/Pods-fumbble-fumbbleTests/Pods-fumbble-fumbbleTests.debug.xcconfig"; sourceTree = "<group>"; };
@@ -44,6 +63,24 @@
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = fumbble/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-fumbble-fumbbleTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-fumbble-fumbbleTests.release.xcconfig"; path = "Target Support Files/Pods-fumbble-fumbbleTests/Pods-fumbble-fumbbleTests.release.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		7D04F929E44E4034A87FC058 /* WorkSans-Black.ttf */ = {isa = PBXFileReference; name = "WorkSans-Black.ttf"; path = "../assets/fonts/WorkSans-Black.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		D8D03687B4124C4C805BEA4C /* WorkSans-BlackItalic.ttf */ = {isa = PBXFileReference; name = "WorkSans-BlackItalic.ttf"; path = "../assets/fonts/WorkSans-BlackItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		090B04D669F64908AEEC8C06 /* WorkSans-Bold.ttf */ = {isa = PBXFileReference; name = "WorkSans-Bold.ttf"; path = "../assets/fonts/WorkSans-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		7738B20D110F42CE9FA25E77 /* WorkSans-BoldItalic.ttf */ = {isa = PBXFileReference; name = "WorkSans-BoldItalic.ttf"; path = "../assets/fonts/WorkSans-BoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		F8D19BC358F047CDA297C293 /* WorkSans-ExtraBold.ttf */ = {isa = PBXFileReference; name = "WorkSans-ExtraBold.ttf"; path = "../assets/fonts/WorkSans-ExtraBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		964531D4D7EC4B1AB7CB9C22 /* WorkSans-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; name = "WorkSans-ExtraBoldItalic.ttf"; path = "../assets/fonts/WorkSans-ExtraBoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		B7B3CB8A783B42F686FF0132 /* WorkSans-ExtraLight.ttf */ = {isa = PBXFileReference; name = "WorkSans-ExtraLight.ttf"; path = "../assets/fonts/WorkSans-ExtraLight.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		D8A8B035E40249C1938F6BC1 /* WorkSans-ExtraLightItalic.ttf */ = {isa = PBXFileReference; name = "WorkSans-ExtraLightItalic.ttf"; path = "../assets/fonts/WorkSans-ExtraLightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		F7FC9E38BB4E413CB88A9682 /* WorkSans-Italic.ttf */ = {isa = PBXFileReference; name = "WorkSans-Italic.ttf"; path = "../assets/fonts/WorkSans-Italic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		AE02CBE470D14EA7B4C5209C /* WorkSans-Light.ttf */ = {isa = PBXFileReference; name = "WorkSans-Light.ttf"; path = "../assets/fonts/WorkSans-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		B2EBDBEB54C6423FA17BE582 /* WorkSans-LightItalic.ttf */ = {isa = PBXFileReference; name = "WorkSans-LightItalic.ttf"; path = "../assets/fonts/WorkSans-LightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		558A02F65EB34B22BC0816B1 /* WorkSans-Medium.ttf */ = {isa = PBXFileReference; name = "WorkSans-Medium.ttf"; path = "../assets/fonts/WorkSans-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		85EBFD1822564839BCA80280 /* WorkSans-MediumItalic.ttf */ = {isa = PBXFileReference; name = "WorkSans-MediumItalic.ttf"; path = "../assets/fonts/WorkSans-MediumItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		3068FDD0A1B343BE987E2D69 /* WorkSans-Regular.ttf */ = {isa = PBXFileReference; name = "WorkSans-Regular.ttf"; path = "../assets/fonts/WorkSans-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		6156280706FF40FC80D53EBE /* WorkSans-SemiBold.ttf */ = {isa = PBXFileReference; name = "WorkSans-SemiBold.ttf"; path = "../assets/fonts/WorkSans-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		9B0133BAFBBF4E4BBC895F31 /* WorkSans-SemiBoldItalic.ttf */ = {isa = PBXFileReference; name = "WorkSans-SemiBoldItalic.ttf"; path = "../assets/fonts/WorkSans-SemiBoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		D5C4571ABA9A4556A3F3C8A8 /* WorkSans-Thin.ttf */ = {isa = PBXFileReference; name = "WorkSans-Thin.ttf"; path = "../assets/fonts/WorkSans-Thin.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		E49E42EDA6544C0DBA5B11E5 /* WorkSans-ThinItalic.ttf */ = {isa = PBXFileReference; name = "WorkSans-ThinItalic.ttf"; path = "../assets/fonts/WorkSans-ThinItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -86,6 +123,7 @@
 		13B07FAE1A68108700A75B9A /* fumbble */ = {
 			isa = PBXGroup;
 			children = (
+				2B44AD092A6D18DA00904F81 /* fumbble.entitlements */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
@@ -122,6 +160,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				0121FFE5C24D4FF2AD2FEB52 /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -147,6 +186,32 @@
 			);
 			path = Pods;
 			sourceTree = "<group>";
+		};
+		0121FFE5C24D4FF2AD2FEB52 /* Resources */ = {
+			isa = "PBXGroup";
+			children = (
+				7D04F929E44E4034A87FC058 /* WorkSans-Black.ttf */,
+				D8D03687B4124C4C805BEA4C /* WorkSans-BlackItalic.ttf */,
+				090B04D669F64908AEEC8C06 /* WorkSans-Bold.ttf */,
+				7738B20D110F42CE9FA25E77 /* WorkSans-BoldItalic.ttf */,
+				F8D19BC358F047CDA297C293 /* WorkSans-ExtraBold.ttf */,
+				964531D4D7EC4B1AB7CB9C22 /* WorkSans-ExtraBoldItalic.ttf */,
+				B7B3CB8A783B42F686FF0132 /* WorkSans-ExtraLight.ttf */,
+				D8A8B035E40249C1938F6BC1 /* WorkSans-ExtraLightItalic.ttf */,
+				F7FC9E38BB4E413CB88A9682 /* WorkSans-Italic.ttf */,
+				AE02CBE470D14EA7B4C5209C /* WorkSans-Light.ttf */,
+				B2EBDBEB54C6423FA17BE582 /* WorkSans-LightItalic.ttf */,
+				558A02F65EB34B22BC0816B1 /* WorkSans-Medium.ttf */,
+				85EBFD1822564839BCA80280 /* WorkSans-MediumItalic.ttf */,
+				3068FDD0A1B343BE987E2D69 /* WorkSans-Regular.ttf */,
+				6156280706FF40FC80D53EBE /* WorkSans-SemiBold.ttf */,
+				9B0133BAFBBF4E4BBC895F31 /* WorkSans-SemiBoldItalic.ttf */,
+				D5C4571ABA9A4556A3F3C8A8 /* WorkSans-Thin.ttf */,
+				E49E42EDA6544C0DBA5B11E5 /* WorkSans-ThinItalic.ttf */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+			path = "";
 		};
 /* End PBXGroup section */
 
@@ -244,6 +309,24 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				236EFCA537F04334A3B6B0A9 /* WorkSans-Black.ttf in Resources */,
+				16CE8FFDEB67422B85CDC618 /* WorkSans-BlackItalic.ttf in Resources */,
+				1A8E97E83F1347B7849AA7D7 /* WorkSans-Bold.ttf in Resources */,
+				C7161FDB0AD3413E8567122C /* WorkSans-BoldItalic.ttf in Resources */,
+				F7F66690BD6046FEB5ACF869 /* WorkSans-ExtraBold.ttf in Resources */,
+				B39CAC9A47E24FDC87E31BAB /* WorkSans-ExtraBoldItalic.ttf in Resources */,
+				C4371DD5C5294FD281DB5472 /* WorkSans-ExtraLight.ttf in Resources */,
+				C40700EB13064EA1B46155C1 /* WorkSans-ExtraLightItalic.ttf in Resources */,
+				6B13ACD6EF0544D98FA0F45B /* WorkSans-Italic.ttf in Resources */,
+				44B08DBE7BC444068AF295E6 /* WorkSans-Light.ttf in Resources */,
+				7C1A5777748C42B1BD77046C /* WorkSans-LightItalic.ttf in Resources */,
+				A8E4B333C57E462C9EB2990A /* WorkSans-Medium.ttf in Resources */,
+				5ED35F08012C4501AE4C1702 /* WorkSans-MediumItalic.ttf in Resources */,
+				B429C93A30054AE0B31E4CF3 /* WorkSans-Regular.ttf in Resources */,
+				EB32B3A3EFC24E1C81C8354E /* WorkSans-SemiBold.ttf in Resources */,
+				728CE6FE922548388CF5F86E /* WorkSans-SemiBoldItalic.ttf in Resources */,
+				8E10D853D40E429181BAC449 /* WorkSans-Thin.ttf in Resources */,
+				AA626876714F431683CC94EA /* WorkSans-ThinItalic.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -485,6 +568,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = fumbble/fumbble.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = D6LN7D74XM;
 				ENABLE_BITCODE = NO;
@@ -514,6 +598,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = fumbble/fumbble.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = D6LN7D74XM;
 				INFOPLIST_FILE = fumbble/Info.plist;
