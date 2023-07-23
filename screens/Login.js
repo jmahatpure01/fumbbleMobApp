@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     marginTop: '25%',
   },
   logoText: {
-    fontFamily: 'Unbounded-Regular',
+    fontFamily: 'WorkSans-Regular',
     fontSize: 46,
     fontWeight: '600',
     color: '#5855D6',
@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   registeration: {
-    fontFamily: 'Unbounded-Regular',
+    fontFamily: 'WorkSans-Regular',
     color: '#5855D6',
     fontSize: 18,
     marginBottom: 12,
