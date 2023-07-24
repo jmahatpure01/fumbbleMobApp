@@ -41,6 +41,9 @@ const GoogleSignInButton = props => {
           console.log('token', token);
           AsyncStorage.setItem('username', json?.user?.username);
           console.log('username', json?.user?.username);
+          if (json?.user?.face_recognition_status !== 'pending') {
+            AsyncStorage.setItem('picsUploaded', 'true');
+          }
           navigation.replace('Home');
         } else {
           navigation.replace('Onboarding', {userInfo});
