@@ -6,16 +6,20 @@ const DropdownList = ({
   onListPress,
   closeDropdownOnPress,
   getValue,
+  id,
 }) => {
   // console.log(listItem);
   const handlePress = () => {
     onListPress(listItem);
-    getValue(listItem);
+    // getValue(listItem);
     closeDropdownOnPress(false);
   };
   return (
-    <TouchableOpacity onPress={handlePress}>
-      <Text style={{color: 'red'}}>{listItem}</Text>
+    <TouchableOpacity
+      key={id}
+      onPress={handlePress}
+      style={{marginVertical: 4, marginLeft: 20}}>
+      <Text style={{color: '#FFFFFF'}}>{listItem}</Text>
     </TouchableOpacity>
   );
 };

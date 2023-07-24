@@ -1,6 +1,6 @@
 import {StyleSheet, Text, View} from 'react-native';
 import {Dimensions} from 'react-native';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {MotiText} from 'moti';
 import TextInputField from './components/TextInputField';
 import OnboardingScreenDropdown from './components/OnboardingScreenDropdown';
@@ -14,6 +14,8 @@ import {
   statusCodes,
 } from '@react-native-google-signin/google-signin';
 import {useNavigation} from '@react-navigation/native';
+import CityDropdown from './components/CityDropdown';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 const {screenHeight, screenWidth} = Dimensions.get('screen');
 
 const OnboardingScreens = (props) => {
@@ -24,62 +26,96 @@ const OnboardingScreens = (props) => {
   const [city, setCity] = useState('');
   const [sex, setSex] = useState('');
   const [age, setAge] = useState('');
+  const [authToken, setAuthToken] = useState('');
+  const [smsUuid, setSmsUuid] = useState('');
 
-  const cityDropdownData = [
+  useEffect(() => {
+    AsyncStorage.getItem('token').then(value => {
+      setAuthToken(value);
+    });
+    console.log('auth', authToken);
+  }, []);
+
+  const onboardingData = [
+    {
+      id: 0,
+      btnText: 'Send OTP',
+      onboardComponent: (
+        <TextInputField
+          inputFieldTitle="Mobile Number"
+          inputType="numeric"
+          value={phoneNumber}
+          handleInputChange={value => setPhoneNumber(value)}
+          maxLength={10}
+        />
+      ),
+      btnFunction: async function () {
+        try {
+          if (phoneNumber.length === 10) {
+            console.log('ph no', phoneNumber);
+            const response = await fetch(CONFIG.SERVER_URL + 'send-otp', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: authToken,
+              },
+              body: JSON.stringify({
+                phone: phoneNumber,
+                countryCode: '91',
+              }),
+            });
+            if (response.ok) {
+              const respData = await response.json();
+              setSmsUuid(respData?.data?.smsUuid);
+              console.log('resp', respData);
+              setCurrentPageId(currentPageId + 1);
+            }
+          } else {
+            setCurrentPageId(currentPageId);
+          }
+        } catch (error) {
+          console.log('error', error);
+        }
+      },
+    },
     {
       id: 1,
-      city: 'Pune',
+      btnText: 'Submit',
+      onboardComponent: (
+        <OnboardOTPinput
+          value={otp}
+          handleInputChange={value => setOtp(value)}
+        />
+      ),
+      btnFunction: async function () {
+        console.log('otp uuid', otp, smsUuid);
+        try {
+          if (otp.length === 6) {
+            const response = await fetch(CONFIG.SERVER_URL + 'verify-otp', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: authToken,
+              },
+              body: JSON.stringify({
+                smsUuid: smsUuid,
+                code: otp,
+              }),
+            });
+            console.log('res', response);
+            if (response.ok) {
+              setCurrentPageId(currentPageId + 1);
+            } else {
+              setCurrentPageId(currentPageId);
+            }
+          }
+        } catch (error) {
+          console.log('error', error);
+        }
+      },
     },
     {
       id: 2,
-      city: 'Bhopal',
-    },
-    {
-      id: 3,
-      city: 'Mumbai',
-    },
-  ];
-
-  const onboardingData = [
-    // {
-    //   id: 0,
-    //   btnText: 'Send OTP',
-    //   onboardComponent: (
-    //     <TextInputField
-    //       inputFieldTitle="Mobile Number"
-    //       inputType="numeric"
-    //       value={phoneNumber}
-    //       handleInputChange={value => setPhoneNumber(value)}
-    //       maxLength={10}
-    //     />
-    //   ),
-    //   btnFunction: function () {
-    //     if (phoneNumber.length === 10) {
-    //       setCurrentPageId(currentPageId + 1);
-    //     } else {
-    //       setCurrentPageId(currentPageId);
-    //     }
-    //   },
-    // },
-    // {
-    //   id: 1,
-    //   btnText: 'Submit',
-    //   onboardComponent: (
-    //     <OnboardOTPinput
-    //       value={otp}
-    //       handleInputChange={value => setOtp(value)}
-    //     />
-    //   ),
-    //   btnFunction: function () {
-    //     if (otp.length === 6) {
-    //       setCurrentPageId(currentPageId + 1);
-    //     } else {
-    //       setCurrentPageId(currentPageId);
-    //     }
-    //   },
-    // },
-    {
-      id: 0,
       btnText: 'Submit',
       onboardComponent: (
         <TextInputField
@@ -98,7 +134,7 @@ const OnboardingScreens = (props) => {
       },
     },
     {
-      id: 1,
+      id: 3,
       btnText: 'Submit',
       onboardComponent: (
         <TextInputField
@@ -119,7 +155,7 @@ const OnboardingScreens = (props) => {
       },
     },
     {
-      id: 2,
+      id: 4,
       btnText: 'Ready',
       onboardComponent: (
         <MotiText
@@ -161,21 +197,22 @@ const OnboardingScreens = (props) => {
     //   },
     // },
     {
-      id: 3,
+      id: 5,
       btnText: 'Submit',
       onboardComponent: (
-        <OnboardingScreenDropdown
-          dropdownTitle="City"
-          data={cityDropdownData}
-          getValue={city => setCity(city)}
-        />
+        // <OnboardingScreenDropdown
+        //   dropdownTitle="City"
+        //   data={cityDropdownData}
+        //   getValue={city => setCity(city)}
+        // />
+        <CityDropdown getValue={city => setCity(city)} />
       ),
       btnFunction: function () {
         setCurrentPageId(currentPageId + 1);
       },
     },
     {
-      id: 4,
+      id: 6,
       btnText: 'Submit',
       onboardComponent: <InputSexDropdown getValue={sex => setSex(sex)} />,
       btnFunction: async function () {

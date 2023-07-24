@@ -84,7 +84,7 @@ const TextInputField = ({
               fontFamily: 'Urbanist-Medium',
               fontSize: 16,
               position: 'absolute',
-              left: 86,
+              left: 70,
             }}>
             +91
           </Text>
@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
   },
   inputField: {
     color: '#FFFFFF',
-    fontSize: 14,
+    fontSize: 16,
     // fontSize: 12,
     fontFamily: 'WorkSans-Regular',
     fontWeight: '500',
