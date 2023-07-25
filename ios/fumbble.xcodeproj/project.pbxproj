@@ -15,7 +15,6 @@
 		16CE8FFDEB67422B85CDC618 /* WorkSans-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D8D03687B4124C4C805BEA4C /* WorkSans-BlackItalic.ttf */; };
 		1A8E97E83F1347B7849AA7D7 /* WorkSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 090B04D669F64908AEEC8C06 /* WorkSans-Bold.ttf */; };
 		236EFCA537F04334A3B6B0A9 /* WorkSans-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7D04F929E44E4034A87FC058 /* WorkSans-Black.ttf */; };
-		2B1D12D02A6D7F5E008BC992 /* AppIcon@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 2B1D12CF2A6D7F5E008BC992 /* AppIcon@3x.png */; };
 		44B08DBE7BC444068AF295E6 /* WorkSans-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AE02CBE470D14EA7B4C5209C /* WorkSans-Light.ttf */; };
 		5ED35F08012C4501AE4C1702 /* WorkSans-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 85EBFD1822564839BCA80280 /* WorkSans-MediumItalic.ttf */; };
 		6B13ACD6EF0544D98FA0F45B /* WorkSans-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F7FC9E38BB4E413CB88A9682 /* WorkSans-Italic.ttf */; };
@@ -33,6 +32,24 @@
 		C7161FDB0AD3413E8567122C /* WorkSans-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7738B20D110F42CE9FA25E77 /* WorkSans-BoldItalic.ttf */; };
 		EB32B3A3EFC24E1C81C8354E /* WorkSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6156280706FF40FC80D53EBE /* WorkSans-SemiBold.ttf */; };
 		F7F66690BD6046FEB5ACF869 /* WorkSans-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F8D19BC358F047CDA297C293 /* WorkSans-ExtraBold.ttf */; };
+		719C84A3303F4B50B1DB239C /* Urbanist-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E4038F96AFD64236BB9BF796 /* Urbanist-Black.ttf */; };
+		8EBB50B762D3458C83ACF69F /* Urbanist-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3673570CBF664C22BFBA7A17 /* Urbanist-BlackItalic.ttf */; };
+		6BE7B26B367A4B628AE2E508 /* Urbanist-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 65079841DFDA4957A6E927C7 /* Urbanist-Bold.ttf */; };
+		29414CD000D74712A9AAD54E /* Urbanist-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1BD6852738C14B0782349D0C /* Urbanist-BoldItalic.ttf */; };
+		B2C7104F458645BBB42F14FD /* Urbanist-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DE1E5E61764642449654423C /* Urbanist-ExtraBold.ttf */; };
+		132B366D26B14EF4934203A0 /* Urbanist-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3A8E981EDEE44B07BE1DC1B2 /* Urbanist-ExtraBoldItalic.ttf */; };
+		705551D536AF4181ADABEFB6 /* Urbanist-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 56A709C7130C4FAD8EDA8FC9 /* Urbanist-ExtraLight.ttf */; };
+		927F7BBCACB54D97A7461DC8 /* Urbanist-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4E9EFC2DA20246C6ACAE37F4 /* Urbanist-ExtraLightItalic.ttf */; };
+		D828AD4FF5E1423F9FCA4ED7 /* Urbanist-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D8CB843C09714B5CAEC24DA8 /* Urbanist-Italic.ttf */; };
+		F8DF5E3442DC482783D219E4 /* Urbanist-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 559A425F31A349CFBE7B8C01 /* Urbanist-Light.ttf */; };
+		4EC592E440F041B191AEB848 /* Urbanist-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3293F5C4F7B649F4AC763297 /* Urbanist-LightItalic.ttf */; };
+		BDC89078E2834678AD3AC711 /* Urbanist-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 436631AFA4B44D32A976E472 /* Urbanist-Medium.ttf */; };
+		ED3B476D3F51427692798BA9 /* Urbanist-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6567C3D7A7484EF6AF258071 /* Urbanist-MediumItalic.ttf */; };
+		E1816239CFEB4AC691A559B5 /* Urbanist-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E108C5B94B9347C8B2DC586B /* Urbanist-Regular.ttf */; };
+		2DCD35EDBE2548EDA4F82727 /* Urbanist-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 16A13911C59B4EBFA4A9C35B /* Urbanist-SemiBold.ttf */; };
+		0DBD327683B54CE9AC4D0D4B /* Urbanist-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3D14B8AFBA29480EB26C6203 /* Urbanist-SemiBoldItalic.ttf */; };
+		F7BC5F4A34484B8E840F12B1 /* Urbanist-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D91DBD8FCA494AD7AC84F04D /* Urbanist-Thin.ttf */; };
+		A8B40F40C9504F41A5CE6D42 /* Urbanist-ThinItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = EB3490B92774440AA4ABB48F /* Urbanist-ThinItalic.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -57,7 +74,6 @@
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = fumbble/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = fumbble/main.m; sourceTree = "<group>"; };
 		19F6CBCC0A4E27FBF8BF4A61 /* libPods-fumbble-fumbbleTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-fumbble-fumbbleTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		2B1D12CF2A6D7F5E008BC992 /* AppIcon@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "AppIcon@3x.png"; path = "fumbble/Images.xcassets/AppIcon.appiconset/AppIcon@3x.png"; sourceTree = "<group>"; };
 		2B44AD092A6D18DA00904F81 /* fumbble.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = fumbble.entitlements; path = fumbble/fumbble.entitlements; sourceTree = "<group>"; };
 		3068FDD0A1B343BE987E2D69 /* WorkSans-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "WorkSans-Regular.ttf"; path = "../assets/fonts/WorkSans-Regular.ttf"; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-fumbble.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-fumbble.debug.xcconfig"; path = "Target Support Files/Pods-fumbble/Pods-fumbble.debug.xcconfig"; sourceTree = "<group>"; };
@@ -83,6 +99,24 @@
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		F7FC9E38BB4E413CB88A9682 /* WorkSans-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "WorkSans-Italic.ttf"; path = "../assets/fonts/WorkSans-Italic.ttf"; sourceTree = "<group>"; };
 		F8D19BC358F047CDA297C293 /* WorkSans-ExtraBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "WorkSans-ExtraBold.ttf"; path = "../assets/fonts/WorkSans-ExtraBold.ttf"; sourceTree = "<group>"; };
+		E4038F96AFD64236BB9BF796 /* Urbanist-Black.ttf */ = {isa = PBXFileReference; name = "Urbanist-Black.ttf"; path = "../assets/fonts/Urbanist-Black.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		3673570CBF664C22BFBA7A17 /* Urbanist-BlackItalic.ttf */ = {isa = PBXFileReference; name = "Urbanist-BlackItalic.ttf"; path = "../assets/fonts/Urbanist-BlackItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		65079841DFDA4957A6E927C7 /* Urbanist-Bold.ttf */ = {isa = PBXFileReference; name = "Urbanist-Bold.ttf"; path = "../assets/fonts/Urbanist-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		1BD6852738C14B0782349D0C /* Urbanist-BoldItalic.ttf */ = {isa = PBXFileReference; name = "Urbanist-BoldItalic.ttf"; path = "../assets/fonts/Urbanist-BoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		DE1E5E61764642449654423C /* Urbanist-ExtraBold.ttf */ = {isa = PBXFileReference; name = "Urbanist-ExtraBold.ttf"; path = "../assets/fonts/Urbanist-ExtraBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		3A8E981EDEE44B07BE1DC1B2 /* Urbanist-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; name = "Urbanist-ExtraBoldItalic.ttf"; path = "../assets/fonts/Urbanist-ExtraBoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		56A709C7130C4FAD8EDA8FC9 /* Urbanist-ExtraLight.ttf */ = {isa = PBXFileReference; name = "Urbanist-ExtraLight.ttf"; path = "../assets/fonts/Urbanist-ExtraLight.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		4E9EFC2DA20246C6ACAE37F4 /* Urbanist-ExtraLightItalic.ttf */ = {isa = PBXFileReference; name = "Urbanist-ExtraLightItalic.ttf"; path = "../assets/fonts/Urbanist-ExtraLightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		D8CB843C09714B5CAEC24DA8 /* Urbanist-Italic.ttf */ = {isa = PBXFileReference; name = "Urbanist-Italic.ttf"; path = "../assets/fonts/Urbanist-Italic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		559A425F31A349CFBE7B8C01 /* Urbanist-Light.ttf */ = {isa = PBXFileReference; name = "Urbanist-Light.ttf"; path = "../assets/fonts/Urbanist-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		3293F5C4F7B649F4AC763297 /* Urbanist-LightItalic.ttf */ = {isa = PBXFileReference; name = "Urbanist-LightItalic.ttf"; path = "../assets/fonts/Urbanist-LightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		436631AFA4B44D32A976E472 /* Urbanist-Medium.ttf */ = {isa = PBXFileReference; name = "Urbanist-Medium.ttf"; path = "../assets/fonts/Urbanist-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		6567C3D7A7484EF6AF258071 /* Urbanist-MediumItalic.ttf */ = {isa = PBXFileReference; name = "Urbanist-MediumItalic.ttf"; path = "../assets/fonts/Urbanist-MediumItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		E108C5B94B9347C8B2DC586B /* Urbanist-Regular.ttf */ = {isa = PBXFileReference; name = "Urbanist-Regular.ttf"; path = "../assets/fonts/Urbanist-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		16A13911C59B4EBFA4A9C35B /* Urbanist-SemiBold.ttf */ = {isa = PBXFileReference; name = "Urbanist-SemiBold.ttf"; path = "../assets/fonts/Urbanist-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		3D14B8AFBA29480EB26C6203 /* Urbanist-SemiBoldItalic.ttf */ = {isa = PBXFileReference; name = "Urbanist-SemiBoldItalic.ttf"; path = "../assets/fonts/Urbanist-SemiBoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		D91DBD8FCA494AD7AC84F04D /* Urbanist-Thin.ttf */ = {isa = PBXFileReference; name = "Urbanist-Thin.ttf"; path = "../assets/fonts/Urbanist-Thin.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		EB3490B92774440AA4ABB48F /* Urbanist-ThinItalic.ttf */ = {isa = PBXFileReference; name = "Urbanist-ThinItalic.ttf"; path = "../assets/fonts/Urbanist-ThinItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -143,6 +177,24 @@
 				9B0133BAFBBF4E4BBC895F31 /* WorkSans-SemiBoldItalic.ttf */,
 				D5C4571ABA9A4556A3F3C8A8 /* WorkSans-Thin.ttf */,
 				E49E42EDA6544C0DBA5B11E5 /* WorkSans-ThinItalic.ttf */,
+				E4038F96AFD64236BB9BF796 /* Urbanist-Black.ttf */,
+				3673570CBF664C22BFBA7A17 /* Urbanist-BlackItalic.ttf */,
+				65079841DFDA4957A6E927C7 /* Urbanist-Bold.ttf */,
+				1BD6852738C14B0782349D0C /* Urbanist-BoldItalic.ttf */,
+				DE1E5E61764642449654423C /* Urbanist-ExtraBold.ttf */,
+				3A8E981EDEE44B07BE1DC1B2 /* Urbanist-ExtraBoldItalic.ttf */,
+				56A709C7130C4FAD8EDA8FC9 /* Urbanist-ExtraLight.ttf */,
+				4E9EFC2DA20246C6ACAE37F4 /* Urbanist-ExtraLightItalic.ttf */,
+				D8CB843C09714B5CAEC24DA8 /* Urbanist-Italic.ttf */,
+				559A425F31A349CFBE7B8C01 /* Urbanist-Light.ttf */,
+				3293F5C4F7B649F4AC763297 /* Urbanist-LightItalic.ttf */,
+				436631AFA4B44D32A976E472 /* Urbanist-Medium.ttf */,
+				6567C3D7A7484EF6AF258071 /* Urbanist-MediumItalic.ttf */,
+				E108C5B94B9347C8B2DC586B /* Urbanist-Regular.ttf */,
+				16A13911C59B4EBFA4A9C35B /* Urbanist-SemiBold.ttf */,
+				3D14B8AFBA29480EB26C6203 /* Urbanist-SemiBoldItalic.ttf */,
+				D91DBD8FCA494AD7AC84F04D /* Urbanist-Thin.ttf */,
+				EB3490B92774440AA4ABB48F /* Urbanist-ThinItalic.ttf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -181,7 +233,6 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
-				2B1D12CF2A6D7F5E008BC992 /* AppIcon@3x.png */,
 				13B07FAE1A68108700A75B9A /* fumbble */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				00E356EF1AD99517003FC87E /* fumbbleTests */,
@@ -317,7 +368,6 @@
 				C7161FDB0AD3413E8567122C /* WorkSans-BoldItalic.ttf in Resources */,
 				F7F66690BD6046FEB5ACF869 /* WorkSans-ExtraBold.ttf in Resources */,
 				B39CAC9A47E24FDC87E31BAB /* WorkSans-ExtraBoldItalic.ttf in Resources */,
-				2B1D12D02A6D7F5E008BC992 /* AppIcon@3x.png in Resources */,
 				C4371DD5C5294FD281DB5472 /* WorkSans-ExtraLight.ttf in Resources */,
 				C40700EB13064EA1B46155C1 /* WorkSans-ExtraLightItalic.ttf in Resources */,
 				6B13ACD6EF0544D98FA0F45B /* WorkSans-Italic.ttf in Resources */,
@@ -330,6 +380,24 @@
 				728CE6FE922548388CF5F86E /* WorkSans-SemiBoldItalic.ttf in Resources */,
 				8E10D853D40E429181BAC449 /* WorkSans-Thin.ttf in Resources */,
 				AA626876714F431683CC94EA /* WorkSans-ThinItalic.ttf in Resources */,
+				719C84A3303F4B50B1DB239C /* Urbanist-Black.ttf in Resources */,
+				8EBB50B762D3458C83ACF69F /* Urbanist-BlackItalic.ttf in Resources */,
+				6BE7B26B367A4B628AE2E508 /* Urbanist-Bold.ttf in Resources */,
+				29414CD000D74712A9AAD54E /* Urbanist-BoldItalic.ttf in Resources */,
+				B2C7104F458645BBB42F14FD /* Urbanist-ExtraBold.ttf in Resources */,
+				132B366D26B14EF4934203A0 /* Urbanist-ExtraBoldItalic.ttf in Resources */,
+				705551D536AF4181ADABEFB6 /* Urbanist-ExtraLight.ttf in Resources */,
+				927F7BBCACB54D97A7461DC8 /* Urbanist-ExtraLightItalic.ttf in Resources */,
+				D828AD4FF5E1423F9FCA4ED7 /* Urbanist-Italic.ttf in Resources */,
+				F8DF5E3442DC482783D219E4 /* Urbanist-Light.ttf in Resources */,
+				4EC592E440F041B191AEB848 /* Urbanist-LightItalic.ttf in Resources */,
+				BDC89078E2834678AD3AC711 /* Urbanist-Medium.ttf in Resources */,
+				ED3B476D3F51427692798BA9 /* Urbanist-MediumItalic.ttf in Resources */,
+				E1816239CFEB4AC691A559B5 /* Urbanist-Regular.ttf in Resources */,
+				2DCD35EDBE2548EDA4F82727 /* Urbanist-SemiBold.ttf in Resources */,
+				0DBD327683B54CE9AC4D0D4B /* Urbanist-SemiBoldItalic.ttf in Resources */,
+				F7BC5F4A34484B8E840F12B1 /* Urbanist-Thin.ttf in Resources */,
+				A8B40F40C9504F41A5CE6D42 /* Urbanist-ThinItalic.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

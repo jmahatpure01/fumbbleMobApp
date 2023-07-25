@@ -6036,6 +6036,11 @@ react-native-screens@^3.20.0, "react-native-screens@>= 3.0.0":
     react-freeze "^1.0.0"
     warn-once "^0.1.0"
 
+react-native-screenshot-prevent@^1.1.7:
+  version "1.1.7"
+  resolved "https://registry.npmjs.org/react-native-screenshot-prevent/-/react-native-screenshot-prevent-1.1.7.tgz"
+  integrity sha512-AKG3BXaLQvHrIJ4djxgLnbE9q9ZZFH7nnWjaVx1lu2rWXLOEUxgWMeVTVKZe6In/y7M7h75ciOXel7Oh27lfZw==
+
 react-native-snap-carousel@4.0.0-beta.6:
   version "4.0.0-beta.6"
   resolved "https://registry.npmjs.org/react-native-snap-carousel/-/react-native-snap-carousel-4.0.0-beta.6.tgz"
