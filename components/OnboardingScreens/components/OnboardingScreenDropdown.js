@@ -30,7 +30,7 @@ const OnboardingScreenDropdown = ({
   const profilePageStyle = {
     dropdownContainer: {
       height: 44,
-      marginBottom: 28,
+      // marginBottom: 28,
     },
     dropdownHeader: {
       fontSize: 15,
@@ -67,19 +67,26 @@ const OnboardingScreenDropdown = ({
       <TouchableOpacity
         style={[
           styles.dropdownContainer,
+          showDropdown && {
+            borderTopLeftRadius: 20,
+            borderTopRightRadius: 20,
+            borderBottomLeftRadius: 0,
+            borderBottomRightRadius: 0,
+          },
           customStyle === 'profilePage' && profilePageStyle.dropdownContainer,
         ]}
         onPress={() => setShowDropdown(!showDropdown)}>
         <View style={styles.dropdownBody}>
-          <Text style={styles.dropdownText}>{dropdownValue} </Text>
+          <Text style={styles.dropdownText} id={data?.id}>
+            {dropdownValue}{' '}
+          </Text>
           {/* <Icon name="chevron-down-outline" color="#FFFFFF" size={20} /> */}
         </View>
       </TouchableOpacity>
       {showDropdown && (
         <View style={styles.dropdownList}>
-          <FlatList
-            data={data}
-            renderItem={({item}) => (
+          {data?.map(item => {
+            return (
               <DropdownList
                 listItem={item.city}
                 onListPress={dropdownValue => setdropdownValue(dropdownValue)}
@@ -88,8 +95,8 @@ const OnboardingScreenDropdown = ({
                 }
                 getValue={getValue}
               />
-            )}
-          />
+            );
+          })}
         </View>
       )}
       {/* </View> */}
@@ -103,6 +110,7 @@ const styles = StyleSheet.create({
   dropdown: {
     width: '80%',
     flex: 1,
+    marginBottom: 20,
   },
   dropdownHeader: {
     color: '#EEEEEE',
@@ -129,11 +137,11 @@ const styles = StyleSheet.create({
     // textAlign: "center",
   },
   dropdownList: {
-    borderWidth: 2,
-    borderColor: 'red',
-    padding: 10,
-    marginTop: 10,
-    borderRadius: 10,
+    // borderWidth: 2,
+    // borderColor: 'red',
+    paddingBottom: 10,
+    borderBottomLeftRadius: 20,
+    borderBottomRightRadius: 20,
     backgroundColor: '#333333',
     maxHeight: 200,
   },

@@ -26,15 +26,7 @@ const OnboardingScreens = (props) => {
   const [city, setCity] = useState('');
   const [sex, setSex] = useState('');
   const [age, setAge] = useState('');
-  const [authToken, setAuthToken] = useState('');
   const [smsUuid, setSmsUuid] = useState('');
-
-  useEffect(() => {
-    AsyncStorage.getItem('token').then(value => {
-      setAuthToken(value);
-    });
-    console.log('auth', authToken);
-  }, []);
 
   const onboardingData = [
     {
@@ -57,13 +49,13 @@ const OnboardingScreens = (props) => {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
-                Authorization: authToken,
               },
               body: JSON.stringify({
                 phone: phoneNumber,
                 countryCode: '91',
               }),
             });
+            console.log('ph resp', response);
             if (response.ok) {
               const respData = await response.json();
               setSmsUuid(respData?.data?.smsUuid);
@@ -95,7 +87,6 @@ const OnboardingScreens = (props) => {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
-                Authorization: authToken,
               },
               body: JSON.stringify({
                 smsUuid: smsUuid,
@@ -208,6 +199,7 @@ const OnboardingScreens = (props) => {
         <CityDropdown getValue={city => setCity(city)} />
       ),
       btnFunction: function () {
+        console.log('city', city);
         setCurrentPageId(currentPageId + 1);
       },
     },
@@ -234,11 +226,17 @@ const OnboardingScreens = (props) => {
               sex: sex,
               city: city,
               age: age,
+              phone: phoneNumber,
+              countryCode: '91',
+              smsUuid: smsUuid,
             }),
           });
           console.log('signup resp', response);
           if (response.ok) {
-            navigation.replace('Home');
+            const jsonResponse = await response.json();
+            // console.log('js resp', jsonResponse);
+            AsyncStorage.setItem('token', jsonResponse?.user?.uuid);
+            navigation.replace('TakePictures');
           }
           // .then(response => {
           //   console.log('response', response);

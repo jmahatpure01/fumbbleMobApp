@@ -11,7 +11,7 @@ const DropdownList = ({
   // console.log(listItem);
   const handlePress = () => {
     onListPress(listItem);
-    // getValue(listItem);
+    getValue(listItem);
     closeDropdownOnPress(false);
   };
   return (
