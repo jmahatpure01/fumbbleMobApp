@@ -100,6 +100,7 @@ const TextInputField = ({
           ]}
           keyboardType={inputType}
           maxLength={maxLength}
+          returnKeyType='done'
         />
       </TouchableOpacity>
       {/* </View> */}
