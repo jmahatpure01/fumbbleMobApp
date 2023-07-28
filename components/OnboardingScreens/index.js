@@ -27,6 +27,7 @@ const OnboardingScreens = (props) => {
   const [sex, setSex] = useState('');
   const [age, setAge] = useState('');
   const [smsUuid, setSmsUuid] = useState('');
+  const [showOTP, setShowOTP] = useState('');
 
   const onboardingData = [
     {
@@ -59,6 +60,7 @@ const OnboardingScreens = (props) => {
             if (response.ok) {
               const respData = await response.json();
               setSmsUuid(respData?.data?.smsUuid);
+              setShowOTP(respData?.data?.otp);
               console.log('resp', respData);
               setCurrentPageId(currentPageId + 1);
             }
@@ -77,6 +79,7 @@ const OnboardingScreens = (props) => {
         <OnboardOTPinput
           value={otp}
           handleInputChange={value => setOtp(value)}
+          otpValue={showOTP}
         />
       ),
       btnFunction: async function () {
@@ -234,8 +237,9 @@ const OnboardingScreens = (props) => {
           console.log('signup resp', response);
           if (response.ok) {
             const jsonResponse = await response.json();
-            // console.log('js resp', jsonResponse);
+            console.log('js resp', jsonResponse);
             AsyncStorage.setItem('token', jsonResponse?.user?.uuid);
+            AsyncStorage.setItem('username', jsonResponse?.user?.username);
             navigation.replace('TakePictures');
           }
           // .then(response => {
