@@ -148,8 +148,26 @@ const OnboardingScreens = (props) => {
         }
       },
     },
+
     {
       id: 4,
+      btnText: 'Submit',
+      onboardComponent: <CityDropdown getValue={city => setCity(city)} />,
+      btnFunction: function () {
+        console.log('city', city);
+        !!city && setCurrentPageId(currentPageId + 1);
+      },
+    },
+    {
+      id: 5,
+      btnText: 'Submit',
+      onboardComponent: <InputSexDropdown getValue={sex => setSex(sex)} />,
+      btnFunction: function () {
+        setCurrentPageId(currentPageId + 1);
+      },
+    },
+    {
+      id: 6,
       btnText: 'Ready',
       onboardComponent: (
         <MotiText
@@ -167,49 +185,6 @@ const OnboardingScreens = (props) => {
           Perfect!{'\n'}Now this time to{'\n'} see, how you look
         </MotiText>
       ),
-      btnFunction: function () {
-        setCurrentPageId(currentPageId + 1);
-      },
-    },
-    // {
-    //   id: 2,
-    //   btnText: 'Submit',
-    //   onboardComponent: (
-    //     <TextInputField
-    //       inputFieldTitle="Full Name"
-    //       value={fullname}
-    //       handleInputChange={value => setFullname(value)}
-    //     />
-    //   ),
-    //   btnFunction: function () {
-    //     const re = /^[A-Za-z ]+$/;
-    //     if (fullname.length > 0 && re.test(fullname)) {
-    //       setCurrentPageId(currentPageId + 1);
-    //     } else {
-    //       setCurrentPageId(currentPageId);
-    //     }
-    //   },
-    // },
-    {
-      id: 5,
-      btnText: 'Submit',
-      onboardComponent: (
-        // <OnboardingScreenDropdown
-        //   dropdownTitle="City"
-        //   data={cityDropdownData}
-        //   getValue={city => setCity(city)}
-        // />
-        <CityDropdown getValue={city => setCity(city)} />
-      ),
-      btnFunction: function () {
-        console.log('city', city);
-        setCurrentPageId(currentPageId + 1);
-      },
-    },
-    {
-      id: 6,
-      btnText: 'Submit',
-      onboardComponent: <InputSexDropdown getValue={sex => setSex(sex)} />,
       btnFunction: async function () {
         try {
           const userInfo = {
@@ -247,12 +222,6 @@ const OnboardingScreens = (props) => {
             });
             
           }
-          // .then(response => {
-          //   console.log('response', response);
-          //   if (response.ok) {
-          //     navigation.replace('Home');
-          //   }
-          // });
         } catch (error) {
           console.log(error.stack)
           

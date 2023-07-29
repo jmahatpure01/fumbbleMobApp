@@ -44,9 +44,17 @@ const GoogleSignInButton = props => {
           if (json?.user?.face_recognition_status !== 'pending') {
             AsyncStorage.setItem('picsUploaded', 'true');
           }
-          navigation.replace('Home');
+          // navigation.replace('Home');
+          navigation.reset({
+            index: 0,
+            routes: [{name: 'Home'}],
+          });
         } else {
-          navigation.replace('Onboarding', {userInfo});
+          // navigation.replace('Onboarding');
+          navigation.reset({
+            index: 0,
+            routes: [{name: 'Onboarding', params: {userInfo}}],
+          });
         }
       }
     } catch (error) {

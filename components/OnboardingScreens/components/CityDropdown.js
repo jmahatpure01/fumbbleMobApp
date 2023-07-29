@@ -13,6 +13,7 @@ import DropdownList from './DropdownList';
 import {MotiView} from 'moti';
 import CONFIG from '../../../config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {debounce} from 'lodash';
 
 const CityDropdown = ({dropdownTitle, customStyle, getValue}) => {
   const [showDropdown, setShowDropdown] = useState(false);
@@ -33,29 +34,34 @@ const CityDropdown = ({dropdownTitle, customStyle, getValue}) => {
     },
   };
 
-  const handleDropdown = value => {
-    setSearchCity(value);
-    setShowDropdown(!showDropdown);
-  };
+  // const handleDropdown = value => {
+  //   setSearchCity(value);
+  //   setShowDropdown(!showDropdown);
+  // };
 
   useEffect(() => {
-    fetchData();
+    !!searchCity ? setShowDropdown(true) : setShowDropdown(false);
   }, [searchCity]);
 
-  const fetchData = async () => {
-    const token = await AsyncStorage.getItem('token');
-    const response = await fetch(CONFIG.SERVER_URL + `cities?q=${searchCity}`, {
-      method: 'GET',
-      headers: {
-        Authorization: token,
-      },
-    });
-    if (response.ok) {
-      const json = await response.json();
-      setCityData(json?.cities);
-      console.log('cities', cityData);
+  const fetchData = async value => {
+    setSearchCity(value);
+    if (value.length >= 3) {
+      const token = await AsyncStorage.getItem('token');
+      const response = await fetch(CONFIG.SERVER_URL + `cities?q=${value}`, {
+        method: 'GET',
+        headers: {
+          Authorization: token,
+        },
+      });
+      if (response.ok) {
+        const json = await response.json();
+        setCityData(json?.cities);
+        console.log('cities', cityData);
+      }
     }
   };
+
+  const delayFetchData = debounce(value => fetchData(value), 500);
 
   return (
     <MotiView
@@ -95,7 +101,8 @@ const CityDropdown = ({dropdownTitle, customStyle, getValue}) => {
         <TextInput
           style={[styles.dropdownBody]}
           defaultValue={dropdownValue}
-          onChangeText={value => handleDropdown(value)}
+          // onChangeText={value => handleDropdown(value)}
+          onChangeText={delayFetchData}
         />
       </TouchableOpacity>
       {showDropdown && (
