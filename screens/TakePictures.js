@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   Image,
   Alert,
+  SafeAreaView
 } from 'react-native';
 import {useCameraDevices, Camera} from 'react-native-vision-camera';
 import defaultStyles from '../styles/default.style';
@@ -133,7 +134,7 @@ const TakePictures = () => {
   }
 
   return (
-    <View style={defaultStyles.flexContainer}>
+    <SafeAreaView style={defaultStyles.flexContainer}>
       {photo ? (
         <View
           style={{
@@ -216,7 +217,7 @@ const TakePictures = () => {
       ) : (
         <></>
       )}
-    </View>
+    </SafeAreaView>
   );
 };
 
