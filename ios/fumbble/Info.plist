@@ -83,6 +83,14 @@
 		<string>Urbanist-SemiBoldItalic.ttf</string>
 		<string>Urbanist-Thin.ttf</string>
 		<string>Urbanist-ThinItalic.ttf</string>
+		<string>Unbounded-Black.ttf</string>
+		<string>Unbounded-Bold.ttf</string>
+		<string>Unbounded-ExtraBold.ttf</string>
+		<string>Unbounded-ExtraLight.ttf</string>
+		<string>Unbounded-Light.ttf</string>
+		<string>Unbounded-Medium.ttf</string>
+		<string>Unbounded-Regular.ttf</string>
+		<string>Unbounded-SemiBold.ttf</string>
 	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>

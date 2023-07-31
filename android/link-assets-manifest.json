@@ -2,6 +2,38 @@
   "migIndex": 1,
   "data": [
     {
+      "path": "assets/fonts/Unbounded-Black.ttf",
+      "sha1": "ef3cf461c53567f4641dd16f27f45b20a17d1142"
+    },
+    {
+      "path": "assets/fonts/Unbounded-Bold.ttf",
+      "sha1": "3e96c2bcdcd73787bc80d1439c2432553cefae5d"
+    },
+    {
+      "path": "assets/fonts/Unbounded-ExtraBold.ttf",
+      "sha1": "d7785650fd1d46921fc1d5265ecbcfde0d334132"
+    },
+    {
+      "path": "assets/fonts/Unbounded-ExtraLight.ttf",
+      "sha1": "c778686dc259e116bab21f5e2c98a44023a18801"
+    },
+    {
+      "path": "assets/fonts/Unbounded-Light.ttf",
+      "sha1": "55c9954e7de062a329a61bedf8d0fc005beedd53"
+    },
+    {
+      "path": "assets/fonts/Unbounded-Medium.ttf",
+      "sha1": "77e28754b43ab6b2a746e0de474b13ee78d7d38f"
+    },
+    {
+      "path": "assets/fonts/Unbounded-Regular.ttf",
+      "sha1": "3457dae803237835e1945b21f6e37091493bf903"
+    },
+    {
+      "path": "assets/fonts/Unbounded-SemiBold.ttf",
+      "sha1": "a8890d15a220c4b34f86fcf89d14ab99cc10b36d"
+    },
+    {
       "path": "assets/fonts/Urbanist-Black.ttf",
       "sha1": "d33f0dae39375bd0a709204bd801951886078e3c"
     },

@@ -21,7 +21,7 @@ const defaultStyles = StyleSheet.create({
   brandText: {
     fontSize: 36,
     color: '#5855D6',
-    fontFamily: 'WorkSans-Medium',
+    fontFamily: 'Unbounded-Medium',
     fontWeight: '500',
   },
   centerContainer: {
