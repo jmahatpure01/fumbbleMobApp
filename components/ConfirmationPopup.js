@@ -3,19 +3,8 @@ import {Image, StyleSheet, Text, View} from 'react-native';
 import Button from './Button';
 
 const ConfirmationPopup = props => {
-  console.log(props.image);
   return (
     <View style={styles.container}>
-      {/* <Image
-        source={{uri: props.image}}
-        style={{
-          zIndex: 20,
-          width: 200,
-          height: 200,
-          borderColor: 'grey',
-          borderWidth: 1,
-        }}
-      /> */}
       <View style={styles.textCont}>
         <Text style={styles.text}>{props.msg}</Text>
       </View>
