@@ -9,7 +9,6 @@ import {
 } from 'react-native';
 import RoomVideoBox from '../components/RoomVideoBox';
 import {isHost} from '../utility';
-// import {AutoScrollFlatList} from 'react-native-autoscroll-flatlist';
 
 const HostView = props => {
   const [participants, setParticipants] = React.useState([]);
@@ -139,7 +138,7 @@ const HostView = props => {
       // setMutedParticipants(tempMutedParticipants);
     }
   };
-  // Todo: Render a last element in participant list to refresh the list
+
   return (
     <View style={{flex: 1, flexDirection: 'column'}}>
       {participants.length > 0 ? (
@@ -147,20 +146,38 @@ const HostView = props => {
           ref={participantList}
           horizontal={true}
           style={styles.subscribersList}
-          data={participants}
-          renderItem={({item, index}) => (
-            <TouchableOpacity
-              key={'participants-' + index}
-              onPress={() => moveToHostList(index)}>
-              <RoomVideoBox
-                stream={item?.stream}
-                isSpeaking={speakingParticipants[index]}
-                isMuted={mutedParticipants[index]}
-                role={props.role}
-                style={{width: 180}}
-              />
-            </TouchableOpacity>
-          )}
+          data={[
+            ...participants,
+            participants.length === 7 ? {stream: 'next'} : undefined,
+          ]}
+          renderItem={({item, index}) =>
+            index === 7 ? (
+              <TouchableOpacity
+                key={'participants-' + index}
+                style={{
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: 180,
+                  height: '100%',
+                }}
+                onPress={() => props.getNextParticipantSet(participants)}>
+                <Text>Next 7 Participants</Text>
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity
+                key={'participants-' + index}
+                onPress={() => moveToHostList(index)}>
+                <RoomVideoBox
+                  stream={item?.stream}
+                  isSpeaking={speakingParticipants[index]}
+                  isMuted={mutedParticipants[index]}
+                  role={props.role}
+                  style={{width: 180}}
+                />
+              </TouchableOpacity>
+            )
+          }
           keyExtractor={item => item?.stream?.connection?.connectionId}
         />
       ) : (
