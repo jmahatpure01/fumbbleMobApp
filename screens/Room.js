@@ -383,6 +383,14 @@ export default class Room extends Component {
     this.setState({focusedParticipantIndex: index});
   };
 
+  broadCastFocusedParticipant = participant => {
+    this.state.session.signal({
+      data: participant.stream.connection,
+      to: [],
+      type: 'focusedParticipant',
+    });
+  };
+
   deleteSubscriber(stream) {
     var subscribers = Array.from(this.state.subscribers);
     const index = subscribers.indexOf(stream.streamManager, 0);
@@ -634,15 +642,11 @@ export default class Room extends Component {
     });
   }
 
-  reportUser = (user, imgUri) => {
+  reportUser = user => {
     const uuid = getUuidFromStream(user);
     const data = new FormData();
     data.append('participantId', uuid);
-    data.append('image', {
-      name: uuid,
-      type: 'image/png',
-      uri: imgUri,
-    });
+    this.state.session?.forceDisconnect(user);
     fetch(CONFIG.SERVER_URL + 'report', {
       method: 'POST',
       headers: {
@@ -652,12 +656,11 @@ export default class Room extends Component {
     });
   };
 
-  displayConfirmationForReport = (user, imgUri) => {
+  displayConfirmationForReport = user => {
     this.setState({
       showConfirmationMsg: true,
       confirmationMsg: 'Do you really want to report the user?',
-      yesBtnMethod: () => this.reportUser(user, imgUri),
-      capturedImage: imgUri,
+      yesBtnMethod: () => this.reportUser(user),
     });
   };
 
@@ -794,7 +797,6 @@ export default class Room extends Component {
             msg={this.state.confirmationMsg}
             yesBtnMethod={this.state.yesBtnMethod}
             noBtnMethod={this.state.noBtnMethod}
-            image={this.state.capturedImage}
           />
         ) : (
           <></>
