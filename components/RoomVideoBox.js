@@ -14,7 +14,6 @@ const {height} = Dimensions.get('window');
 import MicOff from './Svgs/MicOff';
 import {getNicknameTag} from '../utility';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import ViewShot from 'react-native-view-shot';
 
 const RoomVideoBox = props => {
   const [authUser, setAuthUser] = React.useState('');
@@ -34,16 +33,9 @@ const RoomVideoBox = props => {
     setShowOverflow(!showOverflow);
   };
 
-  const viewShot = React.createRef();
-
   const reportUser = () => {
     toggleOverflowList();
-    // if (viewShot.current) {
-    //   viewShot.current.capture().then(uri => {
-    //     console.log('uri', uri);
-    //     props.displayConfirmationForReport(props.stream, uri);
-    //   });
-    // }
+    props.displayConfirmationForReport(props.stream);
   };
 
   return (
@@ -92,7 +84,6 @@ const RoomVideoBox = props => {
         ) : (
           <></>
         )}
-        {/* <ViewShot ref={viewShot} options={{result: 'tmpfile'}}> */}
         <RTCView
           zOrder={0}
           objectFit="cover"
@@ -109,7 +100,6 @@ const RoomVideoBox = props => {
             },
           ]}
         />
-        {/* </ViewShot> */}
         <Text style={styles.name}>
           {authUser === getNicknameTag(props.stream)
             ? 'You'
