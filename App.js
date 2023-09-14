@@ -30,7 +30,10 @@ import UserInfo from './components/SearchScreens/UserInfo';
 import FloatingButtonBar from './components/FloatingButtonBar';
 import SplashScreen from 'react-native-splash-screen';
 import TakePictures from './screens/TakePictures';
-import RNScreenshotPrevent, { addListener } from 'react-native-screenshot-prevent';
+import RNScreenshotPrevent, {
+  addListener,
+} from 'react-native-screenshot-prevent';
+import RecordVideo from './screens/RecordVideo';
 
 function Home() {
   const tabBarVisibility = React.useContext(StateContext);
@@ -107,14 +110,14 @@ export default function App() {
   React.useEffect(() => {
     SplashScreen.hide();
     /* (IOS, Android) for android might be the only step to get secureView
-    * on IOS enables blurry view when app goes into inactive state
-    */
+     * on IOS enables blurry view when app goes into inactive state
+     */
     RNScreenshotPrevent.enabled(true);
 
-    /* (IOS) enableSecureView for IOS13+ 
-    * creates a hidden secureTextField which prevents Application UI capture on screenshots
-    */
-    if(!__DEV__) RNScreenshotPrevent.enableSecureView();
+    /* (IOS) enableSecureView for IOS13+
+     * creates a hidden secureTextField which prevents Application UI capture on screenshots
+     */
+    if (!__DEV__) RNScreenshotPrevent.enableSecureView();
   }, []);
 
   return (
@@ -149,6 +152,7 @@ export default function App() {
                       component={OnboardingScreens}
                     />
                     <Stack.Screen name="Room" component={Room} />
+                    <Stack.Screen name="RecordVideo" component={RecordVideo} />
                   </Stack.Navigator>
                 </NavigationContainer>
               </DispatchContext.Provider>

@@ -74,7 +74,7 @@ const RoomInfo = () => {
                 btnTitle="More"
                 customStyles="regular"
                 btnBackground="active"
-                pressHandler={() => navigation.navigate('Settings')}
+                pressHandler={() => navigation.navigate('RecordVideo')}
               />
             </View>
           ),
