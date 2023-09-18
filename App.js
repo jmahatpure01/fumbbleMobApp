@@ -34,6 +34,7 @@ import RNScreenshotPrevent, {
   addListener,
 } from 'react-native-screenshot-prevent';
 import RecordVideo from './screens/RecordVideo';
+import Reels from './screens/Reels';
 
 function Home() {
   const tabBarVisibility = React.useContext(StateContext);
@@ -54,7 +55,8 @@ function Home() {
       backBehavior="initialRoute"
       tabBarPosition="bottom"
       detachInactiveScreens={true}>
-      <Tab.Screen name="P2PRooms" component={P2PRoom} />
+      {/* <Tab.Screen name="P2PRooms" component={P2PRoom} /> */}
+      <Tab.Screen name="Reels" component={Reels} />
       <Tab.Screen name="Rooms" component={RoomList} />
       <Tab.Screen name="Profile" component={Profile} />
     </Tab.Navigator>
@@ -146,6 +148,7 @@ export default function App() {
                     {/* <Stack.Screen name="Trending" component={Trending} /> */}
                     <Stack.Screen name="UserProfile" component={UserProfile} />
                     <Stack.Screen name="UserInfo" component={UserInfo} />
+                    <Stack.Screen name="Reels" component={Reels} />
                     {/* <Stack.Screen name="Room_Invites" component={RoomInvitees} /> */}
                     <Stack.Screen
                       name="Onboarding"
