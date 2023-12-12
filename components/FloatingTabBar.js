@@ -31,7 +31,7 @@ const FloatingTabBar = ({state, descriptors, navigation}) => {
 
           let Icon = Logo;
           switch (route.name) {
-            case 'P2PRooms':
+            case 'Reels':
               Icon = Unlimited;
               break;
             case 'Rooms':

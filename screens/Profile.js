@@ -1,5 +1,13 @@
-import {Dimensions, Image, StyleSheet, Text, View} from 'react-native';
-import React, {useEffect, useState} from 'react';
+import {
+  Dimensions,
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  TouchableOpacity,
+} from 'react-native';
+import React, {useEffect, useRef, useState} from 'react';
 import RoomInfoTab from '../components/RoomDetails/RoomInfoTab';
 import CONFIG from '../config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -9,6 +17,9 @@ import FloatingTabBar from '../components/FloatingTabBar';
 import {useNavigation} from '@react-navigation/native';
 import {useFocusEffect} from '@react-navigation/native';
 import {UpdateFloatingButtonBarProps, DispatchContext} from '../context';
+import VideoCamera from '../components/Svgs/VideoCamera';
+import DynamicButton from '../components/BottomTab/components/DynamicButtons';
+import ClickButton from '../components/BottomTab/components/DynamicButtons';
 
 const {screenWidth, screenHeight} = Dimensions.get('screen');
 
@@ -53,6 +64,7 @@ const RoomInfo = () => {
     }
     setUsername(userName);
   };
+
   useEffect(() => {
     fetchUserData();
   }, []);
@@ -74,7 +86,7 @@ const RoomInfo = () => {
                 btnTitle="More"
                 customStyles="regular"
                 btnBackground="active"
-                pressHandler={() => navigation.navigate('RecordVideo')}
+                pressHandler={() => navigation.navigate('Settings')}
               />
             </View>
           ),
@@ -140,6 +152,7 @@ const RoomInfo = () => {
             />
           )}
           <Text style={styles.userName}>@{username}</Text>
+          <ClickButton />
         </View>
       </View>
       <View style={styles.tabs}>
@@ -148,6 +161,21 @@ const RoomInfo = () => {
           loadNextPage={currentPage => setCurrentPage(currentPage + 10)}
         />
       </View>
+      <Pressable
+        onPress={() => navigation.navigate('RecordVideo')}
+        style={{
+          position: 'absolute',
+          top: 25,
+          right: 15,
+          width: 50,
+          height: 30,
+          justifyContent: 'center',
+          alignItems: 'center',
+          borderRadius: 20,
+          backgroundColor: '#EEEEEE',
+        }}>
+        <VideoCamera />
+      </Pressable>
     </View>
   );
 };

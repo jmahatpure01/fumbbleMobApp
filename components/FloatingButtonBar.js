@@ -47,7 +47,7 @@ const FloatingButtonBar = props => {
           navigation.navigate('Home', {screen: navProps.name}),
       }}
       state={{
-        routes: [{name: 'P2PRooms'}, {name: 'Rooms'}, {name: 'Profile'}],
+        routes: [{name: 'Reels'}, {name: 'Rooms'}, {name: 'Profile'}],
         index: -1,
       }}
     />

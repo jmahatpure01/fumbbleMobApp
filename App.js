@@ -35,6 +35,7 @@ import RNScreenshotPrevent, {
 } from 'react-native-screenshot-prevent';
 import RecordVideo from './screens/RecordVideo';
 import Reels from './screens/Reels';
+import SaveReels from './components/BottomTab/SaveReels';
 
 function Home() {
   const tabBarVisibility = React.useContext(StateContext);
@@ -149,6 +150,7 @@ export default function App() {
                     <Stack.Screen name="UserProfile" component={UserProfile} />
                     <Stack.Screen name="UserInfo" component={UserInfo} />
                     <Stack.Screen name="Reels" component={Reels} />
+                    <Stack.Screen name="SaveReels" component={SaveReels} />
                     {/* <Stack.Screen name="Room_Invites" component={RoomInvitees} /> */}
                     <Stack.Screen
                       name="Onboarding"

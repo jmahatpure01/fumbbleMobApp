@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   ActivityIndicator,
   Dimensions,
+  TextInput,
 } from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {Camera, useCameraDevices} from 'react-native-vision-camera';
@@ -28,12 +29,13 @@ const RecordVideo = () => {
     requestPerm();
   }, []);
   const devices = useCameraDevices();
-  const device = devices.front;
+  const device = devices.back;
   const camera = React.createRef();
   const [video, setVideo] = useState(null);
   const [recording, setRecording] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [videoTitle, setVideoTitle] = useState('demo');
+  const [videoTitle, setVideoTitle] = useState('');
+  const [videoDescription, setVideoDescription] = useState('');
   const [serverResponse, setServerResponse] = useState('');
   const startVideoRecording = async () => {
     setRecording(true);
@@ -59,7 +61,7 @@ const RecordVideo = () => {
     const data = new FormData();
     const userName = await AsyncStorage.getItem('username');
     const token = await AsyncStorage.getItem('token');
-    if (userName && token && video) {
+    if (userName && token && video && videoTitle.length > 0) {
       const videoFile = await videoCompressor.compress(video, {
         compressionMethod: 'auto',
       });
@@ -69,6 +71,7 @@ const RecordVideo = () => {
         name: userName + videoTitle + 'vid.mp4',
         type: 'video/mp4',
       });
+      data.append('description', videoDescription);
       console.log('data', data.video);
       const response = await fetch(CONFIG.SERVER_URL + 'video', {
         method: 'POST',
@@ -106,23 +109,75 @@ const RecordVideo = () => {
       {video ? (
         <View
           style={{
+            flexDirection: 'column',
             zIndex: 1,
-            flexDirection: 'row',
             backgroundColor: 'rgba(0, 0, 0, 0.4)',
             padding: 10,
           }}>
-          <TouchableOpacity
+          <View
             style={{
-              width: '50%',
-              borderRightWidth: 1,
-              borderRightColor: 'white',
-            }}
-            onPress={sendToServer}>
-            <Text style={{textAlign: 'center'}}>Save</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={{width: '50%'}} onPress={discardVideo}>
-            <Text style={{textAlign: 'center'}}>Discard</Text>
-          </TouchableOpacity>
+              // zIndex: 1,
+              flexDirection: 'row',
+              // backgroundColor: 'rgba(0, 0, 0, 0.4)',
+              // padding: 10,
+            }}>
+            <TouchableOpacity
+              style={{
+                width: '50%',
+                borderRightWidth: 1,
+                borderRightColor: 'white',
+              }}
+              onPress={sendToServer}>
+              <Text style={{textAlign: 'center'}}>Save</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={{width: '50%'}} onPress={discardVideo}>
+              <Text style={{textAlign: 'center'}}>Discard</Text>
+            </TouchableOpacity>
+          </View>
+          <View>
+            <Text style={{paddingHorizontal: 10}}>Title</Text>
+            <TextInput
+              placeholder="Enter title.."
+              defaultValue={videoTitle}
+              onChangeText={val => setVideoTitle(val)}
+              style={{
+                color: '#FFFFFF',
+                fontSize: 12,
+                fontFamily: 'WorkSans-Regular',
+                fontWeight: '500',
+                width: '100%',
+                height: 35,
+                paddingHorizontal: 10,
+                borderWidth: 1,
+                borderColor: '#FFFFFF',
+                borderRadius: 10,
+                marginVertical: 10,
+              }}
+            />
+          </View>
+          <View>
+            <Text style={{paddingHorizontal: 10}}>Description</Text>
+            <TextInput
+              placeholder="Video Description........."
+              defaultValue={videoDescription}
+              onChangeText={val => setVideoDescription(val)}
+              multiline={true}
+              numberOfLines={4}
+              style={{
+                color: '#FFFFFF',
+                fontSize: 12,
+                fontFamily: 'WorkSans-Regular',
+                fontWeight: '500',
+                width: '100%',
+                paddingHorizontal: 10,
+                borderWidth: 1,
+                borderColor: '#FFFFFF',
+                borderRadius: 10,
+                marginVertical: 10,
+                textAlignVertical: 'top',
+              }}
+            />
+          </View>
         </View>
       ) : recording ? (
         <View
@@ -207,6 +262,7 @@ const RecordVideo = () => {
         style={{width: '100%', height: '100%', zIndex: 0}}
         device={device}
         isActive={!video}
+        audio={true}
         // isActive={!recording}
         video={true}
       />
