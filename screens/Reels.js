@@ -14,14 +14,19 @@ import CONFIG from '../config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import defaultStyles from '../styles/default.style';
 import Video from 'react-native-video';
-import {DispatchContext, UpdateFloatingButtonBarProps} from '../context';
+import {
+  GlobalDispatchContext,
+  GlobalStateContext,
+  UpdateFloatingButtonBarProps,
+} from '../context';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import Television from '../components/Svgs/Television';
 import Comment from '../components/Svgs/Comment';
 import Share from '../components/Svgs/Share';
 import Like from '../components/Svgs/Like';
 import ArrowDown from '../components/Svgs/ArrowDown';
-import DynamicButtons from '../components/BottomTab/components/DynamicButtons';
+// import DynamicButtons from '../components/BottomTab/components/DynamicButtons';
+import {HandGestureDetection} from '../components/HandGestureDetection';
 
 const Reels = () => {
   const navigation = useNavigation();
@@ -34,7 +39,8 @@ const Reels = () => {
   const updateFloatingButtonBarProps = React.useContext(
     UpdateFloatingButtonBarProps,
   );
-  const dispatch = React.useContext(DispatchContext);
+  const globalState = React.useContext(GlobalStateContext);
+  const globalDispatch = React.useContext(GlobalDispatchContext);
 
   useEffect(() => {
     fetchData();
@@ -61,68 +67,83 @@ const Reels = () => {
     }
   };
 
-  useFocusEffect(
-    React.useCallback(() => {
-      updateFloatingButtonBarProps({
-        type: 'change',
-        payload: {
-          children: (
-            <View style={styles.floatingbarContainer}>
-              {/* {!showFloatingBarOptions && (
-                <> */}
-              <Pressable>
-                <Image
-                  source={require('../assets/images/profileImg2.png')}
-                  style={styles.profileImg}
-                />
-              </Pressable>
-              {/* <View style={{width: 20, height: 20}}>
-                    <DynamicButtons
-                      singlePressHandler={setIsLiked(1)}
-                      doublePressHandler={setIsLiked(0)}
-                      pressAndHoldHandler={setShowFloatingBarOptions(false)}>
-                      <Like color={'black'} height={18} width={18} />
-                      </DynamicButtons>
-                    </View> */}
-              <Pressable>
-                <Like color={'black'} height={18} width={18} />
-              </Pressable>
-              <Pressable>
-                <Share color={'black'} height={18} width={18} />
-              </Pressable>
-              <Pressable>
-                <Comment color={'black'} height={18} width={18} />
-              </Pressable>
-              <Pressable onPress={() => navigation.navigate('SaveReels')}>
-                <ArrowDown color={'black'} height={18} width={18} />
-              </Pressable>
-              <Pressable>
-                <Television color={'black'} height={18} width={18} />
-              </Pressable>
-              {/* </>
-              )} */}
-            </View>
-          ),
-        },
-      });
+  const setFloatingBar = React.useCallback(() => {
+    updateFloatingButtonBarProps({
+      type: 'change',
+      payload: {
+        children: (
+          <View style={styles.floatingbarContainer}>
+            {/* {!showFloatingBarOptions && (
+              <> */}
+            <Pressable>
+              <Image
+                source={require('../assets/images/profileImg2.png')}
+                style={styles.profileImg}
+              />
+            </Pressable>
+            {/* <View style={{width: 20, height: 20}}>
+                  <DynamicButtons
+                    singlePressHandler={setIsLiked(1)}
+                    doublePressHandler={setIsLiked(0)}
+                    pressAndHoldHandler={setShowFloatingBarOptions(false)}>
+                    <Like color={'black'} height={18} width={18} />
+                    </DynamicButtons>
+                  </View> */}
+            <Pressable>
+              <Like color={'black'} height={18} width={18} />
+            </Pressable>
+            <Pressable>
+              <Share color={'black'} height={18} width={18} />
+            </Pressable>
+            <Pressable>
+              <Comment color={'black'} height={18} width={18} />
+            </Pressable>
+            <Pressable onPress={() => navigation.navigate('SaveReels')}>
+              <ArrowDown color={'black'} height={18} width={18} />
+            </Pressable>
+            <Pressable
+              onPress={() => {
+                globalDispatch({
+                  tvMode: !Boolean(globalState?.tvMode),
+                });
+                setFloatingBar();
+              }}
+              style={{
+                backgroundColor: globalState?.tvMode ? '#5855D6' : 'white',
+                padding: 5,
+                borderRadius: 45,
+              }}>
+              <Television
+                color={globalState?.tvMode ? 'white' : 'black'}
+                height={18}
+                width={18}
+              />
+            </Pressable>
+            {/* </>
+            )} */}
+          </View>
+        ),
+      },
+    });
 
-      // why fetched data here??
-      fetchData();
+    // why fetched data here??
+    fetchData();
 
-      const swipeStart = navigation.addListener('swipeStart', () => {
-        dispatch({type: 'change'});
-      });
-      const swipeStop = navigation.addListener('swipeEnd', () => {
-        dispatch({type: 'change'});
-      });
-      const blur = navigation.addListener('blur', () => {
-        swipeStart();
-        swipeStop();
-      });
+    const swipeStart = navigation.addListener('swipeStart', () => {
+      globalState?.changeSlide(1);
+    });
+    const swipeStop = navigation.addListener('swipeEnd', () => {
+      globalState?.changeSlide(0);
+    });
+    const blur = navigation.addListener('blur', () => {
+      swipeStart();
+      swipeStop();
+    });
 
-      return blur;
-    }, [dispatch, navigation, updateFloatingButtonBarProps]),
-  );
+    return blur;
+  }, [globalState?.changeSlide, navigation, updateFloatingButtonBarProps]);
+
+  useFocusEffect(setFloatingBar);
 
   // if (loading) {
   //   return (
@@ -156,6 +177,11 @@ const Reels = () => {
           )
         }
         style={{height: '100%'}}
+      />
+
+      <HandGestureDetection
+        nextReel={() => setCurrentPlaying(Number(currentPlaying) + 1)}
+        prevReel={() => setCurrentPlaying(Number(currentPlaying) - 1)}
       />
     </View>
   );

@@ -1,46 +1,12 @@
 import React from 'react';
-import {View, StyleSheet, Text, Dimensions} from 'react-native';
-import Swipeable from 'react-native-gesture-handler/Swipeable';
-import {
-  DispatchContext,
-  StateContext,
-  FloatingButtonBarProps,
-} from '../context';
-import Animated, {FadeInRight, FadeOutRight} from 'react-native-reanimated';
+import {View, StyleSheet} from 'react-native';
 import FloatingTabBar from './FloatingTabBar';
 import {useNavigation} from '@react-navigation/native';
 
 const FloatingButtonBar = props => {
-  const dispatch = React.useContext(DispatchContext);
-  const state = React.useContext(StateContext);
-  const propsContext = React.useContext(FloatingButtonBarProps);
   const navigation = useNavigation();
-  const {width} = Dimensions.get('window');
-  const swipeLeft = () => {
-    dispatch({type: 'change'});
-  };
 
-  return !state ? (
-    <Animated.View
-      style={[styles.floatingContainer, props.style]}
-      entering={FadeInRight}
-      exiting={FadeOutRight}>
-      <Swipeable
-        childrenContainerStyle={{
-          display: 'flex',
-          flexDirection: 'row',
-          height: '100%',
-          width: props.swipableWidth,
-          justifyContent: 'space-between',
-        }}
-        renderLeftActions={() => (
-          <View style={{backgroundColor: 'transparent', width: 100}}></View>
-        )}
-        onSwipeableWillOpen={dir => (dir === 'left' ? swipeLeft() : null)}>
-        {props.children || propsContext.children}
-      </Swipeable>
-    </Animated.View>
-  ) : (
+  return (
     <FloatingTabBar
       navigation={{
         navigate: navProps =>
@@ -50,6 +16,7 @@ const FloatingButtonBar = props => {
         routes: [{name: 'Reels'}, {name: 'Rooms'}, {name: 'Profile'}],
         index: -1,
       }}
+      children={props.children}
     />
   );
 };

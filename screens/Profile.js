@@ -16,10 +16,10 @@ import RectangularButtons from '../components/BottomTab/components/RectangularBu
 import FloatingTabBar from '../components/FloatingTabBar';
 import {useNavigation} from '@react-navigation/native';
 import {useFocusEffect} from '@react-navigation/native';
-import {UpdateFloatingButtonBarProps, DispatchContext} from '../context';
+import {GlobalStateContext, UpdateFloatingButtonBarProps} from '../context';
 import VideoCamera from '../components/Svgs/VideoCamera';
-import DynamicButton from '../components/BottomTab/components/DynamicButtons';
-import ClickButton from '../components/BottomTab/components/DynamicButtons';
+// import DynamicButton from '../components/BottomTab/components/DynamicButtons';
+// import ClickButton from '../components/BottomTab/components/DynamicButtons';
 
 const {screenWidth, screenHeight} = Dimensions.get('screen');
 
@@ -33,7 +33,7 @@ const RoomInfo = () => {
   const updateFloatingButtonBarProps = React.useContext(
     UpdateFloatingButtonBarProps,
   );
-  const dispatch = React.useContext(DispatchContext);
+  const globalState = React.useContext(GlobalStateContext);
 
   const fetchUserData = async () => {
     const token = await AsyncStorage.getItem('token');
@@ -94,10 +94,10 @@ const RoomInfo = () => {
       });
       fetchUserData();
       const swipeStart = navigation.addListener('swipeStart', () => {
-        dispatch({type: 'change'});
+        globalState?.changeSlide(1);
       });
       const swipeStop = navigation.addListener('swipeEnd', () => {
-        dispatch({type: 'change'});
+        globalState?.changeSlide(0);
       });
       const blur = navigation.addListener('blur', () => {
         swipeStart();
@@ -105,7 +105,7 @@ const RoomInfo = () => {
       });
 
       return blur;
-    }, [dispatch, navigation, updateFloatingButtonBarProps]),
+    }, [globalState?.changeSlide, navigation, updateFloatingButtonBarProps]),
   );
 
   // useEffect(() => {
@@ -152,7 +152,7 @@ const RoomInfo = () => {
             />
           )}
           <Text style={styles.userName}>@{username}</Text>
-          <ClickButton />
+          {/* <ClickButton /> */}
         </View>
       </View>
       <View style={styles.tabs}>

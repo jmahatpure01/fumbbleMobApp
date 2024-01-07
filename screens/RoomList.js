@@ -7,43 +7,63 @@ import Button from '../components/Button';
 import Trending from '../components/Trending';
 import RoundButton from '../components/BottomTab/components/RoundButton';
 import Search from '../components/Svgs/Search';
-import {UpdateFloatingButtonBarProps, DispatchContext} from '../context';
+import {UpdateFloatingButtonBarProps, GlobalStateContext} from '../context';
 import ToggleButton from '../components/ToggleButton';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
 
-export default class RoomList extends Component {
-  constructor(props) {
-    super(props);
-  }
-  render() {
-    return (
-      <UpdateFloatingButtonBarProps.Consumer>
-        {updateFloatingButtonBarProps => (
-          <DispatchContext.Consumer>
-            {dispatch => (
-              <RoomListInner
-                updateFloatingButtonBarProps={updateFloatingButtonBarProps}
-                dispatch={dispatch}
-                {...this.props}
+const RoomList = props => {
+  const updateFloatingButtonBarProps = React.useContext(
+    UpdateFloatingButtonBarProps,
+  );
+  const globalState = React.useContext(GlobalStateContext);
+  const navigation = useNavigation();
+  const [role, setRole] = React.useState('SUBSCRIBER');
+
+  useFocusEffect(
+    React.useCallback(() => {
+      updateFloatingButtonBarProps({
+        type: 'change',
+        payload: {
+          children: (
+            <View style={styles.container}>
+              <ToggleButton
+                handlePress={this.switchConnection}
+                currentValue={role}
               />
-            )}
-          </DispatchContext.Consumer>
-        )}
-      </UpdateFloatingButtonBarProps.Consumer>
-    );
-  }
-}
+              <RoundButton
+                btnBackground="dark"
+                handlePress={() => navigation.navigate('SearchRoom')}>
+                <Search style={styles.icon} />
+              </RoundButton>
+            </View>
+          ),
+        },
+      });
+
+      const swipeStart = navigation.addListener('swipeStart', () => {
+        globalState?.changeSlide(1);
+      });
+      const swipeStop = navigation.addListener('swipeEnd', () => {
+        globalState?.changeSlide(0);
+      });
+      const blur = navigation.addListener('blur', () => {
+        swipeStart();
+        swipeStop();
+      });
+
+      return blur;
+    }, [globalState?.changeSlide, navigation, updateFloatingButtonBarProps]),
+  );
+
+  return <RoomListInner {...props} role={role} setRole={setRole} />;
+};
 class RoomListInner extends Component {
   constructor(props) {
     super(props);
     this.state = {
       rooms: [],
-      role: 'SUBSCRIBER',
       checkChange: 0,
     };
-    this.focusListener = null;
-    this.swipeStart = null;
-    this.swipeStop = null;
-    this.blurListener = null;
   }
 
   async componentDidMount() {
@@ -65,60 +85,9 @@ class RoomListInner extends Component {
           console.log(response);
         }
       }
-      this.setFloatingBarContext();
-      this.focusListener = this.props.navigation.addListener('focus', () => {
-        this.setFloatingBarContext();
-        this.swipeStart = this.props.navigation.addListener(
-          'swipeStart',
-          () => {
-            this.props.dispatch({type: 'change'});
-          },
-        );
-        this.swipeStop = this.props.navigation.addListener('swipeEnd', () => {
-          this.props.dispatch({type: 'change'});
-        });
-      });
-      this.swipeStart = this.props.navigation.addListener('swipeStart', () => {
-        this.props.dispatch({type: 'change'});
-      });
-      this.swipeStop = this.props.navigation.addListener('swipeEnd', () => {
-        this.props.dispatch({type: 'change'});
-      });
-      this.blurListener = this.props.navigation.addListener('blur', () => {
-        this.swipeStart && this.swipeStart();
-        this.swipeStop && this.swipeStop();
-      });
     } catch (err) {
       console.log(err);
     }
-  }
-
-  componentWillUnmount() {
-    this.focusListener && this.focusListener();
-    this.swipeStart && this.swipeStart();
-    this.swipeStop && this.swipeStop();
-    this.blurListener && this.blurListener();
-  }
-
-  setFloatingBarContext() {
-    this.props.updateFloatingButtonBarProps({
-      type: 'change',
-      payload: {
-        children: (
-          <View style={styles.container}>
-            <ToggleButton
-              handlePress={this.switchConnection}
-              currentValue={this.state.role}
-            />
-            <RoundButton
-              btnBackground="dark"
-              handlePress={() => this.props.navigation.navigate('SearchRoom')}>
-              <Search style={styles.icon} />
-            </RoundButton>
-          </View>
-        ),
-      },
-    });
   }
 
   async componentDidUpdate(prevProps, prevState) {
@@ -151,7 +120,7 @@ class RoomListInner extends Component {
     // console.log('role', this.state.role);
     this.setState(
       {
-        role: this.state.role === 'PUBLISHER' ? 'SUBSCRIBER' : 'PUBLISHER',
+        role: this.props.role === 'PUBLISHER' ? 'SUBSCRIBER' : 'PUBLISHER',
       },
       // () => this.setFloatingBarContext(),
     );
@@ -184,7 +153,7 @@ class RoomListInner extends Component {
             }))
           }
           checkChange={this.state.checkChange}
-          role={this.state.role}
+          role={this.props.role}
         />
       </View>
     );
@@ -208,3 +177,5 @@ const styles = StyleSheet.create({
     height: 14,
   },
 });
+
+export default RoomList;

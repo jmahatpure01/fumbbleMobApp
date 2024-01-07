@@ -1,6 +1,6 @@
 import {createContext} from 'react';
 
-export const StateContext = createContext(null);
-export const DispatchContext = createContext(null);
 export const FloatingButtonBarProps = createContext({});
 export const UpdateFloatingButtonBarProps = createContext(null);
+export const GlobalStateContext = createContext({});
+export const GlobalDispatchContext = createContext(null);

@@ -1,4 +1,20 @@
 {
   "name": "fumbble",
-  "displayName": "Fumbble"
+  "displayName": "Fumbble",
+  "expo": {
+    "plugins": ["react-native-vision-camera", "expo-camera"],
+    "android": {
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "package": "com.fumbble"
+    },
+    "ios": {
+      "infoPlist": {
+        "NSCameraUsageDescription": "Allow $(PRODUCT_NAME) to access your camera"
+      },
+      "bundleIdentifier": "com.fumbble"
+    }
+  }
 }

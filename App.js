@@ -17,17 +17,16 @@ import Profile from './screens/Profile';
 import BottomTab from './components/BottomTab';
 import Trending from './components/Trending';
 import {
-  StateContext,
-  DispatchContext,
   FloatingButtonBarProps,
   UpdateFloatingButtonBarProps,
+  GlobalDispatchContext,
+  GlobalStateContext,
 } from './context';
 import SearchRoom from './components/SearchScreens/SearchRoom';
 import SearchUser from './components/SearchScreens/SearchUser';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 import Settings from './screens/Settings';
 import UserInfo from './components/SearchScreens/UserInfo';
-import FloatingButtonBar from './components/FloatingButtonBar';
 import SplashScreen from 'react-native-splash-screen';
 import TakePictures from './screens/TakePictures';
 import RNScreenshotPrevent, {
@@ -36,19 +35,13 @@ import RNScreenshotPrevent, {
 import RecordVideo from './screens/RecordVideo';
 import Reels from './screens/Reels';
 import SaveReels from './components/BottomTab/SaveReels';
+import merge from 'lodash/merge';
 
 function Home() {
-  const tabBarVisibility = React.useContext(StateContext);
   return (
     <Tab.Navigator
       // eslint-disable-next-line react/no-unstable-nested-components
-      tabBar={props =>
-        tabBarVisibility ? (
-          <FloatingTabBar {...props} />
-        ) : (
-          <FloatingButtonBar {...props} />
-        )
-      }
+      tabBar={props => <FloatingTabBar {...props} />}
       screenOptions={{
         headerShown: false,
       }}
@@ -81,25 +74,14 @@ const myTheme = {
 };
 
 export default function App() {
+  const [globalState, setGlobalState] = React.useState({});
+
+  const globalDispatch = newState => {
+    setGlobalState(merge(globalState, newState));
+  };
   const errorHandler = (error, stackTrace) => {
     Alert.alert(error.message, JSON.stringify(stackTrace));
   };
-
-  const initialValue = false;
-  function visibilityReducer(visibility, action) {
-    switch (action.type) {
-      case 'change': {
-        return !visibility;
-      }
-      default: {
-        throw Error('Unknown action: ' + action.type);
-      }
-    }
-  }
-  const [tabBarVisibility, dispatch] = React.useReducer(
-    visibilityReducer,
-    initialValue,
-  );
 
   const [floatingButtonBarProps, updateFloatingButtonBarProps] =
     React.useReducer((props, action) => {
@@ -126,11 +108,11 @@ export default function App() {
   return (
     <ErrorBoundary onError={errorHandler}>
       <GestureHandlerRootView style={{flex: 1}}>
-        <FloatingButtonBarProps.Provider value={floatingButtonBarProps}>
-          <UpdateFloatingButtonBarProps.Provider
-            value={updateFloatingButtonBarProps}>
-            <StateContext.Provider value={tabBarVisibility}>
-              <DispatchContext.Provider value={dispatch}>
+        <GlobalDispatchContext.Provider value={globalDispatch}>
+          <GlobalStateContext.Provider value={globalState}>
+            <FloatingButtonBarProps.Provider value={floatingButtonBarProps}>
+              <UpdateFloatingButtonBarProps.Provider
+                value={updateFloatingButtonBarProps}>
                 <NavigationContainer theme={myTheme}>
                   <Stack.Navigator
                     screenOptions={{headerShown: false}}
@@ -160,10 +142,10 @@ export default function App() {
                     <Stack.Screen name="RecordVideo" component={RecordVideo} />
                   </Stack.Navigator>
                 </NavigationContainer>
-              </DispatchContext.Provider>
-            </StateContext.Provider>
-          </UpdateFloatingButtonBarProps.Provider>
-        </FloatingButtonBarProps.Provider>
+              </UpdateFloatingButtonBarProps.Provider>
+            </FloatingButtonBarProps.Provider>
+          </GlobalStateContext.Provider>
+        </GlobalDispatchContext.Provider>
       </GestureHandlerRootView>
     </ErrorBoundary>
   );
