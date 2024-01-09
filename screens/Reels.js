@@ -67,21 +67,22 @@ const Reels = () => {
     }
   };
 
-  const setFloatingBar = React.useCallback(() => {
-    updateFloatingButtonBarProps({
-      type: 'change',
-      payload: {
-        children: (
-          <View style={styles.floatingbarContainer}>
-            {/* {!showFloatingBarOptions && (
+  const setFloatingBar = React.useCallback(
+    (shouldFetchData = true) => {
+      updateFloatingButtonBarProps({
+        type: 'change',
+        payload: {
+          children: (
+            <View style={styles.floatingbarContainer}>
+              {/* {!showFloatingBarOptions && (
               <> */}
-            <Pressable>
-              <Image
-                source={require('../assets/images/profileImg2.png')}
-                style={styles.profileImg}
-              />
-            </Pressable>
-            {/* <View style={{width: 20, height: 20}}>
+              <Pressable>
+                <Image
+                  source={require('../assets/images/profileImg2.png')}
+                  style={styles.profileImg}
+                />
+              </Pressable>
+              {/* <View style={{width: 20, height: 20}}>
                   <DynamicButtons
                     singlePressHandler={setIsLiked(1)}
                     doublePressHandler={setIsLiked(0)}
@@ -89,59 +90,73 @@ const Reels = () => {
                     <Like color={'black'} height={18} width={18} />
                     </DynamicButtons>
                   </View> */}
-            <Pressable>
-              <Like color={'black'} height={18} width={18} />
-            </Pressable>
-            <Pressable>
-              <Share color={'black'} height={18} width={18} />
-            </Pressable>
-            <Pressable>
-              <Comment color={'black'} height={18} width={18} />
-            </Pressable>
-            <Pressable onPress={() => navigation.navigate('SaveReels')}>
-              <ArrowDown color={'black'} height={18} width={18} />
-            </Pressable>
-            <Pressable
-              onPress={() => {
-                globalDispatch({
-                  tvMode: !Boolean(globalState?.tvMode),
-                });
-                setFloatingBar();
-              }}
-              style={{
-                backgroundColor: globalState?.tvMode ? '#5855D6' : 'white',
-                padding: 5,
-                borderRadius: 45,
-              }}>
-              <Television
-                color={globalState?.tvMode ? 'white' : 'black'}
-                height={18}
-                width={18}
-              />
-            </Pressable>
-            {/* </>
+              <Pressable>
+                <Like color={'black'} height={18} width={18} />
+              </Pressable>
+              <Pressable>
+                <Share color={'black'} height={18} width={18} />
+              </Pressable>
+              <Pressable>
+                <Comment color={'black'} height={18} width={18} />
+              </Pressable>
+              <Pressable onPress={() => navigation.navigate('SaveReels')}>
+                <ArrowDown color={'black'} height={18} width={18} />
+              </Pressable>
+              <Pressable
+                onPress={() => {
+                  globalDispatch({
+                    tvMode: !Boolean(globalState?.tvMode),
+                  });
+                  setTimeout(() => {
+                    globalDispatch({
+                      tvMode: !Boolean(globalState?.tvMode),
+                    });
+                  }, 1);
+                  setTimeout(() => {
+                    globalDispatch({
+                      tvMode: !Boolean(globalState?.tvMode),
+                    });
+                    setFloatingBar(false);
+                  }, 1);
+                }}
+                style={{
+                  backgroundColor: globalState?.tvMode ? '#5855D6' : 'white',
+                  padding: 5,
+                  borderRadius: 45,
+                }}>
+                <Television
+                  color={globalState?.tvMode ? 'white' : 'black'}
+                  height={18}
+                  width={18}
+                />
+              </Pressable>
+              {/* </>
             )} */}
-          </View>
-        ),
-      },
-    });
+            </View>
+          ),
+        },
+      });
 
-    // why fetched data here??
-    fetchData();
+      // why fetched data here??
+      if (shouldFetchData) {
+        fetchData();
+      }
 
-    const swipeStart = navigation.addListener('swipeStart', () => {
-      globalState?.changeSlide(1);
-    });
-    const swipeStop = navigation.addListener('swipeEnd', () => {
-      globalState?.changeSlide(0);
-    });
-    const blur = navigation.addListener('blur', () => {
-      swipeStart();
-      swipeStop();
-    });
+      const swipeStart = navigation.addListener('swipeStart', () => {
+        globalState?.changeSlide(1);
+      });
+      const swipeStop = navigation.addListener('swipeEnd', () => {
+        globalState?.changeSlide(0);
+      });
+      const blur = navigation.addListener('blur', () => {
+        swipeStart();
+        swipeStop();
+      });
 
-    return blur;
-  }, [globalState?.changeSlide, navigation, updateFloatingButtonBarProps]);
+      return blur;
+    },
+    [globalState?.changeSlide, navigation, updateFloatingButtonBarProps],
+  );
 
   useFocusEffect(setFloatingBar);
 
@@ -182,6 +197,7 @@ const Reels = () => {
       <HandGestureDetection
         nextReel={() => setCurrentPlaying(Number(currentPlaying) + 1)}
         prevReel={() => setCurrentPlaying(Number(currentPlaying) - 1)}
+        tvMode={globalState?.tvMode}
       />
     </View>
   );
