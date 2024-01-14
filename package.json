@@ -29,6 +29,7 @@
     "expo": "^49.0.21",
     "expo-camera": "~13.4.4",
     "expo-gl": "~13.0.1",
+    "fingerpose": "^0.1.0",
     "lodash": "^4.17.21",
     "lodash.debounce": "^4.0.8",
     "moti": "^0.24.2",

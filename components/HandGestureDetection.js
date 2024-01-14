@@ -8,6 +8,35 @@ import {GlobalDispatchContext, GlobalStateContext} from '../context';
 const TensorCamera = cameraWithTensors(Camera);
 const {width, height} = Dimensions.get('window');
 import debounce from 'lodash/debounce';
+import fp from 'fingerpose';
+
+const thumbsDownGesture = new fp.GestureDescription('thumbs_down');
+thumbsDownGesture.addCurl(fp.Finger.Thumb, fp.FingerCurl.NoCurl);
+thumbsDownGesture.addDirection(
+  fp.Finger.Thumb,
+  fp.FingerDirection.VerticalDown,
+  1.0,
+);
+thumbsDownGesture.addDirection(
+  fp.Finger.Thumb,
+  fp.FingerDirection.DiagonalDownLeft,
+  0.9,
+);
+thumbsDownGesture.addDirection(
+  fp.Finger.Thumb,
+  fp.FingerDirection.DiagonalDownRight,
+  0.9,
+);
+// do this for all other fingers
+for (let finger of [
+  fp.Finger.Index,
+  fp.Finger.Middle,
+  fp.Finger.Ring,
+  fp.Finger.Pinky,
+]) {
+  thumbsDownGesture.addCurl(finger, fp.FingerCurl.FullCurl, 1.0);
+  thumbsDownGesture.addCurl(finger, fp.FingerCurl.HalfCurl, 0.9);
+}
 
 export const HandGestureDetection = ({nextReel, prevReel, tvMode}) => {
   const camera = React.createRef();
@@ -29,13 +58,20 @@ export const HandGestureDetection = ({nextReel, prevReel, tvMode}) => {
     };
     requestPerm();
 
+    const knownGestures = [
+      fp.Gestures.VictoryGesture,
+      fp.Gestures.ThumbsUpGesture,
+      thumbsDownGesture,
+    ];
+    const GE = new fp.GestureEstimator(knownGestures);
+    globalDispatch({gestureEstimator: GE});
     const createPoseDetector = async () => {
       await tf.ready();
       const localDetector = await handPoseDetection.createDetector(
         model,
         detectorConfig,
       );
-      globalDispatch({handPoseDetector: localDetector, ...globalState});
+      globalDispatch({handPoseDetector: localDetector});
       console.log('detector ready');
     };
     if (!globalState?.handPoseDetector) {
@@ -43,94 +79,76 @@ export const HandGestureDetection = ({nextReel, prevReel, tvMode}) => {
     }
   }, []);
 
-  const handleCameraStream = React.useCallback(
-    (images, updatePreview, gl) => {
-      console.log('camera ready');
-      const loop = async () => {
-        const nextImageTensor = images.next().value;
+  const handleCameraStream = (images, updatePreview, gl) => {
+    console.log('camera ready');
+    const loop = async () => {
+      const nextImageTensor = images.next().value;
 
-        if (globalState?.handPoseDetector) {
-          globalState.handPoseDetector
-            .estimateHands(nextImageTensor)
-            .then(hands => {
-              // debounce(() => {
-              if (hands.length && hands[0].score > 0.8) {
-                const xArr = [];
-                const yArr = [];
-                hands[0].keypoints?.forEach(point => {
-                  if (point.name.includes('tip')) {
-                    console.log(point.name, point.x, point.y);
-                    xArr.push(point.x);
-                    yArr.push(point.y);
-                  }
+      if (globalState?.handPoseDetector) {
+        globalState.handPoseDetector
+          .estimateHands(nextImageTensor)
+          .then(hands => {
+            if (hands.length && hands[0].score > 0.9) {
+              const xArr = [];
+              const yArr = [];
+
+              const landmarks = [];
+              hands[0].keypoints3D?.forEach(point => {
+                landmarks.push([point.x, point.y, point.z]);
+              });
+              const est = globalState?.gestureEstimator.estimate(landmarks, 9);
+              // console.log(est);
+              if (est.gestures.length > 0) {
+                // find gesture with highest match score
+                let result = est.gestures.reduce((p, c) => {
+                  return p.score > c.score ? p : c;
                 });
-
-                if (
-                  (xArr[0] > xArr[1] &&
-                    xArr[1] > xArr[2] &&
-                    xArr[2] > xArr[3] &&
-                    xArr[3] > xArr[4]) ||
-                  (xArr[0] < xArr[1] &&
-                    xArr[1] < xArr[2] &&
-                    xArr[2] < xArr[3] &&
-                    xArr[3] < xArr[4])
-                ) {
-                  // decreasing or increasing x
-                  console.log(yArr[0], Math.max(...yArr));
-                  if (yArr[0] === Math.max(...yArr)) {
-                    // 0th(thumb) y is max
-                    console.log('plain palm pose');
-                    // pause
-                  }
-                } else if (
-                  yArr[1] + yArr[2] < yArr[3] + yArr[4] ||
-                  yArr[1] + yArr[2] > yArr[3] + yArr[4]
-                ) {
-                  // 2 fingers sign
-                  console.log('2 finger sign');
-                  // nextReel
-                } else if (yArr[1] === Math.min(...yArr)) {
-                  // index finger pointing
-                  console.log('index finger sign');
+                console.log(result);
+                if (result.name === 'thumbs_up') {
                   // prevReel
+                } else if (result.name === 'thumbs_down') {
+                  // nextReel
+                } else {
+                  // pause
                 }
               }
-              // }, 500)();
-              tf.dispose([nextImageTensor]);
-            });
-        }
+            }
+          });
+        tf.dispose([nextImageTensor]);
+      }
 
-        requestAnimationFrame(loop);
-      };
-      loop();
-    },
-    [tvMode, globalState?.handPoseDetector],
-  );
+      requestAnimationFrame(loop);
+    };
+    loop();
+  };
   console.log('detector', Boolean(globalState?.handPoseDetector), tvMode);
+
   return (
     <View>
-      {tvMode ? (
-        <TensorCamera
-          ref={camera}
-          type={Camera.Constants.Type.front}
-          style={{
-            zIndex: 2,
-            width: width,
-            height: height,
-            opacity: 0,
-            position: 'absolute',
-          }}
-          useCamera2Api
-          // Tensor related props
-          resizeHeight={200}
-          resizeWidth={152}
-          resizeDepth={3}
-          onReady={handleCameraStream}
-          autorender={false}
-          autoFocus
-          focusDepth={0.9}
-        />
-      ) : null}
+      <TensorCamera
+        key={(
+          Boolean(globalState?.handPoseDetector) && Boolean(tvMode)
+        ).toString()}
+        ref={camera}
+        type={Camera.Constants.Type.front}
+        style={{
+          zIndex: 0,
+          width: width,
+          height: height,
+          opacity: 0,
+          position: 'absolute',
+        }}
+        useCamera2Api
+        // Tensor related props
+        resizeHeight={200}
+        resizeWidth={152}
+        resizeDepth={3}
+        onReady={handleCameraStream}
+        onCameraReady={() => console.log('expo camera ready')}
+        autorender={false}
+        autoFocus
+        focusDepth={0.9}
+      />
     </View>
   );
 };

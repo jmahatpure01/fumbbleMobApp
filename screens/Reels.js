@@ -107,17 +107,7 @@ const Reels = () => {
                   globalDispatch({
                     tvMode: !Boolean(globalState?.tvMode),
                   });
-                  setTimeout(() => {
-                    globalDispatch({
-                      tvMode: !Boolean(globalState?.tvMode),
-                    });
-                  }, 1);
-                  setTimeout(() => {
-                    globalDispatch({
-                      tvMode: !Boolean(globalState?.tvMode),
-                    });
-                    setFloatingBar(false);
-                  }, 1);
+                  setFloatingBar(false);
                 }}
                 style={{
                   backgroundColor: globalState?.tvMode ? '#5855D6' : 'white',
