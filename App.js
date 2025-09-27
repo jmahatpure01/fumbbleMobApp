@@ -36,6 +36,7 @@ import RecordVideo from './screens/RecordVideo';
 import Reels from './screens/Reels';
 import SaveReels from './components/BottomTab/SaveReels';
 import merge from 'lodash/merge';
+import Chat from './screens/Chat';
 
 function Home() {
   return (
@@ -140,6 +141,7 @@ export default function App() {
                     />
                     <Stack.Screen name="Room" component={Room} />
                     <Stack.Screen name="RecordVideo" component={RecordVideo} />
+                    <Stack.Screen name="Chat" component={Chat} />
                   </Stack.Navigator>
                 </NavigationContainer>
               </UpdateFloatingButtonBarProps.Provider>

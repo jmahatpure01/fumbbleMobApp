@@ -20,6 +20,8 @@ import {GlobalStateContext, UpdateFloatingButtonBarProps} from '../context';
 import VideoCamera from '../components/Svgs/VideoCamera';
 // import DynamicButton from '../components/BottomTab/components/DynamicButtons';
 // import ClickButton from '../components/BottomTab/components/DynamicButtons';
+import {UpdateFloatingButtonBarProps, DispatchContext} from '../context';
+import Chat from '../components/Svgs/Chat';
 
 const {screenWidth, screenHeight} = Dimensions.get('screen');
 
@@ -138,6 +140,11 @@ const RoomInfo = () => {
   // },[])
   return (
     <View style={styles.container}>
+      <TouchableOpacity
+        style={{width: 24, right: 20, position: 'absolute', top: 16}}
+        onPress={() => navigation.navigate('Chat')}>
+        <Chat style={{width: 24, height: 24}} />
+      </TouchableOpacity>
       <View style={styles.profile}>
         <View style={styles.profileImgContainer}>
           {data?.pic_url ? (
