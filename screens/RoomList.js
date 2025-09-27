@@ -28,7 +28,7 @@ export default class RoomList extends Component {
         });
         if (response.ok) {
           const json = await response.json();
-          this.setState({rooms: json.rooms});
+          this.setState({rooms: json.trending});
         } else {
           console.log(response);
         }

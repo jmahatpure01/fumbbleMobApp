@@ -1,14 +1,18 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, {Component} from 'react';
-import {Text, View, StyleSheet, Dimensions} from 'react-native';
+import {Text, View, StyleSheet, Dimensions, TextInput} from 'react-native';
 import GoogleSignInButton from '../components/GoogleSignInButton';
 import CONFIG from '../config';
 import defaultStyles from '../styles/default.style';
+import Button from '../components/Button';
 const {height} = Dimensions.get('window');
 
 export default class Login extends Component {
   constructor(props) {
     super(props);
+    this.state = {
+      token: '',
+    };
   }
 
   async componentDidMount() {
@@ -35,6 +39,14 @@ export default class Login extends Component {
           By signing up you are agreeing to our Terms of use and Privacy Policy
         </Text>
         <GoogleSignInButton />
+        <TextInput
+          style={{backgroundColor: 'white'}}
+          onChangeText={text => this.setState({token: text})}
+        />
+        <Button
+          text="set"
+          onPress={() => AsyncStorage.setItem('token', this.state.token)}
+        />
       </View>
     );
   }
